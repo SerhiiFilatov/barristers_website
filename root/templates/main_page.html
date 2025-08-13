@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block content %}
+    <div id="primary_container">
+        <div id="main_container">
+            <div id="header">
+                <div id="contact_block">
+                    <div id="contact_frame">
+                        <div id="icon">
+                            <img src="../../static/img/phone_icone.png" alt="phone">
+                        </div>
+                        <p><a href="tel:+380664996012" style="color: inherit; text-decoration: none;">
+                            +38 066 499 60 12</a>
+                        </p>
+                    </div>
+                    <div id="contact_frame">
+                        <div id="icon">
+                            <img src="../../static/img/icon_telegram.png" alt="phone">
+                        </div>
+                        <p><a href="https://web.telegram.org/a/#5839111448"style="color: inherit; text-decoration: none;"
+                            >Telegram BOT
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="central_block_vert">
+
+                <div id="central_block">
+                    <div id="foto_block">
+                        <div id="foto_container">
+                            <div id="foto_frame">
+                                <img src="../../static/img/v3.png" alt="foto">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="slogan_block">
+                        <div id="text_slogan_block">
+                            <div id="text_slogan_frame">
+                                <p>15 років досвіду</p>
+                                <p>на захисті</p>
+                                <p>ваших інтересів</p>
+                            </div>
+                        </div>
+
+                        <div id="button_slogan_block">
+                            <a href='{{ url_for('appl') }}' style="text-decoration: none; color: #ffffff; ">
+                                <div id="button_frame">
+                                    <p>Оцінити шанси виграти справу</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="practise_container">
+            <div id="pr_title"> <p>ЧИМ МИ ДОПОМОЖЕМО</p></div>
+            <div id="divider_small"></div>
+            <div id="services_list">
+
+                <div class="service_frame">
+                    <div id="serv_title">
+                        <p>Збережемо водійське посвідчення</p>
+                    </div>
+                    <div id="serv_img_frame">
+                        <img src="../../static/img/adm1.png" alt="foto">
+                    </div>
+                    <div id="text_frame">
+                        <p> Чи стикалися Ви з притягненням до адміністративної відповідальності за статтею 130 КУпАП ?
+                            Ця ситуація може мати серйозні наслідки, включаючи позбавлення водійських прав та значні штрафи.
+                            Ми надаємо кваліфікований адміністративний захист, допомагаючи оскаржити неправомірні протоколи та рішення.
+                            Наша мета — зберегти ваші водійські права та мінімізувати негативні наслідки.
+                            Ми ретельно вивчимо обставини вашої справи та використаємо всі законні можливості для вашого захисту.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="service_frame">
+                    <div id="serv_title">
+                        <p>Надійні захисники від обвинувачення</p>
+                    </div>
+                    <div id="serv_img_frame">
+                        <img src="../../static/img/unnamed.png" alt="foto">
+                    </div>
+                    <div id="text_frame">
+                        <p> Кожен має право на захист. Якщо ви зіткнулися з кримінальним обвинуваченням, важливо мати поруч надійного
+                            та досвідченого партнера. Ми забезпечуємо повний спектр послуг з кримінального захисту,
+                            від первинної консультації до представництва у суді. Наша мета — захистити ваші права та інтереси,
+                            забезпечивши справедливий розгляд справи. Ми допоможемо вам зрозуміти ситуацію, розробити ефективну стратегію
+                            захисту та пройти через усі етапи судового процесу.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="service_frame">
+                    <div id="serv_title">
+                        <p>Повернемо всю суму страховки</p>
+                    </div>
+                    <div id="serv_img_frame">
+                        <img src="../../static/img/car.png" alt="foto">
+                    </div>
+                    <div id="text_frame">
+                        <p> Дорожньо-транспортна пригода — це завжди стрес, а вирішення питань зі страховими компаніями може бути складним і затяжним.
+                            Ми спеціалізуємося на страхових спорах та справах по ДТП, надаючи всебічну юридичну допомогу.
+                            Ми допоможемо вам отримати повне та справедливе страхове відшкодування, врегулювати питання з винуватцем
+                            ДТП та захистити ваші інтереси у суді, якщо це необхідно. Наша підтримка дозволить вам зосередитись на відновленні,
+                            а не на бюрократичних перешкодах.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="about_us">
+            <div id="adv_name">
+                <p>АДВОКАТИ</p>
+            </div>
+            <div id="adv_divider"></div>
+
+            <div id="lawyer_1">
+                <div class="info_block">
+                    <div class="lawyer_name">
+                        <p>Сергій Філатов</p>
+                    </div>
+                    <div class="text_info_frame">
+                        <p >адвокат з кримінального права, який стоїть між клієнтом і загрозою втрати свободи чи майна.
+                            Його досвід у прокуратурі та НАБУ — це глибоке розуміння системи зсередини.
+                        </p>
+                        <p style="margin-top: 1em;">
+                            Сьогодні він — жорсткий і стратегічний захисник у справах про корупцію, економічні злочини, майнові спори та конфлікти зі страховими компаніями.
+                        </p>
+                        <p style="margin-top: 1em;">
+                            Він береться за найскладніші справи й домагається результатів там, де інші бачать безвихідь.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="foto_info_frame">
+                    <img src="../../static/img/foto_about_lawyer.jpg" alt="foto">
+                </div>
+
+            </div>
+
+            <div id="lawyer_2">
+                <div class="info_block">
+                    <div class="lawyer_name">
+                        <p>Олексій Панасюк</p>
+                    </div>
+                    <div class="text_info_frame">
+                        <p >aдвокат із глибоким досвідом роботи суддею — це не просто юрист, а людина, яка знає, як мислить система.
+                            Його практика охоплює складні справи про корупцію, страхові спори та фінансові махінації.
+                        </p>
+                        <p style="margin-top: 1em;">
+                            Сьогодні він — точний, холоднокровний стратег, який використовує кожен параграф закону на користь клієнта.
+                            Його погляд — це погляд із-за суддівської кафедри, а його перевага — вміння передбачити рішення ще до того, як пролунає слово «ухвалено».
+                        </p>
+                        <p style="margin-top: 1em;">
+                            Там, де інші вагаються — він уже діє.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="foto_info_frame">
+                    <img src="../../static/img/panas_foto.jpg" alt="foto">
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+
+        <div id="contacts">
+            <div id="pr_title" style="margin-top: 2em;">
+                <p>Ми завжди на зв'язку з Вами!</p>
+            </div>
+            <div id="divider"></div>
+            <div id="tg_info">
+                <p>Наш Telegram BOT працює 24/7</p>
+                <div id="tg_img_frame">
+                    <img src="../../static/img/chatbot.png" alt="bot">
+                </div>
+                <p>або напишіть нам лист:)</p>
+            </div>
+
+            <div id="contact_form_block">
+                <form action="/submit" method="post" novalidate>
+                    <p>
+                        <label for="username">Ім'я</label><br>
+                        <input type="text" id="username" name="username" size="32" required>
+                    </p>
+                    <p>
+                        <label for="mail">Електронна пошта</label><br>
+                        <input type="email" id="mail" name="mail" size="32" required>
+                    </p>
+                    <p>
+                        <label for="problem_description">Повідомлення</label><br>
+                        <textarea id="problem_description" name="problem_description" rows="5" class="textarea" required></textarea>
+                    </p>
+                    <p>
+                        <input type="submit" value="Відправити">
+                    </p>
+                </form>
+            </div>
+
+            <div id="contacts_frame">
+                <div id="firm_name">
+                    <p>Адвокатське бюро</p>
+                    <p>Сергія Філатова</p>
+                </div>
+                <div id="firm_contacts">
+                    <p>м. Київ, проспект Берестейський, 12, а/с № 137</p>
+                    <p>+38 066 499 60 12</p>
+                    <p>fsn9792@gmail.com</p>
+                </div>
+                <div id="divider_long" style="margin: 2rem auto;"></div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

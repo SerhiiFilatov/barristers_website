@@ -1,0 +1,299 @@
+#lawyer_1 {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+#lawyer_2 {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: row-reverse;
+    width: 100%;
+}
+
+#adv_name {
+    width: 100%;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#adv_name p {
+    font-family: "Lora", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 3em;
+}
+
+.info_block {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+}
+
+.text_info_frame {
+    width: 100%;
+}
+
+.lawyer_name {
+    height: 10%;
+    width: 100%;
+}
+
+.lawyer_name p {
+    margin: 0;
+    font-family: "Lora", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 2.5rem;
+}
+
+.text_info_frame p {
+    color: #404040;
+    margin: 0;
+    font-family: "Open Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 1.5rem;
+    line-height: 1.5;
+}
+
+.foto_info_frame {
+    width: 40%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.foto_info_frame img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+#adv_divider {
+    width: 100%;
+    height: 0.1rem;
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+}
+
+#adv_divider::before {
+    content: "";
+    display: block;
+    height: 2px;
+    background-color: #070707;
+    margin-left: 33rem;
+    margin-right: 33rem;
+}
+
+/* Ландшафтный режим */
+@media (max-width: 950px) and (orientation: landscape) {
+    #lawyer_1,
+    #lawyer_2 {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    .info_block {
+        width: 55%;
+    }
+    .foto_info_frame {
+        width: 45%;
+    }
+    .text_info_frame p {
+        font-size: 1.3rem;
+    }
+}
+
+/* 540px (Foldables) */
+@media (max-width: 540px) {
+    #adv_name {
+        height: 3.5rem;
+    }
+    #adv_name p {
+        font-size: 2.6em;
+    }
+    .lawyer_name p {
+        font-size: 2.2rem;
+    }
+    .text_info_frame p {
+        font-size: 1.4rem;
+    }
+    #adv_divider::before {
+        margin-left: 15rem;
+        margin-right: 15rem;
+    }
+}
+
+/* 480px */
+@media (max-width: 480px) {
+    #adv_name p {
+        font-size: 2em;
+    }
+    .lawyer_name p {
+        font-size: 1.9rem;
+    }
+    .text_info_frame p {
+        font-size: 1.3rem;
+    }
+    .foto_info_frame img {
+        width: 100%;
+        height: auto;
+    }
+    #adv_divider {
+        margin-top: 1em;
+        margin-bottom: 1em;
+    }
+    #adv_divider::before {
+        margin-left: 8rem;
+        margin-right: 8rem;
+    }
+}
+
+/* 428px (iPhone Pro Max) */
+@media (max-width: 428px) {
+    #adv_name p {
+        font-size: 1.9em;
+    }
+    .lawyer_name p {
+        font-size: 1.8rem;
+    }
+    .text_info_frame p {
+        font-size: 1.25rem;
+    }
+    #adv_divider::before {
+        margin-left: 7rem;
+        margin-right: 7rem;
+    }
+}
+
+/* 414px (iPhone Plus) */
+@media (max-width: 414px) {
+    #adv_name p {
+        font-size: 1.85em;
+    }
+    .lawyer_name p {
+        font-size: 1.75rem;
+    }
+    #adv_divider::before {
+        margin-left: 6rem;
+        margin-right: 6rem;
+    }
+}
+
+/* 390px (iPhone 12 Pro) */
+@media (max-width: 390px) {
+    #adv_name {
+        height: 3.2rem;
+    }
+    #adv_name p {
+        font-size: 1.8em;
+    }
+    .lawyer_name p {
+        font-size: 1.7rem;
+    }
+    .text_info_frame p {
+        font-size: 1.2rem;
+    }
+}
+
+/* 375px (iPhone mini) */
+@media (max-width: 375px) {
+    #adv_name p {
+        font-size: 1.75em;
+    }
+    .lawyer_name p {
+        font-size: 1.65rem;
+    }
+    .text_info_frame p {
+        font-size: 1.15rem;
+        line-height: 1.4;
+    }
+    #adv_divider::before {
+        margin-left: 5rem;
+        margin-right: 5rem;
+    }
+}
+
+/* 360px */
+@media (max-width: 360px) {
+    #adv_name {
+        height: 3rem;
+    }
+    #adv_name p {
+        font-size: 1.7em;
+    }
+    .lawyer_name p {
+        font-size: 1.6rem;
+    }
+    .text_info_frame p {
+        font-size: 1.1rem;
+    }
+    #adv_divider::before {
+        margin-left: 4rem;
+        margin-right: 4rem;
+    }
+}
+
+/* 320px (iPhone SE) */
+@media (max-width: 320px) {
+    #adv_name p {
+        font-size: 1.6em;
+    }
+    .lawyer_name p {
+        font-size: 1.5rem;
+    }
+    .text_info_frame p {
+        font-size: 1.05rem;
+    }
+    #adv_divider::before {
+        margin-left: 2.5rem;
+        margin-right: 2.5rem;
+    }
+}
+
+/* Общие стили для мобильных */
+@media (max-width: 1024px) {
+    #lawyer_1,
+    #lawyer_2 {
+        flex-direction: column;
+        align-items: center;
+    }
+    #adv_name {
+        margin-top: 1em;
+    }
+    .info_block {
+        width: 90%;
+        margin-top: 1rem;
+    }
+    .foto_info_frame {
+        width: 90%;
+        margin-top: 1rem;
+        align-items: center;
+    }
+    .lawyer_name {
+        margin-bottom: 0.5em;
+        text-align: center;
+    }
+    .text_info_frame p {
+        text-align: justify;
+    }
+}
+
+@media (max-width: 768px) {
+    .info_block {
+        width: 100%;
+        padding: 0 1rem;
+    }
+    .foto_info_frame {
+        width: 100%;
+        padding: 0 1rem;
+    }
+}

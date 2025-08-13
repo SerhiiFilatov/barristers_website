@@ -1,0 +1,1 @@
+web: gunicorn bar_site:app --bind 0.0.0.0:$PORT
