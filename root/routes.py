@@ -2,11 +2,12 @@ import os
 import traceback
 
 from flask import render_template, redirect, url_for, flash
+from werkzeug.utils import secure_filename
+from flask import send_file, abort
+
 from root import app, db
 from root.forms import ApplicationForm
 from root.models import CustomerOrder, UploadedFile
-from werkzeug.utils import secure_filename
-
 
 
 UPLOAD_FOLDER = os.path.join(os.getcwd(), "uploads")
@@ -23,6 +24,7 @@ def appl():
     form = ApplicationForm()
     try:
         if form.validate_on_submit():
+            # Создаём новую заявку
             new_order = CustomerOrder(
                 username=form.username.data,
                 contact=form.contact.data,
@@ -31,11 +33,12 @@ def appl():
                 execution=False
             )
             db.session.add(new_order)
-            db.session.commit()
+            db.session.commit()  # сначала сохраняем заказ, чтобы был ID
 
-            # сохраняем каждый файл
-            for file in form.document.data:
-                if file:
+            # Сохраняем файлы (если выбраны)
+            files = form.document.data or []  # безопасно, если None
+            for file in files:
+                if file and file.filename:
                     filename = secure_filename(file.filename)
                     filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)
                     file.save(filepath)
@@ -47,7 +50,7 @@ def appl():
                     )
                     db.session.add(uploaded)
 
-            db.session.commit()
+            db.session.commit()  # сохраняем все загруженные файлы
 
             flash("Заявка успішно відправлена!", "success")
             return redirect(url_for("appl"))
@@ -57,3 +60,12 @@ def appl():
     except Exception:
         traceback.print_exc()
         return "Ошибка сервера", 500
+
+
+
+@app.route("/download/<int:file_id>")
+def download_file(file_id):
+    file = UploadedFile.query.get(file_id)
+    if not file:
+        abort(404)
+    return send_file(file.filepath, as_attachment=True)

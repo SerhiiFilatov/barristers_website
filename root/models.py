@@ -11,17 +11,14 @@ class CustomerOrder(db.Model):
     username: so.Mapped[str] = so.mapped_column(
         String(64),
         index=True,
-        unique=True
     )
     contact: so.Mapped[str] = so.mapped_column(
         String(120),
         index=True,
-        unique=True
     )
     problem_description: so.Mapped[str] = so.mapped_column(
         Text
     )
-
     agreement_with_the_rules: so.Mapped[bool] = so.mapped_column(
         Boolean,
         nullable=False,
