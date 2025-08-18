@@ -35,6 +35,7 @@
 
 .text_info_frame {
     width: 100%;
+
 }
 
 .lawyer_name {
@@ -44,6 +45,7 @@
 
 .lawyer_name p {
     margin: 0;
+    margin-left: 0.5em;
     font-family: "Lora", serif;
     font-optical-sizing: auto;
     font-weight: 600;
@@ -54,6 +56,7 @@
 .text_info_frame p {
     color: #404040;
     margin: 0;
+    margin-left: 0.5em;
     font-family: "Open Sans", sans-serif;
     font-optical-sizing: auto;
     font-weight: 300;
@@ -109,6 +112,7 @@
     }
     .text_info_frame p {
         font-size: 1.3rem;
+        margin: 0;
     }
 }
 
@@ -125,6 +129,7 @@
     }
     .text_info_frame p {
         font-size: 1.4rem;
+        margin: 0;
     }
     #adv_divider::before {
         margin-left: 15rem;
@@ -142,6 +147,7 @@
     }
     .text_info_frame p {
         font-size: 1.3rem;
+        margin: 0;
     }
     .foto_info_frame img {
         width: 100%;
@@ -167,6 +173,7 @@
     }
     .text_info_frame p {
         font-size: 1.25rem;
+        margin: 0;
     }
     #adv_divider::before {
         margin-left: 7rem;
@@ -201,6 +208,7 @@
     }
     .text_info_frame p {
         font-size: 1.2rem;
+        margin: 0;
     }
 }
 
@@ -215,6 +223,7 @@
     .text_info_frame p {
         font-size: 1.15rem;
         line-height: 1.4;
+        margin: 0;
     }
     #adv_divider::before {
         margin-left: 5rem;
@@ -235,6 +244,7 @@
     }
     .text_info_frame p {
         font-size: 1.1rem;
+        margin: 0;
     }
     #adv_divider::before {
         margin-left: 4rem;
@@ -284,6 +294,7 @@
     }
     .text_info_frame p {
         text-align: justify;
+        margin: 0;
     }
 }
 
