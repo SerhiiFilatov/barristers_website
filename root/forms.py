@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, BooleanField, SubmitField
 from wtforms.fields import EmailField
-from flask_wtf.file import FileField
+from flask_wtf.file import MultipleFileField
 from wtforms.validators import DataRequired
 
 
@@ -9,6 +9,6 @@ class ApplicationForm(FlaskForm):
     username = StringField('Ім', validators=[DataRequired()])
     contact = EmailField('Контакти', validators=[DataRequired()])
     problem_description = TextAreaField('Description', validators=[DataRequired()])
-    document = FileField('Загрузите документ')
+    document = MultipleFileField('Загрузите документ')
     agreement_with_the_rules = BooleanField('Згода на обробку персональних данних', validators=[DataRequired()])
     submit = SubmitField('Надіслати')
