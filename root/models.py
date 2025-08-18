@@ -21,10 +21,7 @@ class CustomerOrder(db.Model):
     problem_description: so.Mapped[str] = so.mapped_column(
         Text
     )
-    documents: so.Mapped[Optional[str]] = so.mapped_column(
-        String(255),
-        nullable=True
-    )
+
     agreement_with_the_rules: so.Mapped[bool] = so.mapped_column(
         Boolean,
         nullable=False,
@@ -37,6 +34,18 @@ class CustomerOrder(db.Model):
         default=False,
         server_default=text("false"),
     )
+
+    files = db.relationship("UploadedFile", back_populates="order", cascade="all, delete-orphan")
+
+
+class UploadedFile(db.Model):
+    id: so.Mapped[int] = so.mapped_column(primary_key=True)
+    order_id: so.Mapped[int] = so.mapped_column(db.ForeignKey("customer_order.id"))
+    filename: so.Mapped[str] = so.mapped_column(String(255))
+    filepath: so.Mapped[str] = so.mapped_column(String(512))
+
+    order = db.relationship("CustomerOrder", back_populates="files")
+
 
 class BotBookConsultation(db.Model):
     id: so.Mapped[int] = so.mapped_column(
