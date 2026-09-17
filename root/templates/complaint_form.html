@@ -16,7 +16,7 @@
             <p>Завантажте документи, опишіть проблему і ми прорахуємо перспективи Вашої справи:</p>
         </div>
         <div id="form_form_block">
-            <form method="post" enctype="multipart/form-data" novalidate>
+            <form id="contact-form" method="post" enctype="multipart/form-data" novalidate>
                {{ form.hidden_tag() }}
                 <div class="form-group">
                     {{ form.username(class="form-input", id="username", placeholder=" ") }}

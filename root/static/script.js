@@ -9,12 +9,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+// 2. Логіка роботи з файлами
 let filesBuffer = [];
 
 document.getElementById('add-file-btn').addEventListener('click', () => {
     document.getElementById('file-input').click();
 });
-
 
 document.getElementById('file-input').addEventListener('change', function () {
     for (let file of this.files) {
@@ -49,7 +49,7 @@ function updateFileList() {
         removeBtn.style.background = 'transparent';
         removeBtn.style.fontWeight = 'bold';
         removeBtn.style.fontSize = '1.2rem';
-        removeBtn.title = 'Удалить файл';
+        removeBtn.title = 'Видалити файл';
 
         // Обработчик удаления файла из filesBuffer
         removeBtn.addEventListener('click', () => {
@@ -83,3 +83,23 @@ function updateFileList() {
         this.value = '';
     });
 }
+
+// 3. Повідомлення при відправці форми
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('contact-form');
+
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            // Показуємо повідомлення
+            alert('Ваша заявка відправлена! Очікуйте на зворотній зв\'язок.');
+
+            // Блокуємо кнопку
+            const submitBtn = form.querySelector('.submit-button');
+            if (submitBtn) {
+                submitBtn.value = 'Відправлення даних...';
+                submitBtn.disabled = true;
+                submitBtn.style.cursor = 'wait';
+            }
+        });
+    }
+});
