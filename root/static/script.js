@@ -4,6 +4,16 @@ document.getElementById('add-file-btn').addEventListener('click', () => {
     document.getElementById('file-input').click();
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+    const phoneInput = document.getElementById('mail');
+    if (phoneInput) {
+        IMask(phoneInput, {
+            mask: '+{38} (000) 000-00-00',
+            lazy: true // Маска з'явиться при натисканні, щоб не псувати дизайн
+        });
+    }
+});
+
 document.getElementById('file-input').addEventListener('change', function () {
     for (let file of this.files) {
         filesBuffer.push(file);
