@@ -48,6 +48,14 @@
     object-fit: contain;
 }
 
+/* ДОДАЙТЕ ЦЕ ОДРАЗУ НИЖЧЕ (Ховаємо мобільну на десктопах) */
+#foto_frame .mobile-img {
+    display: none !important;
+}
+#foto_frame .desktop-img {
+    display: block;
+}
+
 #slogan_block {
     display: flex;
     flex-direction: column;
@@ -172,12 +180,15 @@
         align-items: flex-start;
         height: auto;
         overflow-x: hidden;
+        margin-top: -1em;
     }
+
     #foto_block {
         display: flex;
         width: 100%;
         height: auto;
     }
+
     #foto_frame {
         width: 100%;
         height: 100%;
@@ -187,12 +198,25 @@
         align-items: center;
         overflow: hidden;
     }
+
     #foto_frame img {
         max-width: 100%;
         height: auto;
         display: block;
         object-fit: contain;
     }
+
+        /* ДОДАЙТЕ ЦЕ ПОРУЧ ВСЕРЕДИНІ @media (max-width: 480px) */
+    #foto_frame .desktop-img {
+        display: none !important; /* Ховаємо десктопну картинку на мобілках */
+    }
+    #foto_frame .mobile-img {
+        display: block !important; /* Показуємо мобільну картинку на мобілках */
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
     #slogan_block {
         display: flex;
         flex-direction: column;

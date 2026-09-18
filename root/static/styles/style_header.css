@@ -1,10 +1,11 @@
+/* --- БАЗОВЫЕ СТИЛИ (ПК ВЕРСИЯ) --- */
+
 #header {
     /*background-color: #99fa66;*/
     width: 100%;
     height: 15%;
     display: flex;
     flex-direction: row-reverse;
-
 }
 
 #contact_block {
@@ -43,15 +44,17 @@
     margin-right: 15px;
 }
 
+/* --- АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА) --- */
+
 @media screen and (max-width: 430px) {
     #header {
         height: 8%;
+        padding: 10px 0;
         margin: 0 auto;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-
     }
 
     #contact_block {
@@ -61,22 +64,18 @@
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        gap: 10px;
-
-
+        gap: 30px;
     }
 
     #contact_frame {
-        margin: 0 auto;
+        margin: 0; 
+        width: auto;
+        height: auto;
         display: flex;
         justify-content: center;
         align-items: center;
         font-size: 1.5rem;
-        white-space: nowrap;
-    }
-
-    #contact_frame:first-child {
-        margin-left: 0.5em;
+        white-space: nowrap; 
     }
 
     #icon img {
@@ -86,92 +85,46 @@
 }
 
 @media screen and (max-width: 390px) {
-    #header {
-        height: 8.5%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
     #contact_block {
-        width: 100%;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 0.2rem;
-        padding: 0.5rem 0;
+        gap: 15px; 
     }
-
     #contact_frame {
-        display: flex;
-        align-items: center;
         font-size: 1.4rem;
     }
-
     #icon img {
         width: 1.3rem;
-        margin-right: 6px;
     }
 }
 
 @media screen and (max-width: 375px) {
-    #header {
-        height: 9%;
-    }
-
     #contact_frame {
         font-size: 1.3rem;
     }
-
     #icon img {
         width: 1.2rem;
     }
 }
 
 @media screen and (max-width: 360px) {
-    #header {
-        height: 10%;
+    #contact_block {
+        gap: 10px;
     }
-
     #contact_frame {
         font-size: 1.2rem;
     }
-
     #icon img {
         width: 1.1rem;
     }
 }
 
 @media screen and (max-width: 320px) {
-    #header {
-        height: 11%;
-        display: flex;
-
-        justify-content: center;
-        align-items: center;
-    }
-
     #contact_block {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 0.6rem; /* равные отступы между контактами */
-        padding: 0.5rem 0;
+        gap: 8px; 
     }
-
     #contact_frame {
-        display: flex;
-        align-items: center;
         font-size: 1.1rem;
     }
-
     #icon img {
         width: 1rem;
-        margin-right: 5px;
     }
 }
