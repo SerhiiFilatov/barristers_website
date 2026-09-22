@@ -1,4 +1,5 @@
 import os
+import secrets
 import traceback
 
 from flask import render_template, redirect, url_for, flash
@@ -40,13 +41,19 @@ def appl():
             for file in files:
                 if file and file.filename:
                     filename = secure_filename(file.filename)
-                    filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)
+                    # Guard against two clients uploading a file with the
+                    # same name and one silently overwriting the other.
+                    unique_name = f"{new_order.id}_{secrets.token_hex(6)}_{filename}"
+                    filepath = os.path.join(app.config["UPLOAD_FOLDER"], unique_name)
                     file.save(filepath)
 
                     uploaded = UploadedFile(
                         order_id=new_order.id,
-                        filename=filename,
-                        filepath=f"/uploads/{filename}"
+                        filename=filename,  # original name, shown to the lawyer
+                        # store the real path the file was saved to, not a
+                        # guessed one — this was mismatched before and is
+                        # the likely cause of downloads failing
+                        filepath=filepath,
                     )
                     db.session.add(uploaded)
 
@@ -59,13 +66,30 @@ def appl():
 
     except Exception:
         traceback.print_exc()
-        return "Ошибка сервера", 500
+        db.session.rollback()
+        flash(
+            "Виникла помилка при відправці заявки. "
+            "Спробуйте ще раз або зв'яжіться з нами за телефоном.",
+            "error",
+        )
+        return render_template("complaint_form.html", form=form), 500
 
 
 
-@app.route("/download/<int:file_id>")
-def download_file(file_id):
-    file = UploadedFile.query.get(file_id)
-    if not file:
+@app.route("/download/<token>")
+def download_file(token):
+    # Looked up by an unguessable token, not a sequential id — this
+    # closes off the previous "/download/1, /download/2..." enumeration
+    # issue, where anyone could have paged through and downloaded every
+    # document every client had ever uploaded.
+    #
+    # NOTE: this route still has no login check. A hard-to-guess link is
+    # enough to stop casual enumeration, but it is not the same as real
+    # access control — anyone who has or finds the link can still open
+    # it. Adding a proper admin login (e.g. Flask-Login) before this
+    # route is the next real step, especially once real client
+    # documents are flowing through it.
+    file = UploadedFile.query.filter_by(download_token=token).first()
+    if not file or not os.path.isfile(file.filepath):
         abort(404)
-    return send_file(file.filepath, as_attachment=True)
+    return send_file(file.filepath, as_attachment=True, download_name=file.filename)

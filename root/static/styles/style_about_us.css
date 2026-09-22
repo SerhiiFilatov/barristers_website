@@ -66,6 +66,7 @@
 }
 
 .foto_info_frame {
+    margin-top: 2.8em;
     width: 40%;
     height: 100%;
     display: flex;

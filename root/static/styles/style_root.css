@@ -38,6 +38,31 @@ body {
     margin-bottom: 1rem;
 }
 
+#flash-messages {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.flash-message {
+    font-family: Georgia, serif;
+    padding: 14px 18px;
+    margin-top: 16px;
+    border-radius: 2px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.flash-success {
+    background: var(--color-button);
+    color: #ffffff;
+}
+
+.flash-error {
+    background: #BD2A2E;
+    color: #ffffff;
+}
+
 #divider::before {
     content: "";
     display: block;
@@ -61,7 +86,7 @@ body {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(to bottom, #A6A6A6, #FFFFFF);
+    background: linear-gradient(to bottom, #EEEAE4, #FFFFFF);
 }
 
 #practise_container {
@@ -69,7 +94,7 @@ body {
     display: flex;
     flex-direction: column;
     margin-top: 2em;
-    background: linear-gradient(to bottom, #FFFFFF, #A6A6A6, #FFFFFF);
+    background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
 }
 
 #about_us {
@@ -77,14 +102,14 @@ body {
     margin-top: 2em;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(to bottom, #FFFFFF, #A6A6A6, #FFFFFF);
+    background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
 }
 
 #contacts {
     width: 60%;
     display: flex;
     flex-direction: column;
-        background: linear-gradient(to bottom, #FFFFFF, #A6A6A6);
+        background: linear-gradient(to bottom, #FFFFFF, #EEEAE4);
 }
 
 
