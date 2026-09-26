@@ -84,7 +84,35 @@ function updateFileList() {
     });
 }
 
-// 3. Стан кнопки під час відправки форми
+// 4. Отслеживание кліків по телефону і Telegram у Google Analytics
+//
+// Без цього GA4 бачить лише сам факт візиту на сайт, але не бачить
+// найважливішого сигналу наміру — що людина реально натиснула подзвонити
+// чи написати в Telegram. Спрацьовує саме в момент кліку, ще до того,
+// як відкриється дзвінок чи Telegram, тому фіксується навіть якщо людина
+// потім передумає або дзвінок обірветься.
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof gtag !== 'function') return; // GA4 ще не завантажився — нічого не трекаємо
+
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            gtag('event', 'phone_click', {
+                event_category: 'contact',
+                event_label: link.getAttribute('href')
+            });
+        });
+    });
+
+    document.querySelectorAll('a[href*="t.me/"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            gtag('event', 'telegram_click', {
+                event_category: 'contact',
+                event_label: link.getAttribute('href')
+            });
+        });
+    });
+});
+
 //
 // Раніше тут одразу показувався alert "заявка відправлена" — ще до
 // того, як сервер хоч якось відповів. Якщо сервер повертав помилку,
