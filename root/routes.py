@@ -2,7 +2,8 @@ import os
 import secrets
 import traceback
 
-from flask import render_template, redirect, url_for, flash
+from functools import wraps
+from flask import render_template, redirect, url_for, flash, request, session
 from werkzeug.utils import secure_filename
 from flask import send_file, abort
 
@@ -14,6 +15,46 @@ from root.models import CustomerOrder, UploadedFile
 UPLOAD_FOLDER = os.path.join(os.getcwd(), "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+
+# --- Простая защита админ-страниц одним паролем ---
+# Пароль задаётся переменной окружения ADMIN_PASSWORD (в Railway →
+# Variables, и локально в .flaskenv). Не хардкодим его в коде.
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+
+
+def admin_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not session.get("is_admin"):
+            return redirect(url_for("admin_login", next=request.path))
+        return view(*args, **kwargs)
+    return wrapped
+
+
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    error = None
+    if request.method == "POST":
+        password = request.form.get("password", "")
+        if ADMIN_PASSWORD and secrets.compare_digest(password, ADMIN_PASSWORD):
+            session["is_admin"] = True
+            return redirect(request.args.get("next") or url_for("admin_orders"))
+        error = "Невірний пароль"
+    return render_template("admin_login.html", error=error)
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("is_admin", None)
+    return redirect(url_for("admin_login"))
+
+
+@app.route("/admin/orders")
+@admin_required
+def admin_orders():
+    orders = CustomerOrder.query.order_by(CustomerOrder.id.desc()).all()
+    return render_template("admin_orders.html", orders=orders)
+
 
 @app.route('/')
 def main():
@@ -77,6 +118,7 @@ def appl():
 
 
 @app.route("/download/<token>")
+@admin_required
 def download_file(token):
     # Looked up by an unguessable token, not a sequential id — this
     # closes off the previous "/download/1, /download/2..." enumeration

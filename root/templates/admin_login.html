@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 380px; margin: 80px auto; padding: 0 24px; font-family: Georgia, serif;">
+    <h1 style="font-size: 28px; margin-bottom: 24px;">Вхід</h1>
+
+    {% if error %}
+        <div class="flash-message flash-error" style="margin-bottom: 16px;">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="password" name="password" placeholder="Пароль"
+               style="width: 100%; padding: 12px; font-family: Georgia, serif; font-size: 16px;
+                      border: 1px solid #999; margin-bottom: 16px; box-sizing: border-box;"
+               required autofocus>
+        <button type="submit"
+                style="width: 100%; padding: 14px; background: var(--color-button); color: #fff;
+                       border: none; font-family: Georgia, serif; font-size: 16px; cursor: pointer;">
+            Увійти
+        </button>
+    </form>
+</div>
+{% endblock %}
