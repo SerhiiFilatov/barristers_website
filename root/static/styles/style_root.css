@@ -1,9 +1,9 @@
 @import "nullstyle.css";
 
 :root {
-    --color-bg: #737373;
+    --color-bg: #EEEAE4;
     --color-button: #101d3d;
-    --color-button-hover: #BD2A2E;
+    --color-button-hover: #960d0d;
     --color-main: #ffffff;
 }
 

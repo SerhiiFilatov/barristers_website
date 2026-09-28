@@ -26,11 +26,11 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    font-family: "Lora", serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1.9rem;
+    color: #262626;
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.85rem;
+    text-align: center;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
 #icon {
@@ -40,7 +40,7 @@
 }
 
 #icon img {
-    width: 1.5rem;
+    width: 2rem;
     margin-right: 15px;
 }
 

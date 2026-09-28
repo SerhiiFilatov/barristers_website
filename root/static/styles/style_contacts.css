@@ -51,7 +51,7 @@
 }
 
 #contacts_frame {
-    margin-top: 2em;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -82,6 +82,11 @@
     margin-top: 0.3em;
 }
 
+#firm_con_block{
+    display: flex;
+    flex-direction: row;
+}
+
 #firm_contacts {
     display: flex;
     flex-direction: column;
@@ -91,7 +96,18 @@
     padding: 0 1rem;
 }
 
-#firm_contacts p {
+#firm_contacts_social {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0 1rem;
+}
+
+
+
+#firm_contacts p, #firm_contacts_social p {
     margin: 0.5em 0;
     font-family: "Open Sans", sans-serif;
     font-optical-sizing: auto;
@@ -102,6 +118,135 @@
     text-align: center;
 }
 
+.contact-icons-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 640px;
+    margin: 1.8rem auto;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.contact-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #262626;
+    font-family: "Open Sans", sans-serif;
+    font-size: 0.85rem;
+    text-align: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-icon-item img {
+    width: 44px;
+    height: 44px;
+    transition: transform 0.2s ease;
+}
+
+.contact-icon-item:hover,
+.contact-icon-item:focus-visible {
+    color: #BD2A2E;
+    transform: translateY(-3px);
+}
+
+.contact-icon-item:hover img,
+.contact-icon-item:focus-visible img {
+    transform: scale(1.08);
+}
+
+.contact-icon-item span {
+    word-break: break-word;
+}
+
+.contact-address {
+    text-align: center;
+    font-family: "Open Sans", sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0.5rem 0 0;
+}
+
+@media (max-width: 480px) {
+    .contact-icons-row {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 1.8rem;
+    }
+    .contact-icon-item img {
+        width: 38px;
+        height: 38px;
+    }
+    .contact-icon-item span {
+        font-size: 0.8rem;
+    }
+}.contact-icons-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 640px;
+    margin: 1.8rem auto;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.contact-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #262626;
+    font-family: "Open Sans", sans-serif;
+    font-size: 0.85rem;
+    text-align: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-icon-item img {
+    width: 44px;
+    height: 44px;
+    transition: transform 0.2s ease;
+}
+
+.contact-icon-item:hover,
+.contact-icon-item:focus-visible {
+    color: #BD2A2E;
+    transform: translateY(-3px);
+}
+
+.contact-icon-item:hover img,
+.contact-icon-item:focus-visible img {
+    transform: scale(1.08);
+}
+
+.contact-icon-item span {
+    word-break: break-word;
+}
+
+.contact-address {
+    text-align: center;
+    font-family: "Open Sans", sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0.5rem 0 0;
+}
+
+@media (max-width: 480px) {
+    .contact-icons-row {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 1.8rem;
+    }
+    .contact-icon-item img {
+        width: 38px;
+        height: 38px;
+    }
+    .contact-icon-item span {
+        font-size: 0.8rem;
+    }
+}
 /* Ландшафтный режим */
 @media (max-width: 950px) and (orientation: landscape) {
     #greeting p {

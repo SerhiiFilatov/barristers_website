@@ -61,6 +61,16 @@ def main():
     return render_template('main_page.html')
 
 
+@app.route('/criminal-defense')
+def criminal_defense():
+    return render_template('criminal_defense.html')
+
+
+@app.route('/administrative-defense')
+def administrative_defense():
+    return render_template('administrative_defense.html')
+
+
 @app.route("/application_form", methods=["GET", "POST"])
 def appl():
     form = ApplicationForm()

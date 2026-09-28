@@ -1,0 +1,124 @@
+/* Стилі для сторінок практик (кримінальний захист, адміністративний
+   захист) — побудовані поверх візуального стилю complaint_form,
+   щоб зберегти той самий шрифт, ту саму темну "шапку" й той самий
+   контейнер, без дублювання всіх медіа-запитів. */
+
+.practice-intro {
+    width: 90%;
+    max-width: 800px;
+    margin: 0.5em auto 2rem;
+    text-align: center;
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+
+}
+
+.practice-section {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto 0.1em;
+}
+
+.practice-section h2 {
+    font-family: "Lora", serif;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #0D0D0D;
+}
+
+.practice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.practice-list li {
+font-family: "Open Sans", sans-serif;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #262626;
+    border-bottom: 1px solid #e6e6e6;
+
+    /* Убрали старый padding-left: 35px; и добавили Flexbox */
+    padding: 0.6rem 0;
+    display: flex;
+    align-items: center; /* Эта команда выравнивает иконку строго по центру строки */
+    gap: 15px; /
+}
+
+.practice-list li:last-child {
+    border-bottom: none;
+}
+
+.practice-list li::before {
+content: "";
+    flex-shrink: 0; /* Запрещаем иконке сплющиваться, если текста очень много */
+    color: #0D0D0D;
+
+    width: 15px;
+    height: 15px;
+
+    background-image: url('../../static/img/arr2.png');
+    background-size: contain; /* Заставляет картинку вписаться в размеры width/height */
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.practice-trust {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    padding: 1.5rem;
+    background-color: #f7f7f7;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.practice-trust p {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+    margin: 0 0 0.8rem;
+}
+
+.practice-trust p:last-child {
+    margin-bottom: 0;
+}
+
+.practice-cta {
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.practice-cta .submit-button {
+    display: inline-block;
+    text-decoration: none;
+    width: auto;
+    min-width: 240px;
+    padding: 0.9rem 2rem;
+}
+
+.practice-phone {
+    display: block;
+    text-align: center;
+    font-family: "Open Sans", sans-serif;
+    font-size: 1rem;
+    color: #262626;
+    text-decoration: none;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 480px) {
+    .practice-intro {
+        font-size: 1rem;
+    }
+    .practice-section h2 {
+        font-size: 1.25rem;
+    }
+    .practice-list li {
+        font-size: 1rem;
+    }
+}

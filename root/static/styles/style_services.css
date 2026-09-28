@@ -14,77 +14,96 @@
     font-size: 3em;
 }
 
+/* --- Блоки практик: великі клікабельні прямокутники з підписом
+   у нижньому куті, за мотивами прикладу користувача --- */
+
 #services_list {
-    width: 100%;
-    height: auto;
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    margin-top: 2em;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+
+}
+
+.practice-block {
+    position: relative;
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    flex-wrap: nowrap;
+    align-items: flex-end;
+    min-height: 300px;
+    background-color: #141414;
+    text-decoration: none;
+    padding: 1.8rem;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: background-color 0.25s ease;
 }
 
-.service_frame {
-    width: 25em;
-    height: auto;
-    display: flex;
-    flex-direction: column;
+.practice-block:hover,
+.practice-block:focus-visible {
+    background-color: var(--color-button-hover);
+    outline: none;
 }
 
-#serv_title {
-    height: 5em;
-    display: flex;
-    flex-direction: column;
+.practice-block-label {
+    font-family: "Roboto Flex", sans-serif;
+    font-weight: 800;
+    font-size: 1.9rem;
+    line-height: 1.15;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    max-width: 80%;
 }
 
-#serv_title p {
-    margin: 0;
-    font-family: "Lora", serif;
-    font-optical-sizing: auto;
-    font-weight: 600;
-    font-style: normal;
-    font-size: 1.8em;
-    text-align: center;
+
+
+.practice-block-arrow {
+    position: absolute;
+    right: 1.8rem;
+    bottom: 1.8rem;
+    font-size: 1.8rem;
+    color: #ffffff;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-#serv_img_frame {
-    margin: 2em auto;
-    width: 100%;
-    height: 11em;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-}
-
-#serv_img_frame img {
-    max-width: 100%;
-    max-height: 100%;
-    display: block;
-    object-fit: contain;
-}
-
-#text_frame p {
-    color: #404040;
-    margin: 0;
-    margin-top: 0.5em;
-    font-family: "Open Sans", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 300;
-    font-style: normal;
-    font-size: 1.5rem;
-    line-height: 1.5;
+.practice-block:hover .practice-block-arrow,
+.practice-block:focus-visible .practice-block-arrow {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 /* Ландшафтный режим */
 @media (max-width: 950px) and (orientation: landscape) {
     #services_list {
-        flex-wrap: wrap;
         gap: 1.5rem;
     }
-    .service_frame {
-        width: 45%;
+    .practice-block {
+        min-height: 260px;
+        padding: 1.4rem;
     }
-    #serv_title {
-        height: 4em;
+    .practice-block-label {
+        font-size: 1.6rem;
+    }
+}
+
+/* 700px и ниже — блоки в один стовпчик */
+@media (max-width: 700px) {
+    #services_list {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+    .practice-block {
+        min-height: 220px;
+        padding: 1.5rem;
+    }
+    .practice-block-label {
+        font-size: 1.7rem;
     }
 }
 
@@ -96,17 +115,16 @@
     #pr_title p {
         font-size: 2.6em;
     }
-    .service_frame {
-        width: 22em;
+    .practice-block {
+        min-height: 200px;
     }
-    #serv_title p {
-        font-size: 1.7em;
+    .practice-block-label {
+        font-size: 1.5rem;
     }
-    #serv_img_frame {
-        height: 9.5em;
-    }
-    #text_frame p {
-        font-size: 1.4rem;
+    .practice-block-arrow {
+        right: 1.4rem;
+        bottom: 1.4rem;
+        font-size: 1.5rem;
     }
 }
 
@@ -119,27 +137,12 @@
     #pr_title p {
         font-size: 2em;
     }
-    #services_list {
-        flex-direction: column;
-        gap: 1rem;
+    .practice-block {
+        min-height: 180px;
+        padding: 1.2rem;
     }
-    .service_frame {
-        width: 100%;
-        padding: 0 1rem;
-    }
-    #serv_title {
-        margin-top: 1em;
-        height: 4em;
-    }
-    #serv_title p {
-        font-size: 1.6em;
-    }
-    #serv_img_frame {
-        margin: 1em auto;
-        height: 8em;
-    }
-    #text_frame p {
-        font-size: 1.2rem;
+    .practice-block-label {
+        font-size: 1.3rem;
     }
 }
 
@@ -148,27 +151,8 @@
     #pr_title p {
         font-size: 1.9em;
     }
-    #serv_title p {
-        font-size: 1.55em;
-    }
-    #serv_img_frame {
-        height: 7.5em;
-    }
-    #text_frame p {
-        font-size: 1.15rem;
-    }
-}
-
-/* 414px (iPhone Plus) */
-@media (max-width: 414px) {
-    #pr_title p {
-        font-size: 1.85em;
-    }
-    #serv_title p {
-        font-size: 1.5em;
-    }
-    #serv_img_frame {
-        height: 7em;
+    .practice-block-label {
+        font-size: 1.25rem;
     }
 }
 
@@ -180,9 +164,6 @@
     #pr_title p {
         font-size: 1.8em;
     }
-    #serv_title {
-        height: 3.8em;
-    }
 }
 
 /* 375px (iPhone mini) */
@@ -190,14 +171,11 @@
     #pr_title p {
         font-size: 1.75em;
     }
-    #serv_title p {
-        font-size: 1.45em;
+    .practice-block {
+        min-height: 160px;
     }
-    #serv_img_frame {
-        height: 6.5em;
-    }
-    #text_frame p {
-        font-size: 1.1rem;
+    .practice-block-label {
+        font-size: 1.15rem;
     }
 }
 
@@ -209,12 +187,6 @@
     #pr_title p {
         font-size: 1.7em;
     }
-    #serv_title p {
-        font-size: 1.4em;
-    }
-    #serv_img_frame {
-        height: 6em;
-    }
 }
 
 /* 320px (iPhone SE) */
@@ -222,20 +194,11 @@
     #pr_title p {
         font-size: 1.6em;
     }
-    .service_frame {
-        padding: 0 0.8rem;
+    .practice-block {
+        padding: 1rem;
+        min-height: 150px;
     }
-    #serv_title {
-        height: 3.5em;
-    }
-    #serv_title p {
-        font-size: 1.35em;
-    }
-    #serv_img_frame {
-        height: 5.5em;
-    }
-    #text_frame p {
+    .practice-block-label {
         font-size: 1.05rem;
-        line-height: 1.4;
     }
 }

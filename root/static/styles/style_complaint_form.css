@@ -5,6 +5,7 @@
     margin: 0 auto;
     padding-bottom: 1.5rem;
     box-sizing: border-box;
+    background-color: #EEEAE4;
 }
 
 #form_main_block p {
@@ -97,11 +98,11 @@
     position: absolute;
     left: 0.8rem;
     top: 1rem;
-    color: #999;
+    color: #232222;
     font-size: 1rem;
     pointer-events: none;
     transition: all 0.2s ease;
-    background-color: white;
+    background-color: #EEEAE4;
     padding: 0 4px;
 }
 

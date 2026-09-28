@@ -4,16 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Адвокат Київ</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-53M0RX73TT"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-53M0RX73TT');
-    </script>
+    <title>{% block title %}Адвокатське бюро Сергія Філатова — кримінальний та адміністративний захист у Києві{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Адвокат з кримінального права в Києві. 15 років досвіду: кримінальний захист, адміністративні справи водіїв (ст. 130 КУпАП), спори з ДТП.{% endblock %}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_root.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_header.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_main_container.css') }}">
@@ -22,37 +14,34 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contact_form.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_complaint_form.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_practice_page.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NS2V6JHG"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <div id="flash-messages">
-                {% for category, message in messages %}
-                    <div class="flash-message flash-{{ category }}">{{ message }}</div>
-                    {% if category == 'success' %}
-                    <script>
-                      if (typeof gtag === 'function') {
-                        gtag('event', 'form_submit_success', {
-                          event_category: 'engagement',
-                          event_label: 'application_form'
-                        });
-                      }
-                    </script>
-                    {% endif %}
-                {% endfor %}
-            </div>
-        {% endif %}
-    {% endwith %}
-    {% block content %}
-    {% endblock %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div id="flash-messages">
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% if category == 'success' %}
+                <script>
+                  if (typeof gtag === 'function') {
+                    gtag('event', 'form_submit_success', {
+                      event_category: 'engagement',
+                      event_label: 'application_form'
+                    });
+                  }
+                </script>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+{% block content %}
+{% endblock %}
 </body>
-<script src="https://unpkg.com/imask" defer></script>
+<script src="https://unpkg.com/imask"></script>
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 </html>

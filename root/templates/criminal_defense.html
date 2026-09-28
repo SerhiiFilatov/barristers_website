@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Кримінальний адвокат у Києві — захист на слідстві та в суді | Адвокатське бюро Сергія Філатова{% endblock %}
+{% block meta_description %}Кримінальний захист у Києві: від першого допиту до апеляції та касації. 15 років досвіду, досвід роботи в прокуратурі та НАБУ. Консультація.{% endblock %}
+
+{% block content %}
+    <div id="form_main_block">
+        <div id="form_header"></div>
+
+        <a href="{{ url_for('main') }}" style="text-decoration: none; color: #ffffff;">
+            <div id="form_title">
+                <p>АДВОКАТСЬКЕ БЮРО</p>
+            </div>
+        </a>
+
+        <div id="form_greeting">
+            <p style="margin: 0 0 0em; font-size: 30px;">Адвокати по кримінальним справам</p>
+        </div>
+
+        <div class="practice-intro">
+            зі стажем у сфері кримінального права та процессу від 15 років та досвідом роботи в органах прокуратури України, Національному антикорупційному бюро України, екссудді.
+        </div>
+
+        <div class="practice-section">
+            {#<h2>Що входить у захист</h2>#}
+            <ul class="practice-list">
+                <li>консультації з питань кримінального права та процесу</li>
+                <li>аналіз подій, які можуть мати кримінальні наслідки та побудова стратегії захисту на випередження</li>
+                <li>консультування та формування позиції захисту перед допитом та іншими слідчими діями</li>
+                <li>захист людини під час досудового розслідування</li>
+                <li>захист в судах першої, апеляційної та касаційної інстанцій</li>
+                <li>оскарження рішень про арешт чи вилучення майна</li>
+                <li>представництво інтересів потерпілого</li>
+            </ul>
+        </div>
+
+{#
+        <div class="practice-section">
+            <h2>Проєкти</h2>
+            <ul class="practice-list">
+                <li>1</li>
+                <li>2</li>
+                <li>3</li>
+                <li>4</li>
+            </ul>
+        </div>
+#}
+
+{#        <div class="practice-trust">#}
+{#            <p>#}
+{#                15 років у кримінальному праві. Починав кар'єру в прокуратурі та#}
+{#                Національному антикорупційному бюро — бачив, як будується обвинувачення,#}
+{#                до переходу на бік захисту.#}
+{#            </p>#}
+{#            <p>#}
+{#                Цей досвід дає глибоке розуміння логіки слідства та прокуратури — перевага,#}
+{#                яка працює в будь-якій кримінальній справі, від стандартних до найскладніших,#}
+{#                включно зі справами про економічні злочини та корупцію.#}
+{#            </p>#}
+{#            <p>#}
+{#                Перед вибором стратегії детально аналізуємо матеріали справи та прораховуємо#}
+{#                можливі сценарії розвитку подій. Клієнту завжди надаємо чітку, реалістичну#}
+{#                оцінку ситуації — це основа для зважених рішень на кожному етапі.#}
+{#            </p>#}
+{#        </div>#}
+
+        <div class="practice-cta">
+            <a href="{{ url_for('appl') }}" class="submit-button">Отримати консультацію</a>
+{#            <a href="tel:+380664996012" class="practice-phone">або зателефонуйте: +38 066 499 60 12</a> #}
+        </div>
+
+        <div id="contacts_frame">
+                <div id="firm_name">
+                    <p>Адвокатське бюро</p>
+                    <p>Сергія Філатова</p>
+                </div>
+
+                <div class="contact-icons-row">
+                    <a href="tel:+380664996012" class="contact-icon-item">
+                        <img src="../../static/img/icon-phone.svg" alt="Телефон">
+                        <span>+38 066 499 60 12</span>
+                    </a>
+                    <a href="https://t.me/nine10q" class="contact-icon-item">
+                        <img src="../../static/img/icon-telegram.svg" alt="Telegram">
+                        <span>Telegram</span>
+                    </a>
+                    <a href="https://instagram.com/ВАШ_ЛОГІН" class="contact-icon-item">
+                        <img src="../../static/img/icon-instagram.svg" alt="Instagram">
+                        <span>Instagram</span>
+                    </a>
+                    <a href="mailto:fsn9792@gmail.com" class="contact-icon-item">
+                        <img src="../../static/img/icon-mail.svg" alt="Email">
+                        <span>fsn9792@gmail.com</span>
+                    </a>
+                </div>
+
+                <p class="contact-address">м. Київ, проспект Берестейський, 12, а/с № 137</p>
+
+                <div id="divider_long" style="margin: 2rem auto;"></div>
+            </div>
+    </div>
+{% endblock %}
