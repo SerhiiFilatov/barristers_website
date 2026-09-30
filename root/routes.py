@@ -70,6 +70,13 @@ def criminal_defense():
 def administrative_defense():
     return render_template('administrative_defense.html')
 
+@app.route('/property-disputes')
+def property_disputes():
+    return render_template('property_disputes.html')
+
+@app.route('/anti-corruption')
+def anti_corruption():
+    return render_template('anti_corruption.html')
 
 @app.route("/application_form", methods=["GET", "POST"])
 def appl():
