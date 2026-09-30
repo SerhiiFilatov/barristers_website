@@ -1,7 +1,6 @@
 import secrets
-from datetime import datetime
 from typing import Optional
-from sqlalchemy import String, Text, Integer, text, Boolean, BigInteger, DateTime
+from sqlalchemy import String, Text, Integer, text, Boolean, BigInteger
 import sqlalchemy.orm as so
 from root import db
 
@@ -13,18 +12,32 @@ def generate_download_token() -> str:
 
 
 class CustomerOrder(db.Model):
-    id: so.Mapped[int] = so.mapped_column(primary_key=True)
-    username: so.Mapped[str] = so.mapped_column(String(64), index=True)
-    contact: so.Mapped[str] = so.mapped_column(String(120), index=True)
-    problem_description: so.Mapped[str] = so.mapped_column(Text)
+    id: so.Mapped[int] = so.mapped_column(
+        primary_key=True
+    )
+    username: so.Mapped[str] = so.mapped_column(
+        String(64),
+        index=True,
+    )
+    contact: so.Mapped[str] = so.mapped_column(
+        String(120),
+        index=True,
+    )
+    problem_description: so.Mapped[str] = so.mapped_column(
+        Text
+    )
     agreement_with_the_rules: so.Mapped[bool] = so.mapped_column(
-        Boolean, nullable=False, default=False, server_default=text("false")
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=text("false"),
     )
     execution: so.Mapped[bool] = so.mapped_column(
-        Boolean, nullable=False, default=False, server_default=text("false")
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=text("false"),
     )
-    # НОВЕ: Автоматична фіксація часу створення заявки
-    created_at: so.Mapped[datetime] = so.mapped_column(DateTime, default=datetime.utcnow)
 
     files = db.relationship("UploadedFile", back_populates="order", cascade="all, delete-orphan")
 
@@ -34,8 +47,13 @@ class UploadedFile(db.Model):
     order_id: so.Mapped[int] = so.mapped_column(db.ForeignKey("customer_order.id"))
     filename: so.Mapped[str] = so.mapped_column(String(255))
     filepath: so.Mapped[str] = so.mapped_column(String(512))
+    # Unguessable, unique token used in download URLs instead of the
+    # sequential id, so file links can't be enumerated by anyone.
     download_token: so.Mapped[str] = so.mapped_column(
-        String(64), unique=True, index=True, default=generate_download_token
+        String(64),
+        unique=True,
+        index=True,
+        default=generate_download_token,
     )
 
     order = db.relationship("CustomerOrder", back_populates="files")
