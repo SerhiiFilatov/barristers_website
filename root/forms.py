@@ -6,7 +6,7 @@ from wtforms.validators import DataRequired
 
 
 class ApplicationForm(FlaskForm):
-    username = StringField('Ім', validators=[DataRequired()])
+    username = StringField('Ім\'я', validators=[DataRequired()])
     contact = EmailField('Контакти', validators=[DataRequired()])
     problem_description = TextAreaField('Description', validators=[DataRequired()])
     document = MultipleFileField('Загрузите документ')

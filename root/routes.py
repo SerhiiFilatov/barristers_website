@@ -78,12 +78,13 @@ def property_disputes():
 def anti_corruption():
     return render_template('anti_corruption.html')
 
+
 @app.route("/application_form", methods=["GET", "POST"])
 def appl():
     form = ApplicationForm()
     try:
         if form.validate_on_submit():
-            # Создаём новую заявку
+            # Створюємо нову заявку
             new_order = CustomerOrder(
                 username=form.username.data,
                 contact=form.contact.data,
@@ -92,30 +93,29 @@ def appl():
                 execution=False
             )
             db.session.add(new_order)
-            db.session.commit()  # сначала сохраняем заказ, чтобы был ID
 
-            # Сохраняем файлы (если выбраны)
-            files = form.document.data or []  # безопасно, если None
+            # ВИПРАВЛЕНО: Використовуємо flush() замість commit().
+            # Це дає нам new_order.id, але не закриває транзакцію завчасно.
+            db.session.flush()
+
+            # Зберігаємо файли (якщо обрані)
+            files = form.document.data or []
             for file in files:
                 if file and file.filename:
                     filename = secure_filename(file.filename)
-                    # Guard against two clients uploading a file with the
-                    # same name and one silently overwriting the other.
                     unique_name = f"{new_order.id}_{secrets.token_hex(6)}_{filename}"
                     filepath = os.path.join(app.config["UPLOAD_FOLDER"], unique_name)
                     file.save(filepath)
 
                     uploaded = UploadedFile(
                         order_id=new_order.id,
-                        filename=filename,  # original name, shown to the lawyer
-                        # store the real path the file was saved to, not a
-                        # guessed one — this was mismatched before and is
-                        # the likely cause of downloads failing
+                        filename=filename,
                         filepath=filepath,
                     )
                     db.session.add(uploaded)
 
-            db.session.commit()  # сохраняем все загруженные файлы
+            # ВИПРАВЛЕНО: Тільки тепер робимо один фінальний commit()
+            db.session.commit()
 
             flash("Заявка успішно відправлена!", "success")
             return redirect(url_for("appl"))
@@ -124,7 +124,7 @@ def appl():
 
     except Exception:
         traceback.print_exc()
-        db.session.rollback()
+        db.session.rollback()  # Тепер відкат спрацює коректно для всієї заявки
         flash(
             "Виникла помилка при відправці заявки. "
             "Спробуйте ще раз або зв'яжіться з нами за телефоном.",
