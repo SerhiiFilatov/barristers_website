@@ -186,3 +186,10 @@ def sitemap_xml():
         )
     xml.append('</urlset>')
     return Response('\n'.join(xml), mimetype='application/xml')
+
+@app.route('/googlebb72970e7828e252.html')
+def google_site_verification():
+    return Response(
+        "google-site-verification: googlebb72970e7828e252.html",
+        mimetype='text/html'
+    )
