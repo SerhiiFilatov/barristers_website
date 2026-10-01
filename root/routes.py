@@ -3,7 +3,7 @@ import secrets
 import traceback
 
 from functools import wraps
-from flask import render_template, redirect, url_for, flash, request, session
+from flask import render_template, redirect, url_for, flash, request, session, Response
 from werkzeug.utils import secure_filename
 from flask import send_file, abort
 
@@ -154,3 +154,35 @@ def download_file(token):
     if not file or not os.path.isfile(file.filepath):
         abort(404)
     return send_file(file.filepath, as_attachment=True, download_name=file.filename)
+
+@app.route('/robots.txt')
+def robots_txt():
+    content = """User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /download/
+
+Sitemap: https://advokat-filatov.help/sitemap.xml
+"""
+    return Response(content, mimetype='text/plain')
+
+
+@app.route('/sitemap.xml')
+def sitemap_xml():
+    # Додавайте сюди кожну нову публічну сторінку практики по мірі появи.
+    pages = [
+        ('/', '1.0'),
+        ('/criminal-defense', '0.9'),
+        ('/administrative-defense', '0.9'),
+        ('/property-disputes', '0.8'),
+        ('/anti-corruption', '0.8'),
+    ]
+    base = 'https://advokat-filatov.help'
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, priority in pages:
+        xml.append(
+            f'  <url><loc>{base}{path}</loc><priority>{priority}</priority></url>'
+        )
+    xml.append('</urlset>')
+    return Response('\n'.join(xml), mimetype='application/xml')

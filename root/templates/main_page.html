@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
     <div id="primary_container">
+
         <div id="main_container">
             <div id="header">
                 <div id="contact_block">
@@ -26,7 +27,6 @@
             </div>
 
             <div id="central_block_vert">
-
                 <div id="central_block">
                     <div id="foto_block">
                         <div id="foto_container">
@@ -56,18 +56,14 @@
                         </div>
                     </div>
                 </div>
-
             </div>
-
         </div>
 
         <div id="practise_container">
             <div id="pr_title">
                 <p>ЧИМ МИ ДОПОМОЖЕМО</p>
             </div>
-
             <div id="divider"></div>
-
             <div id="services_list">
 
                 <a href="{{ url_for('criminal_defense') }}" class="practice-block">
@@ -89,9 +85,7 @@
                     <span class="practice-block-label">Антикорупційні<br>питання</span>
                     <span class="practice-block-arrow">→</span>
                 </a>
-
             </div>
-
         </div>
 
         <div id="about_us">
@@ -99,7 +93,6 @@
                 <p>КЕРІВНИК БЮРО</p>
             </div>
             <div id="divider"></div>
-
             <div id="lawyer_1">
                 <div class="info_block">
                     <div class="lawyer_name">
@@ -120,14 +113,21 @@
                         </p>
                     </div>
                 </div>
-
                 <div class="foto_info_frame">
                     <img src="../../static/img/about_.png" alt="foto">
                 </div>
-
             </div>
+        </div>
+
+        <div id="projects">
+            <div id="adv_name">
+                <p>НАШІ ПРОЄКТИ</p>
+            </div>
+            <div id="divider"></div>
+
 
         </div>
+
     {% include '_contacts.html' %}
     </div>
 

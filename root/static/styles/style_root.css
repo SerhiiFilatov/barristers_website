@@ -105,6 +105,16 @@ body {
     background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
 }
 
+
+#projects {
+    width: 60%;
+    margin-top: 2em;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
+}
+
+
 #contacts {
     width: 60%;
     display: flex;
