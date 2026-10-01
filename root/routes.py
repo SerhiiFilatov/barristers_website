@@ -21,6 +21,10 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 # Variables, и локально в .flaskenv). Не хардкодим его в коде.
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
+@app.route('/')
+def main():
+    return render_template('main_page.html')
+
 
 def admin_required(view):
     @wraps(view)
@@ -29,7 +33,6 @@ def admin_required(view):
             return redirect(url_for("admin_login", next=request.path))
         return view(*args, **kwargs)
     return wrapped
-
 
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
@@ -42,12 +45,10 @@ def admin_login():
         error = "Невірний пароль"
     return render_template("admin_login.html", error=error)
 
-
 @app.route("/admin/logout")
 def admin_logout():
     session.pop("is_admin", None)
     return redirect(url_for("admin_login"))
-
 
 @app.route("/admin/orders")
 @admin_required
@@ -55,16 +56,9 @@ def admin_orders():
     orders = CustomerOrder.query.order_by(CustomerOrder.id.desc()).all()
     return render_template("admin_orders.html", orders=orders)
 
-
-@app.route('/')
-def main():
-    return render_template('main_page.html')
-
-
 @app.route('/criminal-defense')
 def criminal_defense():
     return render_template('criminal_defense.html')
-
 
 @app.route('/administrative-defense')
 def administrative_defense():
