@@ -16,9 +16,6 @@ UPLOAD_FOLDER = os.path.join(os.getcwd(), "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
-# --- Простая защита админ-страниц одним паролем ---
-# Пароль задаётся переменной окружения ADMIN_PASSWORD (в Railway →
-# Variables, и локально в .flaskenv). Не хардкодим его в коде.
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
 @app.route('/')
@@ -101,15 +98,12 @@ def appl():
 
                     uploaded = UploadedFile(
                         order_id=new_order.id,
-                        filename=filename,  # original name, shown to the lawyer
-                        # store the real path the file was saved to, not a
-                        # guessed one — this was mismatched before and is
-                        # the likely cause of downloads failing
+                        filename=filename,
                         filepath=filepath,
                     )
                     db.session.add(uploaded)
 
-            db.session.commit()  # сохраняем все загруженные файлы
+            db.session.commit()
 
             flash("Заявка успішно відправлена!", "success")
             return redirect(url_for("appl"))
@@ -131,17 +125,6 @@ def appl():
 @app.route("/download/<token>")
 @admin_required
 def download_file(token):
-    # Looked up by an unguessable token, not a sequential id — this
-    # closes off the previous "/download/1, /download/2..." enumeration
-    # issue, where anyone could have paged through and downloaded every
-    # document every client had ever uploaded.
-    #
-    # NOTE: this route still has no login check. A hard-to-guess link is
-    # enough to stop casual enumeration, but it is not the same as real
-    # access control — anyone who has or finds the link can still open
-    # it. Adding a proper admin login (e.g. Flask-Login) before this
-    # route is the next real step, especially once real client
-    # documents are flowing through it.
     file = UploadedFile.query.filter_by(download_token=token).first()
     if not file or not os.path.isfile(file.filepath):
         abort(404)

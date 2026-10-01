@@ -1,6 +1,7 @@
 import secrets
 from typing import Optional
-from sqlalchemy import String, Text, Integer, text, Boolean, BigInteger
+from datetime import datetime, timezone
+from sqlalchemy import String, Text, Integer, text, Boolean, BigInteger, func
 import sqlalchemy.orm as so
 from root import db
 
@@ -37,6 +38,12 @@ class CustomerOrder(db.Model):
         nullable=False,
         default=False,
         server_default=text("false"),
+    )
+
+    created_at: so.Mapped[datetime] = so.mapped_column(
+        index=True,
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now()
     )
 
     files = db.relationship("UploadedFile", back_populates="order", cascade="all, delete-orphan")
