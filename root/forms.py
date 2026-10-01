@@ -12,3 +12,8 @@ class ApplicationForm(FlaskForm):
     document = MultipleFileField('Загрузите документ')
     agreement_with_the_rules = BooleanField('Згода на обробку персональних данних', validators=[DataRequired()])
     submit = SubmitField('Надіслати')
+
+
+class DeleteForm(FlaskForm):
+    """Порожня форма — потрібна лише для CSRF-захисту кнопки видалення."""
+    pass

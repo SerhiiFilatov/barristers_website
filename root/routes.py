@@ -8,7 +8,7 @@ from werkzeug.utils import secure_filename
 from flask import send_file, abort
 
 from root import app, db
-from root.forms import ApplicationForm
+from root.forms import ApplicationForm, DeleteForm
 from root.models import CustomerOrder, UploadedFile
 
 
@@ -51,7 +51,32 @@ def admin_logout():
 @admin_required
 def admin_orders():
     orders = CustomerOrder.query.order_by(CustomerOrder.id.desc()).all()
-    return render_template("admin_orders.html", orders=orders)
+    delete_form = DeleteForm()
+    return render_template("admin_orders.html", orders=orders, delete_form=delete_form)
+
+@app.route("/admin/orders/<int:order_id>/delete", methods=["POST"])
+@admin_required
+def admin_delete_order(order_id):
+    form = DeleteForm()
+    if not form.validate_on_submit():
+        flash("Не вдалося підтвердити запит на видалення. Спробуйте ще раз.", "error")
+        return redirect(url_for("admin_orders"))
+
+    order = CustomerOrder.query.get_or_404(order_id)
+
+    # Видаляємо самі файли з диска — інакше вони лишаться осиротілими
+    for file in order.files:
+        try:
+            if os.path.isfile(file.filepath):
+                os.remove(file.filepath)
+        except OSError:
+            traceback.print_exc()  # не зупиняємо видалення заявки через один проблемний файл
+
+    db.session.delete(order)  # cascade="all, delete-orphan" сам видалить записи UploadedFile
+    db.session.commit()
+
+    flash(f"Заявку №{order_id} видалено.", "success")
+    return redirect(url_for("admin_orders"))
 
 @app.route('/criminal-defense')
 def criminal_defense():
