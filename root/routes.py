@@ -169,7 +169,6 @@ Sitemap: https://advokat-filatov.help/sitemap.xml
 
 @app.route('/sitemap.xml')
 def sitemap_xml():
-    # Додавайте сюди кожну нову публічну сторінку практики по мірі появи.
     pages = [
         ('/', '1.0'),
         ('/criminal-defense', '0.9'),
@@ -178,14 +177,17 @@ def sitemap_xml():
         ('/anti-corruption', '0.8'),
     ]
     base = 'https://advokat-filatov.help'
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>']
+    parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
     for path, priority in pages:
-        xml.append(
-            f'  <url><loc>{base}{path}</loc><priority>{priority}</priority></url>'
-        )
-    xml.append('</urlset>')
-    return Response('\n'.join(xml), mimetype='application/xml')
+        parts.append(f'<url><loc>{base}{path}</loc><priority>{priority}</priority></url>')
+    parts.append('</urlset>')
+
+    xml_content = ''.join(parts).strip()
+
+    response = Response(xml_content)
+    response.headers['Content-Type'] = 'application/xml; charset=utf-8'
+    return response
 
 @app.route('/googlebb72970e7828e252.html')
 def google_site_verification():
