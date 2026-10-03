@@ -5,6 +5,7 @@ import traceback
 from functools import wraps
 from flask import render_template, redirect, url_for, flash, request, session, Response
 from werkzeug.utils import secure_filename
+from werkzeug.exceptions import RequestEntityTooLarge
 from flask import send_file, abort
 
 from root import app, db
@@ -18,10 +19,13 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
+ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'doc', 'docx', 'rtf', 'xls', 'xlsx'}
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
 @app.route('/')
 def main():
     return render_template('main_page.html')
-
 
 def admin_required(view):
     @wraps(view)
@@ -94,12 +98,24 @@ def property_disputes():
 def anti_corruption():
     return render_template('anti_corruption.html')
 
+
 @app.route("/application_form", methods=["GET", "POST"])
 def appl():
     form = ApplicationForm()
     try:
         if form.validate_on_submit():
-            # Создаём новую заявку
+            files = form.document.data or []
+
+            # 1. СПОЧАТКУ ПЕРЕВІРЯЄМО ВСІ ФАЙЛИ НА ДОПУСТИМІСТЬ
+            for file in files:
+                if file and file.filename:
+                    if not allowed_file(file.filename):
+                        flash(
+                            f"Помилка: файл '{file.filename}' має недопустимий формат. Дозволені формати: {', '.join(ALLOWED_EXTENSIONS)}",
+                            "error")
+                        return render_template("complaint_form.html", form=form)
+
+            # 2. ЯКЩО ВСІ ФАЙЛИ БЕЗПЕЧНІ — СТВОРЮЄМО ЗАЯВКУ
             new_order = CustomerOrder(
                 username=form.username.data,
                 contact=form.contact.data,
@@ -108,15 +124,13 @@ def appl():
                 execution=False
             )
             db.session.add(new_order)
-            db.session.commit()  # сначала сохраняем заказ, чтобы был ID
+            db.session.commit()  # Зберігаємо, щоб отримати ID
 
-            # Сохраняем файлы (если выбраны)
-            files = form.document.data or []  # безопасно, если None
+            # 3. ЗБЕРІГАЄМО ФАЙЛИ
             for file in files:
                 if file and file.filename:
                     filename = secure_filename(file.filename)
-                    # Guard against two clients uploading a file with the
-                    # same name and one silently overwriting the other.
+                    # Захист від перезапису файлів з однаковими іменами
                     unique_name = f"{new_order.id}_{secrets.token_hex(6)}_{filename}"
                     filepath = os.path.join(app.config["UPLOAD_FOLDER"], unique_name)
                     file.save(filepath)
@@ -145,7 +159,10 @@ def appl():
         )
         return render_template("complaint_form.html", form=form), 500
 
-
+@app.errorhandler(RequestEntityTooLarge)
+def handle_file_size_error(e):
+    flash("Загальний розмір файлів перевищує допустимий ліміт (50 МБ).", "error")
+    return redirect(url_for("appl"))
 
 @app.route("/download/<token>")
 @admin_required

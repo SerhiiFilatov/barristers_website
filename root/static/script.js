@@ -10,19 +10,34 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // 2. Логіка роботи з файлами
+//
+// Ці елементи (#add-file-btn, #file-input) існують лише на сторінці
+// complaint_form.html. Раніше код звертався до них одразу, без перевірки
+// на null і без очікування DOMContentLoaded — якщо елемента не було
+// (тобто на будь-якій іншій сторінці сайту), виклик .addEventListener()
+// на null кидав помилку й ОБРИВАВ виконання всього файлу в цьому місці.
+// Через це весь код нижче — зокрема відстеження кліків по телефону й
+// Telegram — ніколи не встигав зареєструватись на жодній сторінці,
+// крім цієї. Тепер усе загорнуто в перевірку на існування елемента.
 let filesBuffer = [];
 
-document.getElementById('add-file-btn').addEventListener('click', () => {
-    document.getElementById('file-input').click();
-});
+document.addEventListener('DOMContentLoaded', function () {
+    const addFileBtn = document.getElementById('add-file-btn');
+    const fileInput = document.getElementById('file-input');
 
-document.getElementById('file-input').addEventListener('change', function () {
-    for (let file of this.files) {
-        filesBuffer.push(file);
-    }
+    if (!addFileBtn || !fileInput) return; // цієї форми немає на цій сторінці — і це нормально
 
-    updateFileList();
-    this.value = ''; // Чтобы можно было выбрать те же файлы снова
+    addFileBtn.addEventListener('click', () => {
+        document.getElementById('file-input').click();
+    });
+
+    fileInput.addEventListener('change', function () {
+        for (let file of this.files) {
+            filesBuffer.push(file);
+        }
+        updateFileList();
+        this.value = ''; // Чтобы можно было выбрать те же файлы снова
+    });
 });
 
 function updateFileList() {
@@ -84,13 +99,19 @@ function updateFileList() {
     });
 }
 
-// 4. Отслеживание кліків по телефону і Telegram у Google Analytics
+// 4. Відстеження кліків по телефону і Telegram у Google Analytics
 //
 // Без цього GA4 бачить лише сам факт візиту на сайт, але не бачить
 // найважливішого сигналу наміру — що людина реально натиснула подзвонити
 // чи написати в Telegram. Спрацьовує саме в момент кліку, ще до того,
 // як відкриється дзвінок чи Telegram, тому фіксується навіть якщо людина
 // потім передумає або дзвінок обірветься.
+//
+// ВАЖЛИВО: наразі base.html підключає Google Tag Manager, а не прямий
+// gtag.js — тому window.gtag, найімовірніше, не визначений, і перевірка
+// нижче відсіює ВСІ події. Якщо GA4-відстеження переведено на GTM —
+// цей блок потрібно замінити на dataLayer.push({...}) або налаштувати
+// тег кліків безпосередньо в самому GTM.
 document.addEventListener('DOMContentLoaded', function () {
     if (typeof gtag !== 'function') return; // GA4 ще не завантажився — нічого не трекаємо
 

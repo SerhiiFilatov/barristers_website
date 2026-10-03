@@ -10,6 +10,7 @@ load_dotenv()
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 
+app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
 
 db_url = os.environ.get('DATABASE_URL', '')
 if db_url.startswith('postgres://'):
