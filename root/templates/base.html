@@ -38,19 +38,6 @@
         <div id="flash-messages">
             {% for category, message in messages %}
                 <div class="flash-message flash-{{ category }}">{{ message }}</div>
-                {% if category == 'success' %}
-                <script>
-                  // Кладемо подію в dataLayer напряму — без залежності від
-                  // gtag(), якого тепер немає. GTM сам підхопить цю подію
-                  // через Custom Event тригер, налаштований у кабінеті.
-                  window.dataLayer = window.dataLayer || [];
-                  dataLayer.push({
-                    'event': 'form_submit_success',
-                    'event_category': 'engagement',
-                    'event_label': 'application_form'
-                  });
-                </script>
-                {% endif %}
             {% endfor %}
         </div>
     {% endif %}

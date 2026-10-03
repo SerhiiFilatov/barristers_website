@@ -117,8 +117,18 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     });
-});
 
+
+    document.querySelectorAll('a[href*="instagram.com/"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            dataLayer.push({
+                'event': 'instagram_click',
+                'event_category': 'contact',
+                'event_label': link.getAttribute('href')
+            });
+        });
+    });
+});
 
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('contact-form');
