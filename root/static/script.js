@@ -12,13 +12,9 @@ document.addEventListener('DOMContentLoaded', function () {
 // 2. Логіка роботи з файлами
 //
 // Ці елементи (#add-file-btn, #file-input) існують лише на сторінці
-// complaint_form.html. Раніше код звертався до них одразу, без перевірки
-// на null і без очікування DOMContentLoaded — якщо елемента не було
-// (тобто на будь-якій іншій сторінці сайту), виклик .addEventListener()
-// на null кидав помилку й ОБРИВАВ виконання всього файлу в цьому місці.
-// Через це весь код нижче — зокрема відстеження кліків по телефону й
-// Telegram — ніколи не встигав зареєструватись на жодній сторінці,
-// крім цієї. Тепер усе загорнуто в перевірку на існування елемента.
+// complaint_form.html. Код загорнуто в DOMContentLoaded і перевірку на
+// існування елементів — якщо їх немає на сторінці, блок просто тихо
+// пропускається, не обриваючи виконання решти файлу.
 let filesBuffer = [];
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -99,49 +95,31 @@ function updateFileList() {
     });
 }
 
-// 4. Відстеження кліків по телефону і Telegram у Google Analytics
-//
-// Без цього GA4 бачить лише сам факт візиту на сайт, але не бачить
-// найважливішого сигналу наміру — що людина реально натиснула подзвонити
-// чи написати в Telegram. Спрацьовує саме в момент кліку, ще до того,
-// як відкриється дзвінок чи Telegram, тому фіксується навіть якщо людина
-// потім передумає або дзвінок обірветься.
-//
-// ВАЖЛИВО: наразі base.html підключає Google Tag Manager, а не прямий
-// gtag.js — тому window.gtag, найімовірніше, не визначений, і перевірка
-// нижче відсіює ВСІ події. Якщо GA4-відстеження переведено на GTM —
-// цей блок потрібно замінити на dataLayer.push({...}) або налаштувати
-// тег кліків безпосередньо в самому GTM.
 document.addEventListener('DOMContentLoaded', function () {
-    if (typeof gtag !== 'function') return; // GA4 ще не завантажився — нічого не трекаємо
+    window.dataLayer = window.dataLayer || [];
 
     document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
         link.addEventListener('click', function () {
-            gtag('event', 'phone_click', {
-                event_category: 'contact',
-                event_label: link.getAttribute('href')
+            dataLayer.push({
+                'event': 'phone_click',
+                'event_category': 'contact',
+                'event_label': link.getAttribute('href')
             });
         });
     });
 
     document.querySelectorAll('a[href*="t.me/"]').forEach(function (link) {
         link.addEventListener('click', function () {
-            gtag('event', 'telegram_click', {
-                event_category: 'contact',
-                event_label: link.getAttribute('href')
+            dataLayer.push({
+                'event': 'telegram_click',
+                'event_category': 'contact',
+                'event_label': link.getAttribute('href')
             });
         });
     });
 });
 
-//
-// Раніше тут одразу показувався alert "заявка відправлена" — ще до
-// того, як сервер хоч якось відповів. Якщо сервер повертав помилку,
-// людина все одно бачила "успішно відправлено" і йшла з сайту,
-// думаючи, що з нею зв'яжуться. Тепер ми лише показуємо, що дані
-// відправляються; реальний результат (успіх або помилка) приходить
-// зі сторінки після перезавантаження — див. flash-повідомлення в
-// base.html.
+
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('contact-form');
 

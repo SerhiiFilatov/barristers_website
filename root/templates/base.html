@@ -9,18 +9,6 @@
     })(window,document,'script','dataLayer','GTM-NS2V6JHG');</script>
     <!-- End Google Tag Manager -->
 
-    <!-- Google tag (gtag.js) — потрібен окремо від GTM, бо весь наш
-         існуючий код (phone_click, telegram_click, form_submit_success
-         у script.js та тут нижче) написаний саме під window.gtag(),
-         а GTM сам по собі цю функцію не створює. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-53M0RX73TT"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-53M0RX73TT');
-    </script>
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Адвокатське бюро Сергія Філатова — кримінальний та адміністративний захист у Києві{% endblock %}</title>
@@ -52,12 +40,15 @@
                 <div class="flash-message flash-{{ category }}">{{ message }}</div>
                 {% if category == 'success' %}
                 <script>
-                  if (typeof gtag === 'function') {
-                    gtag('event', 'form_submit_success', {
-                      event_category: 'engagement',
-                      event_label: 'application_form'
-                    });
-                  }
+                  // Кладемо подію в dataLayer напряму — без залежності від
+                  // gtag(), якого тепер немає. GTM сам підхопить цю подію
+                  // через Custom Event тригер, налаштований у кабінеті.
+                  window.dataLayer = window.dataLayer || [];
+                  dataLayer.push({
+                    'event': 'form_submit_success',
+                    'event_category': 'engagement',
+                    'event_label': 'application_form'
+                  });
                 </script>
                 {% endif %}
             {% endfor %}
