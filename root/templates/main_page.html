@@ -130,7 +130,7 @@
                 <div class="news_cell">
                     <div class="news-card__headline">
                         {% if article.images %}
-                            <img src="{{ url_for('static', filename='uploads/' + article.images[0].filename) }}" alt="{{ article.title }}">
+                            <img src="{{ url_for('article_image', token=article.images[0].download_token) }}" alt="{{ article.title }}">
                         {% else %}
                             <img src="{{ url_for('static', filename='img/news_logo_shield.svg') }}" alt="news_logo">
                         {% endif %}

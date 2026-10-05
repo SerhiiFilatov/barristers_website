@@ -132,6 +132,15 @@ def admin_orders():
     delete_form = DeleteForm()
     return render_template("admin_orders.html", orders=orders, articles=articles, delete_form=delete_form)
 
+@app.route("/article-image/<token>")
+def article_image(token):
+    image = UploadedImg.query.filter_by(download_token=token).first()
+
+    if not image or not os.path.isfile(image.filepath):
+        abort(404)
+
+    return send_file(image.filepath)
+
 @app.route("/admin/orders/<int:order_id>/delete", methods=["POST"])
 @admin_required
 def admin_delete_order(order_id):

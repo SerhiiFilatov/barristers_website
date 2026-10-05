@@ -30,8 +30,9 @@
             {% if article.images %}
                 <div style="margin-bottom: 12px;">
                     <p style="font-size: 14px; color: #666; margin-bottom: 4px;">Поточна обкладинка:</p>
-                    <img src="{{ url_for('static', filename='uploads/' + article.images[0].filename) }}" 
-                         alt="Cover" style="max-width: 150px; border: 1px solid #ccc;">
+                        <img src="{{ url_for('article_image', token=article.images[0].download_token) }}"
+                             alt="Cover"
+                             style="max-width: 150px; border: 1px solid #ccc;">
                 </div>
                 <p style="font-size: 12px; color: #666;">Виберіть новий файл лише якщо хочете замінити поточну картинку.</p>
             {% else %}
