@@ -158,7 +158,6 @@ def admin_edit_article(article_id):
 
     form = ArticleForm(obj=article)
 
-    # Встановлюємо поточний тип статті при завантаженні сторінки (GET)
     if request.method == "GET":
         form.article_type.data = article.article_type.name
 
@@ -167,31 +166,32 @@ def admin_edit_article(article_id):
         article.description = form.description.data
         article.article_type = ArticleType[form.article_type.data]
 
-        # Якщо завантажено нову картинку, замінюємо стару
-        if form.image.data:
-            file = form.image.data
+        # Безпечно отримуємо файл напряму через request.files за ім'ям поля форми
+        file = request.files.get(form.image.name)
+
+        if file and file.filename and allowed_file(file.filename):
             filename = secure_filename(file.filename)
-            if filename and allowed_file(filename):
-                # 1. Видаляємо стару картинку з диска та бази
-                for old_img in article.images:
-                    try:
-                        if os.path.isfile(old_img.filepath):
-                            os.remove(old_img.filepath)
-                    except OSError:
-                        pass
-                    db.session.delete(old_img)
 
-                # 2. Зберігаємо нову
-                unique_name = f"article_{article.id}_{secrets.token_hex(6)}_{filename}"
-                filepath = os.path.join(app.config["UPLOAD_FOLDER"], unique_name)
-                file.save(filepath)
+            # Видаляємо стару картинку з диска та бази
+            for old_img in article.images:
+                try:
+                    if os.path.isfile(old_img.filepath):
+                        os.remove(old_img.filepath)
+                except OSError:
+                    pass
+                db.session.delete(old_img)
 
-                new_img = UploadedImg(
-                    article_id=article.id,
-                    filename=unique_name,
-                    filepath=filepath,
-                )
-                db.session.add(new_img)
+            # Зберігаємо нову
+            unique_name = f"article_{article.id}_{secrets.token_hex(6)}_{filename}"
+            filepath = os.path.join(app.config["UPLOAD_FOLDER"], unique_name)
+            file.save(filepath)
+
+            new_img = UploadedImg(
+                article_id=article.id,
+                filename=unique_name,
+                filepath=filepath,
+            )
+            db.session.add(new_img)
 
         db.session.commit()
         flash("Статтю успішно оновлено!", "success")
