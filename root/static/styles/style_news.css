@@ -106,3 +106,356 @@
     pointer-events: none;
 }
 
+
+/* =========================================
+   NEWS — TABLET / SMALL DESKTOP
+   ========================================= */
+
+@media (max-width: 1024px) {
+
+    #news_block {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .news_cell {
+        width: 42%;
+        height: 25em;
+        margin: 1em;
+    }
+
+    .news-card__headline {
+        height: 45%;
+    }
+
+    .news-card__body {
+        height: 40%;
+    }
+
+    .news-card__body p {
+        font-size: 1.6em;
+    }
+
+    .news-card__footline {
+        height: 15%;
+        font-size: 1rem;
+    }
+}
+
+
+/* =========================================
+   LANDSCAPE — SMALL DEVICES
+   ========================================= */
+
+@media (max-width: 950px) and (orientation: landscape) {
+
+    #news_block {
+        align-items: flex-start;
+    }
+
+    .news_cell {
+        width: 42%;
+        height: 22em;
+        margin: 0.8em;
+    }
+
+    .news-card__headline {
+        height: 45%;
+    }
+
+    .news-card__body {
+        height: 40%;
+    }
+
+    .news-card__body p {
+        font-size: 1.45em;
+    }
+
+    .news-card__footline {
+        height: 15%;
+        font-size: 0.95rem;
+    }
+
+    .news-card__headline img,
+    .news-card__headline svg {
+        padding: 0.7rem;
+    }
+}
+
+
+/* =========================================
+   540px — FOLDABLES / SMALL TABLETS
+   ========================================= */
+
+@media (max-width: 540px) and (min-width: 481px) {
+
+    #news_block {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .news_cell {
+        width: 80%;
+        height: 25em;
+        margin: 1em auto;
+    }
+
+    .news-card__body p {
+        font-size: 1.65em;
+    }
+
+    .news-card__footline {
+        font-size: 1rem;
+    }
+
+    .news-card__headline img,
+    .news-card__headline svg {
+        padding: 0.8rem;
+    }
+}
+
+
+/* =========================================
+   480px — ANDROID LARGE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    #news_block {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-start;
+        overflow-x: hidden;
+    }
+
+    .news_cell {
+        width: 90%;
+        height: 24em;
+        margin: 0.8em auto;
+    }
+
+    .news-card__headline {
+        height: 45%;
+    }
+
+    .news-card__headline img,
+    .news-card__headline svg {
+        width: 100%;
+        height: 100%;
+        padding: 0.6rem;
+        object-fit: contain;
+    }
+
+    .news-card__body {
+        height: 40%;
+    }
+
+    .news-card__body p {
+        font-size: 1.55em;
+        line-height: 1.05;
+        margin: 0.45em 0.4em;
+        -webkit-line-clamp: 4;
+    }
+
+    .news-card__footline {
+        height: 15%;
+        font-size: 0.95rem;
+    }
+
+    .news-card__footline img {
+        margin-left: 2em;
+        width: 22px;
+        height: 22px;
+    }
+
+    #news-button {
+        width: 14rem;
+        height: 3.2rem;
+        margin-top: 1em;
+    }
+
+    #news-button p {
+        font-size: 1.5em;
+    }
+}
+
+
+/* =========================================
+   428px — IPHONE PRO MAX
+   ========================================= */
+
+@media (max-width: 428px) {
+
+    .news_cell {
+        width: 92%;
+        height: 23em;
+    }
+
+    .news-card__body p {
+        font-size: 1.5em;
+    }
+
+    .news-card__footline {
+        font-size: 0.9rem;
+    }
+
+    #news-button {
+        width: 70%;
+        height: 3.2rem;
+    }
+
+    #news-button p {
+        font-size: 1.4em;
+    }
+}
+
+
+/* =========================================
+   414px — IPHONE PLUS
+   ========================================= */
+
+@media (max-width: 414px) {
+
+    .news_cell {
+        width: 92%;
+        height: 22.5em;
+    }
+
+    .news-card__body p {
+        font-size: 1.45em;
+    }
+
+    .news-card__footline {
+        font-size: 0.88rem;
+    }
+
+    .news-card__footline img {
+        width: 21px;
+        height: 21px;
+        margin-left: 1.5em;
+    }
+
+    #news-button {
+        width: 72%;
+        height: 3.1rem;
+    }
+
+    #news-button p {
+        font-size: 1.35em;
+    }
+}
+
+
+/* =========================================
+   390px — IPHONE 12 PRO
+   ========================================= */
+
+@media (max-width: 390px) {
+
+    .news_cell {
+        width: 93%;
+        height: 22em;
+    }
+
+    .news-card__body p {
+        font-size: 1.4em;
+    }
+
+    .news-card__footline {
+        font-size: 0.85rem;
+    }
+
+    #news-button {
+        width: 75%;
+        height: 3rem;
+    }
+}
+
+
+/* =========================================
+   375px — IPHONE X / 13 MINI
+   ========================================= */
+
+@media (max-width: 375px) {
+
+    .news_cell {
+        width: 94%;
+        height: 21.5em;
+    }
+
+    .news-card__body p {
+        font-size: 1.35em;
+    }
+
+    .news-card__footline {
+        font-size: 0.82rem;
+    }
+
+    .news-card__footline img {
+        width: 20px;
+        height: 20px;
+        margin-left: 1em;
+    }
+
+    #news-button {
+        width: 78%;
+        height: 2.9rem;
+    }
+
+    #news-button p {
+        font-size: 1.3em;
+    }
+}
+
+
+/* =========================================
+   320px — IPHONE SE / VERY SMALL SCREENS
+   ========================================= */
+
+@media (max-width: 320px) {
+
+    .news_cell {
+        width: 95%;
+        height: 20.5em;
+        margin: 0.6em auto;
+    }
+
+    .news-card__headline {
+        height: 44%;
+    }
+
+    .news-card__body {
+        height: 41%;
+    }
+
+    .news-card__footline {
+        height: 15%;
+        font-size: 0.78rem;
+    }
+
+    .news-card__body p {
+        font-size: 1.25em;
+        margin: 0.4em 0.35em;
+    }
+
+    .news-card__footline img {
+        width: 18px;
+        height: 18px;
+        margin-left: 0.7em;
+    }
+
+    #news-button {
+        width: 85%;
+        height: 2.8rem;
+    }
+
+    #news-button p {
+        font-size: 1.2em;
+    }
+}
+
