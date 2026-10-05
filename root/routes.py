@@ -19,7 +19,7 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
-ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'doc', 'docx', 'rtf', 'xls', 'xlsx'}
+ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'doc', 'docx', 'rtf', 'xls', 'xlsx', "svg"}
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
@@ -51,8 +51,6 @@ def admin_login():
 def admin_logout():
     session.pop("is_admin", None)
     return redirect(url_for("admin_login"))
-
-
 
 @app.route("/admin/articles/new", methods=["GET", "POST"])
 @admin_required
