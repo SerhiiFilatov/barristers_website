@@ -281,11 +281,16 @@
         margin-top: 1em;
         margin-bottom: 2em;
     }
+    
     #button_frame {
-        width: 70%;
-        height: 3.5rem;
-        margin: 0 auto;
-    }
+            width: 85%; /* Збільшуємо ширину, щоб тексту було більше місця */
+            height: auto; /* ДОЗВОЛЯЄМО КНОПЦІ ТЯГНУТИСЯ ЗА ТЕКСТОМ */
+            min-height: 3.5rem; /* Захист від занадто тонкої кнопки */
+            padding: 0.8rem 0; /* Додаємо внутрішні відступи зверху і знизу */
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
     #button_frame p {
         font-size: 1.4em;
     }
