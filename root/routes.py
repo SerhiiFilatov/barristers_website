@@ -53,13 +53,14 @@ def admin_logout():
     return redirect(url_for("admin_login"))
 
 
+
 @app.route("/admin/articles/new", methods=["GET", "POST"])
 @admin_required
 def admin_article_create():
     form = ArticleForm()
 
     if form.validate_on_submit():
-        # 1. Створюємо запис статті
+        # 1. Створюємо статтю
         new_article = Article(
             title=form.title.data,
             description=form.description.data,
@@ -67,13 +68,20 @@ def admin_article_create():
         )
 
         db.session.add(new_article)
-        db.session.commit()  # отримуємо new_article.id
+        db.session.commit()
 
-        # 2. Обробляємо обкладинку
+        # 2. Перевіряємо завантажений файл
         file = form.image.data
+
+        print("=== ARTICLE IMAGE DEBUG ===")
+        print("file:", file)
+        print("filename:", file.filename if file else None)
 
         if file and file.filename:
             filename = secure_filename(file.filename)
+
+            print("secure filename:", filename)
+            print("allowed_file:", allowed_file(filename))
 
             if filename and allowed_file(filename):
                 unique_name = (
@@ -86,7 +94,12 @@ def admin_article_create():
                     unique_name
                 )
 
+                print("UPLOAD_FOLDER:", app.config["UPLOAD_FOLDER"])
+                print("filepath:", filepath)
+
                 file.save(filepath)
+
+                print("file exists after save:", os.path.isfile(filepath))
 
                 uploaded_img = UploadedImg(
                     article_id=new_article.id,
@@ -95,8 +108,13 @@ def admin_article_create():
                 )
 
                 db.session.add(uploaded_img)
+                db.session.commit()
 
-        db.session.commit()
+                print("UploadedImg created:", uploaded_img.id)
+            else:
+                print("!!! FILE REJECTED BY allowed_file !!!")
+        else:
+            print("!!! NO FILE RECEIVED !!!")
 
         flash("Статтю успішно додано!", "success")
         return redirect(url_for("admin_orders"))
@@ -105,6 +123,7 @@ def admin_article_create():
         "admin_article_create.html",
         form=form
     )
+
 
 @app.route("/admin/orders")
 @admin_required
