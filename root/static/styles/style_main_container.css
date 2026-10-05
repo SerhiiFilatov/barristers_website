@@ -205,8 +205,12 @@
         align-items: flex-start;
     }
     #button_frame {
-        width: 85%;
-        margin-left: 0;
+        width: 85%; /* Збільшуємо ширину, щоб тексту було більше місця */
+        height: auto; /* ДОЗВОЛЯЄМО КНОПЦІ ТЯГНУТИСЯ ЗА ТЕКСТОМ */
+        min-height: 3.5rem; /* Захист від занадто тонкої кнопки */
+        padding: 0.8rem 0; /* Додаємо внутрішні відступи зверху і знизу */
+        margin: 0 auto;
+        box-sizing: border-box;
     }
 }
 
@@ -281,14 +285,13 @@
         margin-top: 1em;
         margin-bottom: 2em;
     }
-    
     #button_frame {
-            width: 85%; /* Збільшуємо ширину, щоб тексту було більше місця */
-            height: auto; /* ДОЗВОЛЯЄМО КНОПЦІ ТЯГНУТИСЯ ЗА ТЕКСТОМ */
-            min-height: 3.5rem; /* Захист від занадто тонкої кнопки */
-            padding: 0.8rem 0; /* Додаємо внутрішні відступи зверху і знизу */
-            margin: 0 auto;
-            box-sizing: border-box;
+        width: 85%; /* Збільшуємо ширину, щоб тексту було більше місця */
+        height: auto; /* ДОЗВОЛЯЄМО КНОПЦІ ТЯГНУТИСЯ ЗА ТЕКСТОМ */
+        min-height: 3.5rem; /* Захист від занадто тонкої кнопки */
+        padding: 0.8rem 0; /* Додаємо внутрішні відступи зверху і знизу */
+        margin: 0 auto;
+        box-sizing: border-box;
         }
 
     #button_frame p {
@@ -301,9 +304,7 @@
     #text_slogan_frame {
         font-size: 3.0em;
     }
-    #button_frame {
-        height: 3.5rem;
-    }
+
 }
 
 /* 414px (iPhone Plus) */
@@ -311,9 +312,7 @@
     #text_slogan_frame {
         font-size: 2.9em;
     }
-    #button_frame {
-        height: 3.4rem;
-    }
+
     #button_frame p {
         font-size: 1.35em;
     }
@@ -324,9 +323,7 @@
     #text_slogan_frame {
         font-size: 2.7em;
     }
-    #button_frame {
-        height: 3.3rem;
-    }
+
 }
 
 /* 375px (iPhone X/13 mini) */
@@ -334,9 +331,7 @@
     #text_slogan_frame {
         font-size: 2.5em;
     }
-    #button_frame {
-        height: 3.2rem;
-    }
+
     #button_frame p {
         font-size: 1.3em;
     }
@@ -347,10 +342,7 @@
     #text_slogan_frame {
         font-size: 2.2em;
     }
-    #button_frame {
-        width: 85%;
-        height: 3rem;
-    }
+
     #button_frame p {
         font-size: 1.2em;
     }
