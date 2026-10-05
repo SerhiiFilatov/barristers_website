@@ -245,10 +245,11 @@
         object-fit: contain;
     }
 
-        /* ДОДАЙТЕ ЦЕ ПОРУЧ ВСЕРЕДИНІ @media (max-width: 480px) */
+    /* ДОДАЙТЕ ЦЕ ПОРУЧ ВСЕРЕДИНІ @media (max-width: 480px) */
     #foto_frame .desktop-img {
         display: none !important; /* Ховаємо десктопну картинку на мобілках */
     }
+
     #foto_frame .mobile-img {
         display: block !important; /* Показуємо мобільну картинку на мобілках */
         max-width: 100%;
