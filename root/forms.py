@@ -21,7 +21,7 @@ class ArticleForm(FlaskForm):
         choices=[(ArticleType.NEWS.name, "Новина"), (ArticleType.ANALYTICS.name, "Аналітика")],
         validators=[DataRequired()]
     )
-    images = MultipleFileField("Зображення (Обкладинка)")
+    image = MultipleFileField("Зображення (Обкладинка)")
     submit = SubmitField("Зберегти статтю")
 
 class DeleteForm(FlaskForm):

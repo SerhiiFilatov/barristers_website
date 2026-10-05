@@ -25,7 +25,7 @@
         </div>
 
         <div style="margin-bottom: 24px; border: 1px solid #eee; padding: 16px; background: #fafafa;">
-            {{ form.images.label(style="display: block; margin-bottom: 8px; font-weight: bold;") }}
+            {{ form.image.label(style="display: block; margin-bottom: 8px; font-weight: bold;") }}
             
             {% if article.images %}
                 <div style="margin-bottom: 12px;">
@@ -38,7 +38,7 @@
                 <p style="font-size: 12px; color: #666; margin-bottom: 12px;">Зображення не завантажено. Використовується заглушка.</p>
             {% endif %}
 
-            {{ form.images(style="width: 100%; font-family: Georgia, serif; font-size: 16px;") }}
+            {{ form.image(style="width: 100%; font-family: Georgia, serif; font-size: 16px;") }}
         </div>
 
         {{ form.submit(value="Оновити статтю", style="width: 100%; padding: 14px; background: #0d0d0d; color: #fff; border: none; font-family: Georgia, serif; font-size: 16px; cursor: pointer;") }}
