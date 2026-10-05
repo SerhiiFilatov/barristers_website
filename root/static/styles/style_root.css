@@ -119,13 +119,13 @@ body {
     width: 60%;
     display: flex;
     flex-direction: column;
-    margin-top: 2em;
+    /*margin-top: 2em;*/
     background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
 }
 
 #about_us {
     width: 60%;
-    margin-top: 2em;
+    /*margin-top: 2em;*/
     display: flex;
     flex-direction: column;
     background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
@@ -134,7 +134,7 @@ body {
 
 #projects {
     width: 60%;
-    margin-top: 2em;
+    /*margin-top: 2em;*/
     display: flex;
     flex-direction: column;
     background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
@@ -142,7 +142,7 @@ body {
 
 #news {
     width: 60%;
-    margin-top: 2em;
+    /*margin-top: 2em;*/
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -154,7 +154,7 @@ body {
     width: 60%;
     display: flex;
     flex-direction: column;
-        background: linear-gradient(to bottom, #FFFFFF, #EEEAE4);
+    background: linear-gradient(to bottom, #FFFFFF, #EEEAE4);
 }
 
 
@@ -172,7 +172,6 @@ body {
     #main_container {
         min-height: 90vh
     }
-
 
     #divider::before,
     #divider_small::before {
