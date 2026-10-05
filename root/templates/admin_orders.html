@@ -4,7 +4,6 @@
     <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;">
         <div style="display: flex; align-items: baseline; gap: 20px;">
             <h1 style="font-size: 28px; margin: 0;">Заявки</h1>
-            <a href="{{ url_for('admin_article_create') }}" style="color: #BD2A2E; font-size: 15px; font-weight: bold; text-decoration: none;">+ Додати статтю</a>
         </div>
         <a href="{{ url_for('admin_logout') }}" style="color: #666; font-size: 14px;">Вийти</a>
     </div>
@@ -55,6 +54,7 @@
 
     <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;">
         <h2 style="font-size: 24px; margin: 0;">Публікації</h2>
+        <a href="{{ url_for('admin_article_create') }}" style="color: #BD2A2E; font-size: 15px; font-weight: bold; text-decoration: none;">+ Додати статтю</a>
     </div>
 
     {% if not articles %}
