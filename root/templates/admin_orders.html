@@ -51,5 +51,43 @@
         </form>
     </div>
     {% endfor %}
+<hr style="margin: 40px 0; border: 0; border-top: 1px solid #ccc;">
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;">
+        <h2 style="font-size: 24px; margin: 0;">Публікації</h2>
+    </div>
+
+    {% if not articles %}
+        <p>Поки що немає жодної публікації.</p>
+    {% endif %}
+
+    {% for article in articles %}
+    <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <strong style="font-size: 18px;">{{ article.title }}</strong>
+            <span style="color: #666; font-size: 14px; font-weight: bold;">
+                {{ "Новина" if article.article_type.name == "NEWS" else "Аналітика" }}
+            </span>
+        </div>
+        <p style="margin: 12px 0; color: #333;">{{ article.description }}</p>
+
+        <div style="display: flex; gap: 12px; margin-top: 16px; align-items: center;">
+            <a href="{{ url_for('admin_edit_article', article_id=article.id) }}"
+               style="background: #0d0d0d; color: #fff; padding: 8px 16px; text-decoration: none; font-size: 14px;">
+                Редагувати
+            </a>
+
+            <form method="POST" action="{{ url_for('admin_delete_article', article_id=article.id) }}"
+                  onsubmit="return confirm('Видалити статтю {{ article.title }}? Це незворотно.');" style="margin: 0;">
+                {{ delete_form.hidden_tag() }}
+                <button type="submit"
+                        style="background: #BD2A2E; color: #fff; border: none; padding: 8px 16px;
+                               font-family: Georgia, serif; cursor: pointer; font-size: 14px;">
+                    Видалити
+                </button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
 </div>
 {% endblock %}

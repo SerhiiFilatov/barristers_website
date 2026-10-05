@@ -97,8 +97,10 @@ def admin_article_create():
 @admin_required
 def admin_orders():
     orders = CustomerOrder.query.order_by(CustomerOrder.id.desc()).all()
+    # Отримуємо всі статті для виведення на тій же сторінці
+    articles = db.session.scalars(db.select(Article).order_by(Article.id.desc())).unique().all()
     delete_form = DeleteForm()
-    return render_template("admin_orders.html", orders=orders, delete_form=delete_form)
+    return render_template("admin_orders.html", orders=orders, articles=articles, delete_form=delete_form)
 
 @app.route("/admin/orders/<int:order_id>/delete", methods=["POST"])
 @admin_required
@@ -124,6 +126,78 @@ def admin_delete_order(order_id):
     flash(f"Заявку №{order_id} видалено.", "success")
     return redirect(url_for("admin_orders"))
 
+
+# Маршрут для видалення статті
+@app.route("/admin/articles/<int:article_id>/delete", methods=["POST"])
+@admin_required
+def admin_delete_article(article_id):
+    form = DeleteForm()
+    if form.validate_on_submit():
+        article = db.session.get(Article, article_id)
+        if article:
+            # Видаляємо фізичні файли картинок з диска
+            for img in article.images:
+                try:
+                    if os.path.isfile(img.filepath):
+                        os.remove(img.filepath)
+                except OSError:
+                    traceback.print_exc()
+
+            db.session.delete(article)
+            db.session.commit()
+            flash(f"Статтю '{article.title}' видалено.", "success")
+    return redirect(url_for("admin_orders"))
+
+
+@app.route("/admin/articles/<int:article_id>/edit", methods=["GET", "POST"])
+@admin_required
+def admin_edit_article(article_id):
+    article = db.session.get(Article, article_id)
+    if not article:
+        abort(404)
+
+    form = ArticleForm(obj=article)
+
+    # Встановлюємо поточний тип статті при завантаженні сторінки (GET)
+    if request.method == "GET":
+        form.article_type.data = article.article_type.name
+
+    if form.validate_on_submit():
+        article.title = form.title.data
+        article.description = form.description.data
+        article.article_type = ArticleType[form.article_type.data]
+
+        # Якщо завантажено нову картинку, замінюємо стару
+        if form.image.data:
+            file = form.image.data
+            filename = secure_filename(file.filename)
+            if filename and allowed_file(filename):
+                # 1. Видаляємо стару картинку з диска та бази
+                for old_img in article.images:
+                    try:
+                        if os.path.isfile(old_img.filepath):
+                            os.remove(old_img.filepath)
+                    except OSError:
+                        pass
+                    db.session.delete(old_img)
+
+                # 2. Зберігаємо нову
+                unique_name = f"article_{article.id}_{secrets.token_hex(6)}_{filename}"
+                filepath = os.path.join(app.config["UPLOAD_FOLDER"], unique_name)
+                file.save(filepath)
+
+                new_img = UploadedImg(
+                    article_id=article.id,
+                    filename=unique_name,
+                    filepath=filepath,
+                )
+                db.session.add(new_img)
+
+        db.session.commit()
+        flash("Статтю успішно оновлено!", "success")
+        return redirect(url_for("admin_orders"))
+
+    return render_template("admin_article_edit.html", form=form, article=article)
 @app.route('/criminal-defense')
 def criminal_defense():
     return render_template('criminal_defense.html')
