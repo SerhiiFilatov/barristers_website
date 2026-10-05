@@ -1,7 +1,7 @@
+import enum
 import secrets
-from typing import Optional
 from datetime import datetime, timezone
-from sqlalchemy import String, Text, Integer, text, Boolean, BigInteger, func
+from sqlalchemy import String, Text, text, Boolean, Enum, func
 import sqlalchemy.orm as so
 from root import db
 
@@ -65,6 +65,30 @@ class UploadedFile(db.Model):
 
     order = db.relationship("CustomerOrder", back_populates="files")
 
+class ArticleType(enum.Enum):
+    NEWS = "NEWS"
+    ANALYTICS = "ANALYTICS"
 
 
+class Article(db.Model):
+    id: so.Mapped[int] = so.mapped_column(primary_key=True)
+    title: so.Mapped[str] = so.mapped_column(String(255))
+    description: so.Mapped[str] = so.mapped_column(String(512))
+    article_type: so.Mapped[ArticleType] = so.mapped_column(
+        Enum(ArticleType, native_enum=False),
+        default=ArticleType.NEWS
+    )
+    images = db.relationship("UploadedImg", back_populates="article", cascade="all, delete-orphan")
 
+class UploadedImg(db.Model):
+    id: so.Mapped[int] = so.mapped_column(primary_key=True)
+    article_id: so.Mapped[int] = so.mapped_column(db.ForeignKey("article.id"))
+    filename: so.Mapped[str] = so.mapped_column(String(255))
+    filepath: so.Mapped[str] = so.mapped_column(String(512))
+    download_token: so.Mapped[str] = so.mapped_column(
+        String(64),
+        unique=True,
+        index=True,
+        default=generate_download_token,
+    )
+    article = db.relationship("Article", back_populates="images")

@@ -2,9 +2,32 @@
 
 :root {
     --color-bg: #EEEAE4;
-    --color-button: #101d3d;
+    --color-button: #000000;
     --color-button-hover: #720505;
     --color-main: #ffffff;
+}
+
+html {
+    scrollbar-color: var(--color-button) var(--color-bg);
+}
+
+/* Скроллбар для Chrome, Safari, Edge */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: black;
+    border-radius: 0 !important;
+    border: none !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-button-hover);
 }
 
 body {
@@ -12,6 +35,8 @@ body {
     color: #0D0D0D;
     margin: 0;
     overflow-y: auto;
+
+
 }
 
 #primary_container {
@@ -87,6 +112,7 @@ body {
     display: flex;
     flex-direction: column;
     background: linear-gradient(to bottom, #EEEAE4, #FFFFFF);
+
 }
 
 #practise_container {
@@ -114,6 +140,15 @@ body {
     background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
 }
 
+#news {
+    width: 60%;
+    margin-top: 2em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
+    border: #b20821;
+}
 
 #contacts {
     width: 60%;

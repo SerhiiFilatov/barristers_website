@@ -1,0 +1,107 @@
+#news_block {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+}
+
+.news_сell {
+    margin: 1em;
+    width: 30%;
+    height: 25em;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid;
+    border-color: rgba(0, 0, 0, 0.3);
+    /*background: linear-gradient(to bottom, #ffffff, #eeeae4, #ffffff);*/
+}
+
+.news-card__headline {
+    height: 45%;
+    border-bottom: 0.3px solid rgba(0, 0, 0, 0.3);
+    /* Додаємо приховування всього, що виходить за межі блоку */
+    overflow: hidden;
+    /* Вирівнювання по центру на випадок завантаження нестандартних зображень */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eeeae4;
+}
+
+.news-card__headline img,
+.news-card__headline svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Добавляем немного "воздуха", чтобы логотип не прилипал вплотную к рамкам ячейки */
+    padding: 1rem;
+    display: block;
+}
+
+.news-card__body {
+    height: 40%;
+    overflow: hidden;
+}
+
+.news-card__body p {
+    font-size: 1.8em;
+    font-family: "Open Sans", sans-serif;
+    line-height: 1.05;
+    color: #000000;
+    margin: 0.5em 0.3em 0.5em 0.3em;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-card__footline {
+    font-family: "Roboto Flex", sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: #000000;
+    display: flex;
+    height: 15%;
+    justify-content: space-around;
+    align-items: center;
+    text-align: right;
+    border-top: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.news-card__footline img {
+    margin-left: 6em;
+    width: 25px;
+    height: 25px;
+}
+
+#news-button {
+    width: 15rem;
+    height: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #0d0d0d;
+    transition:
+        background 0.3s ease,
+        transform 0.2s ease;
+    cursor: pointer;
+    margin-top: 1em;
+}
+
+#news-button:hover {
+    background: #720505;
+    transform: scale(1.02);
+}
+
+#news-button p {
+    margin: 0;
+    font-family: "Roboto Flex", sans-serif;
+    color: white;
+    font-size: 1.8em;
+    text-align: center;
+    pointer-events: none;
+}
+

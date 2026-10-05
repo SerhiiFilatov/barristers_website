@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
+    <!-- Базовый бежевый фон -->
+    <rect width="100%" height="100%" fill="#eeeae4" />
+
+    <!-- Чертежная сетка -->
+    <line x1="0" y1="125" x2="400" y2="125" stroke="#0d0d0d" stroke-width="1" opacity="0.15" />
+    <line x1="200" y1="0" x2="200" y2="250" stroke="#0d0d0d" stroke-width="1" opacity="0.15" />
+
+    <!-- Технические пунктирные линии баланса -->
+    <line x1="120" y1="82" x2="120" y2="230" stroke="#0d0d0d" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+    <line x1="280" y1="82" x2="280" y2="230" stroke="#0d0d0d" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+
+    <!-- П'єдестал та центральна опора (тільки контури) -->
+    <polygon points="140,230 260,230 230,200 170,200" fill="none" stroke="#0d0d0d" stroke-width="2" />
+    <rect x="185" y="80" width="30" height="120" fill="none" stroke="#101d3d" stroke-width="2" />
+
+    <!-- Головна перекладина -->
+    <rect x="100" y="70" width="200" height="12" fill="none" stroke="#101d3d" stroke-width="2" />
+
+    <!-- Ліва та права чаші терезів (прозорі контури з кольоровими рамками) -->
+    <polygon points="120,82 160,150 80,150" fill="none" stroke="#BD2A2E" stroke-width="2.5" />
+    <polygon points="280,82 320,150 240,150" fill="none" stroke="#720505" stroke-width="2.5" />
+
+    <!-- Центральний ромб-вершина -->
+    <polygon points="200,30 225,60 200,90 175,60" fill="none" stroke="#BD2A2E" stroke-width="2.5" />
+    
+    <!-- Дополнительные элементы крепежа (мелкие детали чертежа) -->
+    <circle cx="200" cy="76" r="3" fill="none" stroke="#0d0d0d" stroke-width="1.5" />
+    <circle cx="120" cy="76" r="3" fill="none" stroke="#0d0d0d" stroke-width="1.5" />
+    <circle cx="280" cy="76" r="3" fill="none" stroke="#0d0d0d" stroke-width="1.5" />
+</svg>

@@ -9,8 +9,8 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from flask import send_file, abort
 
 from root import app, db
-from root.forms import ApplicationForm, DeleteForm
-from root.models import CustomerOrder, UploadedFile
+from root.forms import ApplicationForm, DeleteForm, ArticleForm
+from root.models import CustomerOrder, UploadedFile, ArticleType, Article, UploadedImg
 
 
 UPLOAD_FOLDER = os.path.join(os.getcwd(), "uploads")
@@ -25,7 +25,8 @@ def allowed_file(filename):
 
 @app.route('/')
 def main():
-    return render_template('main_page.html')
+    articles = db.session.scalars(db.select(Article).order_by(Article.id.desc())).unique().all()
+    return render_template('main_page.html', articles=articles)
 
 def admin_required(view):
     @wraps(view)
@@ -50,6 +51,47 @@ def admin_login():
 def admin_logout():
     session.pop("is_admin", None)
     return redirect(url_for("admin_login"))
+
+
+@app.route("/admin/articles/new", methods=["GET", "POST"])
+@admin_required
+def admin_article_create():
+    form = ArticleForm()
+
+    if form.validate_on_submit():
+        # 1. Створюємо запис статті
+        new_article = Article(
+            title=form.title.data,
+            description=form.description.data,
+            # Отримуємо Enum за його рядковим ім'ям
+            article_type=ArticleType[form.article_type.data]
+        )
+        db.session.add(new_article)
+        db.session.commit()  # Зберігаємо, щоб отримати new_article.id
+
+        # 2. Обробляємо завантажені картинки
+        files = request.files.getlist(form.images.name) or []
+        for file in files:
+            if file and file.filename and allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                # Унікальне ім'я для збереження на диску
+                unique_name = f"article_{new_article.id}_{secrets.token_hex(6)}_{filename}"
+                filepath = os.path.join(app.config["UPLOAD_FOLDER"], unique_name)
+                file.save(filepath)
+
+                # Зберігаємо unique_name в filename, щоб Jinja2 міг знайти файл у папці uploads
+                uploaded_img = UploadedImg(
+                    article_id=new_article.id,
+                    filename=unique_name,
+                    filepath=filepath,
+                )
+                db.session.add(uploaded_img)
+
+        db.session.commit()
+        flash("Статтю успішно додано!", "success")
+        return redirect(url_for("admin_orders"))
+
+    return render_template("admin_article_create.html", form=form)
 
 @app.route("/admin/orders")
 @admin_required
