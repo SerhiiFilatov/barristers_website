@@ -236,15 +236,15 @@
 
 @media (max-width: 480px) {
 
-    #news_block {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: flex-start;
-        overflow-x: hidden;
-    }
+    /*#news_block {*/
+    /*    width: 100%;*/
+    /*    display: flex;*/
+    /*    flex-direction: column;*/
+    /*    flex-wrap: nowrap;*/
+    /*    align-items: center;*/
+    /*    justify-content: flex-start;*/
+    /*    overflow-x: hidden;*/
+    /*}*/
 
     .news_cell {
         width: 90%;
@@ -294,6 +294,55 @@
 
     #news-button p {
         font-size: 1.5em;
+    }
+
+    #news_block {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory; /* Включаем прилипание при скролле */
+        -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+        scrollbar-width: none; /* Скрываем скроллбар в Firefox */
+        width: 100%;
+        padding-bottom: 10px;
+        gap: 15px; /* Расстояние между карточками */
+    }
+
+    /* Скрываем скроллбар в Chrome, Safari, Edge */
+    #news_block::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Настройки отдельной карточки */
+    .news_cell {
+        /* Занимаем 85% ширины, чтобы следующая карточка "выглядывала" сбоку */
+        flex: 0 0 85%;
+        scroll-snap-align: center; /* Центрируем карточку при остановке свайпа */
+        box-sizing: border-box;
+    }
+
+    /* Стили для точек-индикаторов, которые генерирует JS */
+    .news-carousel-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 15px;
+        width: 100%;
+    }
+
+    .news-carousel-dots span {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #d3d3d3; /* Светло-серый цвет неактивной точки */
+        transition: background-color 0.3s ease;
+    }
+
+    .news-carousel-dots span.active {
+        background-color: #101d3d; /* Темно-синий цвет активной точки из вашего дизайна */
     }
 }
 
