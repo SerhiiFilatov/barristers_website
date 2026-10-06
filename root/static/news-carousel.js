@@ -34,3 +34,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
     cells.forEach(function (cell) { observer.observe(cell); });
 });
+// Переменные для отслеживания свайпа
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    // Запоминаем начальную точку касания
+    track.addEventListener('touchstart', function(e) {
+        isDragging = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    // Проверяем, сдвинулся ли палец
+    track.addEventListener('touchmove', function(e) {
+        let currentX = e.touches[0].clientX;
+        let currentY = e.touches[0].clientY;
+
+        // Если движение составило больше 10 пикселей по любой из осей - это свайп
+        if (Math.abs(currentX - startX) > 10 || Math.abs(currentY - startY) > 10) {
+            isDragging = true;
+        }
+    }, { passive: true });
+
+    // Перехватываем клик
+    track.addEventListener('click', function(e) {
+        // Находим ближайшую карточку-ссылку, по которой кликнули
+        const clickedCard = e.target.closest('.news_cell');
+
+        // Если клик был по карточке и при этом был зафиксирован свайп — отменяем переход
+        if (clickedCard && isDragging) {
+            e.preventDefault();
+        }
+    });
