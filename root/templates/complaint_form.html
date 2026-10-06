@@ -52,9 +52,12 @@
                 </div>
 
                 <div class="checkbox-wrapper">
-                    {{ form.agreement_with_the_rules() }}
+                    {{ form.agreement_with_the_rules(required=True) }}
                     {{ form.agreement_with_the_rules.label }}
                 </div>
+                {% for error in form.agreement_with_the_rules.errors %}
+                    <span style="color: red; font-size: 0.85em; display: block; margin-top: 5px;">{{ error }}</span>
+                {% endfor %}
                 <div class="form-group">
                     {{ form.submit(class="submit-button") }}
                 </div>

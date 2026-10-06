@@ -135,6 +135,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (form) {
         form.addEventListener('submit', function (e) {
+    // Якщо форма не пройшла валідацію HTML5 (наприклад, немає галочки),
+    // зупиняємо виконання скрипта і дозволяємо браузеру показати помилку
+            if (!form.checkValidity()) {
+                return;
+            }
+
             const submitBtn = form.querySelector('.submit-button');
             if (submitBtn) {
                 submitBtn.value = 'Відправлення даних...';
