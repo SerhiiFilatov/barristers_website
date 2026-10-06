@@ -364,6 +364,7 @@ def sitemap_xml():
         ('/administrative-defense', '0.9'),
         ('/property-disputes', '0.8'),
         ('/anti-corruption', '0.8'),
+        ('/publications', '0.8'),
     ]
     base = 'https://advokat-filatov.help'
     parts = ['<?xml version="1.0" encoding="UTF-8"?>']
