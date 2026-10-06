@@ -64,18 +64,27 @@ body {
 }
 
 #flash-messages {
+    position: fixed; /* Фиксируем поверх экрана */
+    top: 80px; /* Отступ сверху (меняйте эту цифру, чтобы опустить ниже/выше) */
+    left: 50%; /* Сдвигаем на середину... */
+    transform: translateX(-50%); /* ...и центрируем точно по центру */
+    z-index: 9999; /* Гарантируем, что уведомление будет поверх всех других элементов */
+
+    width: 100%; /* Занимает всю доступную ширину до max-width */
     max-width: 460px;
-    margin: 0 auto;
     padding: 0 24px;
+    box-sizing: border-box; /* Чтобы padding не ломал ширину */
 }
 
 .flash-message {
     font-family: Georgia, serif;
     padding: 14px 18px;
     margin-top: 16px;
-    border-radius: 2px;
+    border-radius: 4px; /* Чуть скруглил углы для красоты */
     font-size: 15px;
     line-height: 1.4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Добавил легкую тень, чтобы оно лучше читалось поверх текста */
+    text-align: center; /* Текст по центру */
 }
 
 .flash-success {
