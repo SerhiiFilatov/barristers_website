@@ -227,6 +227,12 @@
     .news-card__headline svg {
         padding: 0.8rem;
     }
+
+    #news-button {
+        width: 15em;
+        height: 3.2rem;
+        margin-top: 1em;
+    }
 }
 
 
@@ -246,11 +252,11 @@
     /*    overflow-x: hidden;*/
     /*}*/
 
-    .news_cell {
-        width: 90%;
-        height: 24em;
-        margin: 0.8em auto;
-    }
+    /*.news_cell {*/
+    /*    width: 90%;*/
+    /*    height: 24em;*/
+    /*    margin: 0.8em auto;*/
+    /*}*/
 
     .news-card__headline {
         height: 45%;
@@ -287,7 +293,7 @@
     }
 
     #news-button {
-        width: 14rem;
+        width: 11em;
         height: 3.2rem;
         margin-top: 1em;
     }
@@ -367,8 +373,9 @@
     }
 
     #news-button {
-        width: 70%;
+        width: 11em;
         height: 3.2rem;
+        margin-top: 1em;
     }
 
     #news-button p {
@@ -403,8 +410,9 @@
     }
 
     #news-button {
-        width: 72%;
-        height: 3.1rem;
+        width: 11em;
+        height: 3.2rem;
+        margin-top: 1em;
     }
 
     #news-button p {
