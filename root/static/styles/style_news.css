@@ -40,12 +40,12 @@
     display: block;
 }
 
-.news-card__body {
+#news-card__body {
     height: 40%;
     overflow: hidden;
 }
 
-.news-card__body p {
+#news-card__body p {
     font-size: 1.5em;
     font-family: "Open Sans", sans-serif;
     line-height: 1.05;
@@ -143,11 +143,11 @@
         height: 45%;
     }
 
-    .news-card__body {
+    #news-card__body {
         height: 40%;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.6em;
     }
 
@@ -178,11 +178,11 @@
         height: 45%;
     }
 
-    .news-card__body {
+    #news-card__body {
         height: 40%;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.45em;
     }
 
@@ -215,7 +215,7 @@
         margin: 1em auto;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.65em;
     }
 
@@ -270,11 +270,11 @@
         object-fit: contain;
     }
 
-    .news-card__body {
+    #news-card__body {
         height: 40%;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.55em;
         line-height: 1.05;
         margin: 0.45em 0.4em;
@@ -364,7 +364,7 @@
         height: 23em;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.5em;
     }
 
@@ -395,7 +395,7 @@
         height: 22.5em;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.45em;
     }
 
@@ -432,7 +432,7 @@
         height: 22em;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.4em;
     }
 
@@ -458,7 +458,7 @@
         height: 21.5em;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.35em;
     }
 
@@ -499,7 +499,7 @@
         height: 44%;
     }
 
-    .news-card__body {
+    #news-card__body {
         height: 41%;
     }
 
@@ -508,7 +508,7 @@
         font-size: 0.78rem;
     }
 
-    .news-card__body p {
+    #news-card__body p {
         font-size: 1.25em;
         margin: 0.4em 0.35em;
     }

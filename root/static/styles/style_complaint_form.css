@@ -204,6 +204,7 @@
 /* Ландшафтный режим */
 @media (max-width: 950px) and (orientation: landscape) {
     #form_main_block {
+        width: 100%;
         padding-bottom: 1rem;
     }
     #form_title p {
@@ -225,6 +226,10 @@
 
 /* 768px (Tablets) */
 @media (max-width: 768px) {
+    #form_main_block {
+        width: 100%;
+    }
+
     #form_title p {
         font-size: 2rem;
         letter-spacing: 0.25rem;
@@ -275,6 +280,10 @@
 
 /* 480px */
 @media (max-width: 480px) {
+    #form_main_block {
+        width: 100%;
+    }
+
     #form_title p {
         font-size: 1.6rem;
         letter-spacing: 0.15rem;
@@ -306,6 +315,10 @@
 
 /* 428px (iPhone Pro Max) */
 @media (max-width: 428px) {
+    #form_main_block {
+        width: 100%;
+    }
+
     #form_title p {
         font-size: 1.55rem;
     }
@@ -322,6 +335,9 @@
 
 /* 414px (iPhone Plus) */
 @media (max-width: 414px) {
+    #form_main_block {
+        width: 100%;
+    }
     #form_title {
         padding: 1rem 0;
     }
@@ -342,6 +358,9 @@
 
 /* 390px (iPhone 12 Pro) */
 @media (max-width: 390px) {
+    #form_main_block {
+        width: 100%;
+    }
     #form_title p {
         font-size: 1.45rem;
     }
@@ -364,6 +383,9 @@
 
 /* 375px (iPhone mini) */
 @media (max-width: 375px) {
+    #form_main_block {
+        width: 100%;
+    }
     #form_title p {
         font-size: 1.4rem;
         letter-spacing: 0.1rem;
@@ -382,6 +404,9 @@
 
 /* 360px */
 @media (max-width: 360px) {
+    #form_main_block {
+        width: 100%;
+    }
     #form_title p {
         font-size: 1.35rem;
     }
@@ -401,6 +426,9 @@
 
 /* 320px (iPhone SE) */
 @media (max-width: 320px) {
+    #form_main_block {
+        width: 100%;
+    }
     #form_title {
         padding: 0.8rem 0;
     }
