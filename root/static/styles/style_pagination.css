@@ -1,0 +1,48 @@
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6em;
+    margin: 2em auto;
+}
+
+.pagination__num,
+.pagination__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2em;
+    height: 2.2em;
+    font-family: "Roboto Flex", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #101d3d;
+    text-decoration: none;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pagination__num:hover,
+.pagination__arrow:hover {
+    background: #101d3d;
+    color: #ffffff;
+}
+
+.pagination__num--active {
+    background: #101d3d;
+    color: #ffffff;
+    border-color: #101d3d;
+}
+
+.pagination__dots {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 480px) {
+    .pagination__num,
+    .pagination__arrow {
+        width: 1.9em;
+        height: 1.9em;
+        font-size: 0.9rem;
+    }
+}

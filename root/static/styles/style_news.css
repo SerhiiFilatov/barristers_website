@@ -107,6 +107,19 @@
 }
 
 
+.article-text {
+    width: 90%;
+    max-width: 800px;
+    margin: 0.5em auto 2rem;
+    /*text-align: center;*/
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-line;
+}
+
+
 /* =========================================
    NEWS — TABLET / SMALL DESKTOP
    ========================================= */
