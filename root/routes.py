@@ -319,7 +319,7 @@ def appl():
             flash("Заявка успішно відправлена!", "success")
             return redirect(url_for("appl"))
 
-        return render_template("complaint_form.html", form=form)
+        return render_template("main_page.html", form=form)
 
     except Exception:
         traceback.print_exc()
