@@ -15,7 +15,7 @@ class ApplicationForm(FlaskForm):
 
 class ArticleForm(FlaskForm):
     title = StringField("Заголовок", validators=[DataRequired(), Length(max=255)])
-    description = TextAreaField("Короткий опис", validators=[DataRequired(), Length(max=512)])
+    description = TextAreaField("Короткий опис", validators=[DataRequired()])
     article_type = SelectField(
         "Тип публікації",
         choices=[(ArticleType.NEWS.name, "Новина"), (ArticleType.ANALYTICS.name, "Аналітика")],

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Усі публікації — Новини та Аналітика | Адвокатське бюро Сергія Філатова{% endblock %}
+{% block meta_description %}Новини та аналітичні матеріали адвокатського бюро Сергія Філатова.{% endblock %}
+
+{% block content %}
+    <div id="form_main_block">
+        <div id="form_header"></div>
+
+        <a href="{{ url_for('main') }}" style="text-decoration: none; color: #ffffff;">
+            <div id="form_title">
+                <p>АДВОКАТСЬКЕ БЮРО</p>
+            </div>
+        </a>
+
+        <div id="form_greeting">
+            <p style="margin: 0 0 1em; font-size: 30px;">НОВИНИ та АНАЛІТИКА</p>
+        </div>
+
+        <div id="news_block">
+            {% for article in pagination.items %}
+            <a href="{{ url_for('article_detail', article_id=article.id) }}" class="news_cell" style="text-decoration: none; color: inherit;">
+                <div class="news-card__headline">
+                    {% if article.images %}
+                        <img src="{{ url_for('article_image', token=article.images[0].download_token) }}" alt="{{ article.title }}">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='img/news_logo_shield.svg') }}" alt="news_logo">
+                    {% endif %}
+                </div>
+                <div class="news-card__body">
+                    <p>{{ article.title }}</p>
+                </div>
+                <div class="news-card__footline">
+                    <p>Читати</p>
+                    <img src="{{ url_for('static', filename='img/arr.png') }}" alt="arrow">
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if pagination.pages > 1 %}
+        <div class="pagination">
+            {% if pagination.has_prev %}
+                <a href="{{ url_for('publications', page=pagination.prev_num) }}" class="pagination__arrow">←</a>
+            {% endif %}
+
+            {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                {% if p %}
+                    {% if p == pagination.page %}
+                        <span class="pagination__num pagination__num--active">{{ p }}</span>
+                    {% else %}
+                        <a href="{{ url_for('publications', page=p) }}" class="pagination__num">{{ p }}</a>
+                    {% endif %}
+                {% else %}
+                    <span class="pagination__dots">…</span>
+                {% endif %}
+            {% endfor %}
+
+            {% if pagination.has_next %}
+                <a href="{{ url_for('publications', page=pagination.next_num) }}" class="pagination__arrow">→</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% include '_contacts.html' %}
+    </div>
+{% endblock %}

@@ -122,7 +122,24 @@ def admin_article_create():
         form=form
     )
 
+@app.route('/article/<int:article_id>')
+def article_detail(article_id):
+    article = db.session.get(Article, article_id)
+    if not article:
+        abort(404)
+    return render_template('article_detail.html', article=article)
 
+@app.route('/publications')
+def publications():
+    page = request.args.get('page', 1, type=int)
+    # Fetch 6 articles per page, ordered by ID descending
+    pagination = db.paginate(
+        db.select(Article).order_by(Article.id.desc()),
+        page=page,
+        per_page=6,
+        error_out=False
+    )
+    return render_template('publications.html', pagination=pagination)
 @app.route("/admin/orders")
 @admin_required
 def admin_orders():

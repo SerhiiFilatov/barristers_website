@@ -46,11 +46,11 @@
 }
 
 .news-card__body p {
-    font-size: 1.8em;
+    font-size: 1.5em;
     font-family: "Open Sans", sans-serif;
     line-height: 1.05;
     color: #000000;
-    margin: 1em 0.3em 1em 0.3em;
+    margin: 0.5em 0.3em 1em 0.3em;
     display: -webkit-box;
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
@@ -458,4 +458,3 @@
         font-size: 1.2em;
     }
 }
-

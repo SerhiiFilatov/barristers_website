@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Новини та Аналітика{% endblock %}
+{% block meta_description %}Консультація з адвокатом.{% endblock %}
+
+{% block content %}
+    <div id="form_main_block">
+        <div id="form_header"></div>
+
+        <a href="{{ url_for('main') }}" style="text-decoration: none; color: #ffffff;">
+            <div id="form_title">
+                <p>АДВОКАТСЬКЕ БЮРО</p>
+            </div>
+        </a>
+
+        <div id="form_greeting">
+            <p style="margin: 0 0 1em; font-size: 30px;">{{ article.title }}</p>
+        </div>
+        <div class="practice-intro">
+            {{ article.description | safe }}
+        </div>
+
+        <div class="practice-cta">
+            <a href="{{ url_for('appl') }}" class="submit-button">Отримати консультацію</a>
+        </div>
+
+        {% include '_contacts.html' %}
+    </div>
+{% endblock %}

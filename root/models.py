@@ -73,7 +73,7 @@ class ArticleType(enum.Enum):
 class Article(db.Model):
     id: so.Mapped[int] = so.mapped_column(primary_key=True)
     title: so.Mapped[str] = so.mapped_column(String(255))
-    description: so.Mapped[str] = so.mapped_column(String(512))
+    description: so.Mapped[str] = so.mapped_column(Text)
     article_type: so.Mapped[ArticleType] = so.mapped_column(
         Enum(ArticleType, native_enum=False),
         default=ArticleType.NEWS
