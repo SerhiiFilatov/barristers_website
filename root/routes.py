@@ -317,7 +317,7 @@ def appl():
             db.session.commit()
 
             flash("Заявка успішно відправлена!", "success")
-            return redirect(url_for("appl"))
+            return redirect(url_for("main"))
 
         return render_template("complaint_form.html", form=form)
 

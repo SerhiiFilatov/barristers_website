@@ -150,3 +150,22 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+document.addEventListener('DOMContentLoaded', function () {
+    const flashMessages = document.getElementById('flash-messages');
+
+    // Проверяем, есть ли на странице блок с уведомлениями
+    if (flashMessages) {
+        // Запускаем таймер на 2000 миллисекунд (2 секунды)
+        setTimeout(function () {
+            // Добавляем плавность исчезновения
+            flashMessages.style.transition = 'opacity 0.5s ease-out';
+            flashMessages.style.opacity = '0';
+
+            // Ждем еще 500мс, пока пройдет анимация, и полностью удаляем блок,
+            // чтобы он не перекрывал клики по элементам под ним
+            setTimeout(function () {
+                flashMessages.remove();
+            }, 500);
+        }, 2000);
+    }
+});
