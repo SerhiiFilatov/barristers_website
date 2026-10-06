@@ -65,7 +65,7 @@ body {
 
 #flash-messages {
     max-width: 460px;
-    margin: 0 auto;
+    margin: 1em auto 0;
     padding: 0 24px;
 }
 
