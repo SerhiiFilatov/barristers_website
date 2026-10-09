@@ -35,8 +35,7 @@ body {
     color: #0D0D0D;
     margin: 0;
     overflow-y: auto;
-
-
+    overflow-x: hidden;
 }
 
 #primary_container {
