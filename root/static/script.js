@@ -169,3 +169,26 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 2000);
     }
 });
+
+function initMenu() {
+    const menuBtn = document.getElementById('menu_btn');
+    const menu = document.getElementById('menu');
+    if (!menuBtn || !menu) return;
+
+    function setMenu(open) {
+        menuBtn.classList.toggle('open', open);
+        menu.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('menu-open')));
+    menu.querySelectorAll('.menu-item, .menu_cta').forEach(l => l.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMenu);
+} else {
+    initMenu();
+}

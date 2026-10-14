@@ -113,10 +113,10 @@
 }
 
 #button_frame p {
-    font-family: "Roboto Flex", sans-serif;
+    font-family: "Inter", sans-serif;
     margin: 0;
     color: white;
-    font-size: 1.8em;
+    font-size: 1.7em;
     text-align: center;
     pointer-events: none;
 }

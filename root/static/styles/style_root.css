@@ -9,6 +9,7 @@
 
 html {
     scrollbar-color: var(--color-button) var(--color-bg);
+    scrollbar-gutter: stable;
 }
 
 /* Скроллбар для Chrome, Safari, Edge */

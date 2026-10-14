@@ -1,130 +1,190 @@
 /* --- БАЗОВЫЕ СТИЛИ (ПК ВЕРСИЯ) --- */
 
 #header {
-    /*background-color: #99fa66;*/
+    position: sticky;
+    top: 0;
+    z-index: 1001;
     width: 100%;
     height: 15%;
     display: flex;
     flex-direction: row-reverse;
+    align-items: flex-start;
+    /* Правый край бургера = правый край CTA.
+       В hero CTA стоит так: левый край колонки 55% + 5% от её ширины (45%) = 57.25% контейнера,
+       ширина CTA = 25rem. Значит справа от CTA остаётся 42.75% − 25rem.
+       (% в padding считается от ширины контейнера; max() не даёт уйти в минус на узких экранах.) */
+    padding-right: max(calc(42.75% - 25rem), 16px);
+    box-sizing: border-box;
 }
 
 #contact_block {
-    /*border: #eee504 dashed 1px;*/
     margin-top: 1.2em;
-    margin-right: 7%;
-    width: 25rem;
-    height: auto;
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-}
-
-#contact_frame {
-    /*margin-top: 0.3em;*/
-    width: 75%;
-    height: 40%;
-    display: flex;
-    justify-content: flex-start;
     align-items: center;
-    color: #262626;
-    font-family: "Open Sans", sans-serif;
-    font-size: 1.85rem;
-    text-align: center;
-    transition: color 0.2s ease, transform 0.2s ease;
 }
 
-#icon {
+.icon {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-#icon img {
-    width: 2rem;
-    margin-right: 15px;
+.icon img {
+    width: 1.5em;
 }
+
+/* --- КНОПКА МЕНЮ (ПК: две линии одинаковой длины; короткая нижняя линия — только на мобильных) --- */
+
+#menu_btn {
+  position: relative;
+  z-index: 1002;              /* кнопка всегда поверх меню */
+  margin: 0 0 1.8em 0;
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+#menu_btn span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: #262626;
+  transition: transform 0.3s ease, background-color 0.3s ease, width 0.3s ease;
+}
+
+/* открыто: обе линии одной длины и белый крестик */
+#menu_btn.open span {
+  background: #FFFFFF;
+  transition: transform 0.3s ease, background-color 0.2s ease 0.25s, width 0.3s ease;
+}
+#menu_btn.open span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+#menu_btn.open span:nth-child(2) { transform: translateY(-5px) rotate(-45deg); }
+#menu_btn.open span:nth-child(3) { opacity: 0; }
+/* --- MENU OVERLAY --- */
+:root { --menu-shift: 100%; }  /* 100% = своя ширина */
+
+/* #menu — неподвижное «окно» по краю колонки: оно режет всё, что выезжает правее.
+   Двигаются только фон (::before) и .menu-content, и только через transform — без дерганья. */
+#menu {
+    position: fixed;
+    top: 0;
+    right: 20%;
+    width: 27%;
+    height: 100vh;
+    z-index: 1000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    transition: visibility 0s linear 0.6s;   /* прячем после окончания анимации */
+}
+#menu.menu-open {
+    visibility: visible;
+    transition: visibility 0s linear 0s;
+}
+
+#menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #1E1E1E;
+    transform: translateX(var(--menu-shift));
+    will-change: transform;
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+#menu.menu-open::before { transform: translateX(0); }
+
+.menu-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: right;
+    align-items: flex-end;
+    gap: 2rem;
+}
+
+.menu-item {
+    font-family: "Lora", serif;
+    font-size: 2.2rem;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+
+    /* закрыто: ссылка за правым краем окна меню (там её обрезает overflow: hidden) */
+    opacity: 0;
+    translate: 30vw 0;   /* отдельное свойство, чтобы не конфликтовать с hover (transform) */
+    transition: color 0.3s ease,
+                transform 0.3s ease,
+                opacity 0.2s ease,
+                translate 0.2s ease;   /* закрытие — быстро, без очереди */
+}
+
+/* открыто: ссылки быстро выезжают справа налево и плавно тормозят, нижние чуть отстают */
+#menu.menu-open .menu-item {
+    opacity: 1;
+    translate: 0 0;
+    transition: color 0.3s ease,
+                transform 0.3s ease,
+                opacity 0.25s ease var(--d),
+                translate 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d);
+}
+#menu.menu-open .menu-item:nth-child(1) { --d: 0.35s; }
+#menu.menu-open .menu-item:nth-child(2) { --d: 0.39s; }
+#menu.menu-open .menu-item:nth-child(3) { --d: 0.43s; }
+#menu.menu-open .menu-item:nth-child(4) { --d: 0.47s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-item, #menu.menu-open .menu-item { transition-delay: 0s; translate: 0 0; }
+}
+
+.menu-item:hover {
+    color: var(--color-button-hover); /* Ваш фирменный темно-красный */
+    transform: translateY(-2px);
+}
+
 
 /* --- АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА) --- */
+@media screen and (max-width: 480px) {
+    :root { --menu-shift: 100%; }
+    #menu { right: 0; width: 100%; }
+    .menu-item { font-size: 1.8rem; translate: 100vw 0; }
+    .menu-content { gap: 1.5rem; }
+    .menu_cta { font-size: 1rem; padding: 0.8rem 2rem; }
+}
 
-@media screen and (max-width: 430px) {
+/* --- ПЛАНШЕТЫ (<=1024px): hero в одну колонку, CTA по центру --- */
+@media screen and (max-width: 1024px) {
+    #header { padding-right: max(calc(50% - 12.5rem), 16px); }
+}
+
+/* --- МОБИЛЬНЫЙ ХЕДЕР: бежевая полоса, бургер справа (нижняя линия короче) --- */
+@media screen and (max-width: 480px) {
     #header {
-        height: 8%;
-        padding: 10px 0;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+        height: 64px;
+        margin: 0;
+        padding-right: 16px;
         align-items: center;
+        background-color: #EEEAE4;
+        transition: background-color 0.3s ease;
     }
+    /* когда меню открыто, полоса прозрачная — белый крестик виден на тёмном меню */
+    #header:has(#menu_btn.open) { background-color: transparent; }
 
-    #contact_block {
-        margin: 0 auto;
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 30px;
-    }
+    #contact_block { margin: 0; }
 
-    #contact_frame {
-        margin: 0; 
-        width: auto;
-        height: auto;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 1.5rem;
-        white-space: nowrap; 
-    }
-
-    #icon img {
-        width: 1.4rem;
-        margin-right: 5px;
-    }
-}
-
-@media screen and (max-width: 390px) {
-    #contact_block {
-        gap: 15px; 
-    }
-    #contact_frame {
-        font-size: 1.4rem;
-    }
-    #icon img {
-        width: 1.3rem;
-    }
-}
-
-@media screen and (max-width: 375px) {
-    #contact_frame {
-        font-size: 1.3rem;
-    }
-    #icon img {
-        width: 1.2rem;
-    }
-}
-
-@media screen and (max-width: 360px) {
-    #contact_block {
-        gap: 10px;
-    }
-    #contact_frame {
-        font-size: 1.2rem;
-    }
-    #icon img {
-        width: 1.1rem;
-    }
-}
-
-@media screen and (max-width: 320px) {
-    #contact_block {
-        gap: 8px; 
-    }
-    #contact_frame {
-        font-size: 1.1rem;
-    }
-    #icon img {
-        width: 1rem;
-    }
+    #menu_btn { margin: 0; width: 44px; }
+    #menu_btn span:nth-child(2) { width: 18px; }
+    /* в крестике обе линии одной длины, иначе центры расходятся и крестик косой */
+    #menu_btn.open span:nth-child(2) { width: 28px; }
 }
