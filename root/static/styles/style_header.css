@@ -114,9 +114,12 @@
     gap: 2rem;
 }
 
+.menu-content img {
+    width: 15em;
+}
 .menu-item {
     font-family: "Lora", serif;
-    font-size: 2.2rem;
+    font-size: 2.5rem;
     color: #ffffff;
     text-decoration: none;
     letter-spacing: 0.05em;
