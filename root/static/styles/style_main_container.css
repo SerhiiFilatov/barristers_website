@@ -272,6 +272,7 @@
     }
     #text_slogan_frame {
         text-align: center;
+        font-weight: 500;
     }
     #button_slogan_block {
         width: 100%;
