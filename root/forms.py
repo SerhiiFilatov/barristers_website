@@ -10,7 +10,7 @@ class ApplicationForm(FlaskForm):
     contact = EmailField('Контакти', validators=[DataRequired()])
     problem_description = TextAreaField('Description', validators=[DataRequired()])
     document = MultipleFileField('Загрузите документ')
-    agreement_with_the_rules = BooleanField('Згода на обробку персональних данних', validators=[DataRequired()])
+    agreement_with_the_rules = BooleanField('Згода на обробку персональних даних', validators=[DataRequired()])
     submit = SubmitField('Надіслати')
 
 class ArticleForm(FlaskForm):

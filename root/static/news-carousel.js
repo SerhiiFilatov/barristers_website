@@ -1,7 +1,8 @@
 // Крапки-індикатор для мобільної каруселі новин.
 // Сам свайп працює повністю на CSS (scroll-snap) — цей скрипт лише
 // підсвічує активну крапку відповідно до того, яка картка зараз
-// у фокусі. Якщо крапки не потрібні — просто не підключайте цей файл
+// у фокусі, і блокує перехід за посиланням, якщо користувач свайпнув,
+// а не клікнув. Якщо крапки не потрібні — просто не підключайте цей файл
 // і не додавайте .news-carousel-dots у HTML, усе інше працюватиме.
 document.addEventListener('DOMContentLoaded', function () {
     const track = document.getElementById('news_block');
@@ -33,37 +34,35 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { root: track, threshold: 0.6 });
 
     cells.forEach(function (cell) { observer.observe(cell); });
-});
-// Переменные для отслеживания свайпа
+
+    // Відстеження свайпу, щоб він не спрацьовував як клік по картці
     let isDragging = false;
     let startX = 0;
     let startY = 0;
 
-    // Запоминаем начальную точку касания
-    track.addEventListener('touchstart', function(e) {
+    // Запам'ятовуємо початкову точку дотику
+    track.addEventListener('touchstart', function (e) {
         isDragging = false;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
     }, { passive: true });
 
-    // Проверяем, сдвинулся ли палец
-    track.addEventListener('touchmove', function(e) {
-        let currentX = e.touches[0].clientX;
-        let currentY = e.touches[0].clientY;
+    // Якщо палець зсунувся більш ніж на 10 пікселів — це свайп
+    track.addEventListener('touchmove', function (e) {
+        const currentX = e.touches[0].clientX;
+        const currentY = e.touches[0].clientY;
 
-        // Если движение составило больше 10 пикселей по любой из осей - это свайп
         if (Math.abs(currentX - startX) > 10 || Math.abs(currentY - startY) > 10) {
             isDragging = true;
         }
     }, { passive: true });
 
-    // Перехватываем клик
-    track.addEventListener('click', function(e) {
-        // Находим ближайшую карточку-ссылку, по которой кликнули
+    // Перехоплюємо клік: після свайпу не переходимо за посиланням
+    track.addEventListener('click', function (e) {
         const clickedCard = e.target.closest('.news_cell');
 
-        // Если клик был по карточке и при этом был зафиксирован свайп — отменяем переход
         if (clickedCard && isDragging) {
             e.preventDefault();
         }
     });
+});

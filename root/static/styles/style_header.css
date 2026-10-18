@@ -119,7 +119,7 @@
 }
 .menu-item {
     font-family: "Lora", serif;
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     color: #ffffff;
     text-decoration: none;
     letter-spacing: 0.05em;
@@ -161,7 +161,7 @@
 @media screen and (max-width: 480px) {
     :root { --menu-shift: 100%; }
     #menu { right: 0; width: 100%; }
-    .menu-item { font-size: 1.8rem; translate: 100vw 0; }
+    .menu-item { font-size: 2.5rem; translate: 100vw 0; }
     .menu-content { gap: 1.5rem; }
     .menu_cta { font-size: 1rem; padding: 0.8rem 2rem; }
 }

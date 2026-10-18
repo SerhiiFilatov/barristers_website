@@ -1,21 +1,27 @@
 {% extends "base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_subpage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_complaint_form.css') }}">
+{% endblock %}
 {% block title %}Адвокат у Києві — захист на слідстві та в суді | Адвокатське бюро Сергія Філатова{% endblock %}
 {% block meta_description %}Форма зв'язку.{% endblock %}
 {% block content %}
-    <div id="form_main_block">
-        <div id="form_header">
+    <div class="subpage">
+        <div class="subpage__header">
 
         </div>
         <a href='{{ url_for('main') }}' style="text-decoration: none; color: #ffffff; ">
-            <div id="form_title">
-                    <p>АДВОКАТСЬКЕ БЮРО</p>
+            <div class="subpage__banner">
+                <h2>АДВОКАТСЬКЕ БЮРО</h2>
+                <h3>СЕРГІЯ ФІЛАТОВА</h3>
             </div>
         </a>
 
-        <div id="form_greeting">
-            <p style="margin: 0 0 1em; font-size: 30px">Вам потрібен адвокат?</p>
-            <p>Не обов'язково витрачати час на дзвінки чи зустрічі!</p>
-            <p>Завантажте документи, опишіть проблему і ми проаналізуємо ситуацію та оцінимо перспективи справи:</p>
+        <div class="form__greeting">
+            <h2 style="margin: 0 0 1em; ">Вам потрібен адвокат?</h2>
+            <h2>Не обов'язково витрачати час на дзвінки чи зустрічі!</h2>
+            <h2>Завантажте документи, опишіть проблему і ми проаналізуємо ситуацію та оцінимо перспективи справи:</h2>
         </div>
         <div id="form_form_block">
             <form id="contact-form" method="post" enctype="multipart/form-data" novalidate>

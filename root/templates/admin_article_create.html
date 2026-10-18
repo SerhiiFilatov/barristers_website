@@ -1,36 +1,38 @@
-
 {% extends "base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_admin.css') }}">
+{% endblock %}
 {% block content %}
-<div style="max-width: 600px; margin: 40px auto; padding: 0 24px; font-family: Georgia, serif;">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;">
-        <h1 style="font-size: 28px; margin: 0;">Нова публікація</h1>
-        <a href="{{ url_for('admin_orders') }}" style="color: #666; font-size: 14px;">Повернутися до заявок</a>
+<div class="admin-page admin-page--form">
+    <div class="admin-head">
+        <h1 class="admin-title">Нова публікація</h1>
+        <a href="{{ url_for('admin_orders') }}" class="admin-back">Повернутися до заявок</a>
     </div>
 
     <form method="POST" enctype="multipart/form-data">
         {{ form.hidden_tag() }}
 
-        <div style="margin-bottom: 16px;">
-            {{ form.title.label(style="display: block; margin-bottom: 8px; font-weight: bold;") }}
-            {{ form.title(style="width: 100%; padding: 12px; font-family: Georgia, serif; font-size: 16px; border: 1px solid #999; box-sizing: border-box;") }}
+        <div class="admin-field">
+            {{ form.title.label(class="admin-label") }}
+            {{ form.title(class="admin-input") }}
         </div>
 
-        <div style="margin-bottom: 16px;">
-            {{ form.article_type.label(style="display: block; margin-bottom: 8px; font-weight: bold;") }}
-            {{ form.article_type(style="width: 100%; padding: 12px; font-family: Georgia, serif; font-size: 16px; border: 1px solid #999; box-sizing: border-box;") }}
+        <div class="admin-field">
+            {{ form.article_type.label(class="admin-label") }}
+            {{ form.article_type(class="admin-input") }}
         </div>
 
-        <div style="margin-bottom: 16px;">
-            {{ form.description.label(style="display: block; margin-bottom: 8px; font-weight: bold;") }}
-            {{ form.description(style="width: 100%; padding: 12px; font-family: Georgia, serif; font-size: 16px; border: 1px solid #999; box-sizing: border-box;", rows="4") }}
+        <div class="admin-field">
+            {{ form.description.label(class="admin-label") }}
+            {{ form.description(class="admin-input", rows="4") }}
         </div>
 
-        <div style="margin-bottom: 24px;">
-            {{ form.image.label(style="display: block; margin-bottom: 8px; font-weight: bold;") }}
-            {{ form.image(style="width: 100%; font-family: Georgia, serif; font-size: 16px;") }}
+        <div class="admin-field admin-field--last">
+            {{ form.image.label(class="admin-label") }}
+            {{ form.image(class="admin-file") }}
         </div>
 
-        {{ form.submit(style="width: 100%; padding: 14px; background: #0d0d0d; color: #fff; border: none; font-family: Georgia, serif; font-size: 16px; cursor: pointer;") }}
+        {{ form.submit(class="admin-btn") }}
     </form>
 </div>
 {% endblock %}

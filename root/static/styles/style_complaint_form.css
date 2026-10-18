@@ -1,48 +1,18 @@
-#form_main_block {
-    width: 90%;
-    max-width: 1200px;
-    min-height: 100vh;
-    margin: 0 auto;
-    padding-bottom: 1.5rem;
-    box-sizing: border-box;
-    background-color: #EEEAE4;
-}
+/* ==========================================================================
+   Форма зв'язку (complaint_form.html) — тільки стилі самої форми.
+   Каркас сторінки (.subpage, смуга-заголовок, привітання) — style_subpage.css.
+   ========================================================================== */
 
-#form_main_block p {
-    margin: 0;
-    padding: 0;
-}
-
-#form_header {
-    width: 100%;
-    height: auto;
-    padding: 1rem 0;
-}
-
-#form_title {
-    width: 100%;
-    height: auto;
-    min-height: 8vh;
-    padding: 1.5rem 0;
+#form_form_block {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #0D0D0D;
+    margin-top: 1.5em;
+    width: 100%;
 }
 
-#form_title p {
-    color: white;
-    font-family: "Lora", serif;
-    font-weight: 500;
-    font-size: 2.2rem;
-    letter-spacing: 0.3rem;
-    line-height: 1.4;
-    text-align: center;
-    padding: 0 1rem;
-}
-
-#form_greeting {
+.form__greeting {
     width: 90%;
     max-width: 800px;
     margin: 2em auto 0;
@@ -53,21 +23,12 @@
     text-align: center;
 }
 
-#form_greeting p {
-    font-family: "Open Sans", sans-serif;
+.form__greeting h2 {
+    font-family: "Inter", sans-serif;
     font-weight: 400;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     color: #1b1b1b;
-    line-height: 1.6;
-}
-
-#form_form_block {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-top: 1.5em;
-    width: 100%;
+    line-height: 1.3;
 }
 
 .form-group {
@@ -92,7 +53,6 @@
     border-color: #4c4c4d;
     outline: none;
 }
-
 
 .floating-label {
     position: absolute;
@@ -177,46 +137,17 @@
 }
 
 #form_footer p {
-    font-family: "Roboto Flex", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 400;
-    font-size: 1.1rem;
+    font-size: 1.4rem;
     line-height: 1.5;
     color: #5e5e5e;
 }
 
-#divider_long {
-    width: 100%;
-    height: 0.1rem;
-    display: block;
-    margin: 2rem 0;
-}
-
-#divider_long::before {
-    content: "";
-    display: block;
-    height: 1px;
-    background-color: #262626;
-    margin: 0 auto;
-    width: 80%;
-    max-width: 600px;
-}
-
 /* Ландшафтный режим */
 @media (max-width: 950px) and (orientation: landscape) {
-    #form_main_block {
-        width: 100%;
-        padding-bottom: 1rem;
-    }
-    #form_title p {
-        font-size: 1.8rem;
-        letter-spacing: 0.2rem;
-    }
-    #form_greeting p {
-        font-size: 1.2rem;
-    }
     .form-group {
         margin-bottom: 1.2rem;
-
     }
     .submit-button {
         width: 40%;
@@ -226,17 +157,6 @@
 
 /* 768px (Tablets) */
 @media (max-width: 768px) {
-    #form_main_block {
-        width: 100%;
-    }
-
-    #form_title p {
-        font-size: 2rem;
-        letter-spacing: 0.25rem;
-    }
-    #form_greeting p {
-        font-size: 1.25rem;
-    }
     .form-input {
         padding: 1.1rem 0.7rem 0.5rem;
     }
@@ -251,18 +171,6 @@
 
 /* 540px (Foldables) */
 @media (max-width: 540px) {
-    #form_title {
-        padding: 1.2rem 0;
-    }
-    #form_title p {
-        font-size: 1.7rem;
-    }
-    #form_greeting {
-        margin-top: 1.5em;
-    }
-    #form_greeting p {
-        font-size: 1.15rem;
-    }
     .form-group {
         margin-bottom: 1.3rem;
     }
@@ -273,21 +181,10 @@
         width: 60%;
         padding: 0.85rem;
     }
-    #divider_long::before {
-        width: 70%;
-    }
 }
 
 /* 480px */
 @media (max-width: 480px) {
-    #form_main_block {
-        width: 100%;
-    }
-
-    #form_title p {
-        font-size: 1.6rem;
-        letter-spacing: 0.15rem;
-    }
     .form-input {
         padding: 1rem 0.7rem 0.4rem;
     }
@@ -315,75 +212,33 @@
 
 /* 440px (iPhone 16 Pro Max - 440x956) */
 @media (max-width: 440px) {
-    #form_main_block {
-        width: 100%;
-    }
-
-    #form_title p {
-        font-size: 1.58rem;
-        letter-spacing: 0.12rem;
-    }
-
-    #form_greeting p {
-        font-size: 1.12rem;
-    }
-
     .form-group {
         width: 25rem;
         max-width: 92%; /* Защита от выхода за границы экрана */
         margin-bottom: 1.25rem;
     }
-
     .form-input {
         padding: 0.95rem 0.65rem 0.4rem;
     }
-
     .floating-label {
         font-size: 0.92rem;
     }
-
     .submit-button {
         width: 72%;
         font-size: 1rem;
         padding: 0.85rem;
     }
-
-    #divider_long::before {
-        width: 72%;
-    }
 }
 
 /* 428px (iPhone Pro Max) */
 @media (max-width: 428px) {
-    #form_main_block {
-        width: 100%;
-    }
-
-    #form_title p {
-        font-size: 1.55rem;
-    }
-    #form_greeting p {
-        font-size: 1.1rem;
-    }
     .submit-button {
-        width: 75%;
-    }
-    #divider_long::before {
         width: 75%;
     }
 }
 
 /* 414px (iPhone Plus) */
 @media (max-width: 414px) {
-    #form_main_block {
-        width: 100%;
-    }
-    #form_title {
-        padding: 1rem 0;
-    }
-    #form_title p {
-        font-size: 1.5rem;
-    }
     .form-group {
         width: 23rem;
         margin-bottom: 1.2rem;
@@ -398,15 +253,6 @@
 
 /* 390px (iPhone 12 Pro) */
 @media (max-width: 390px) {
-    #form_main_block {
-        width: 100%;
-    }
-    #form_title p {
-        font-size: 1.45rem;
-    }
-    #form_greeting p {
-        font-size: 1.05rem;
-    }
     .form-input {
         padding: 0.9rem 0.6rem 0.4rem;
     }
@@ -423,13 +269,6 @@
 
 /* 375px (iPhone mini) */
 @media (max-width: 375px) {
-    #form_main_block {
-        width: 100%;
-    }
-    #form_title p {
-        font-size: 1.4rem;
-        letter-spacing: 0.1rem;
-    }
     .form-input:focus + .floating-label,
     .form-input:not(:placeholder-shown) + .floating-label {
         left: 0.5rem;
@@ -444,41 +283,16 @@
 
 /* 360px */
 @media (max-width: 360px) {
-    #form_main_block {
-        width: 100%;
-    }
-    #form_title p {
-        font-size: 1.35rem;
-    }
-    #form_greeting {
-        width: 95%;
-    }
     .form-group {
         width: 95%;
     }
     .submit-button {
         width: 85%;
     }
-    #divider_long::before {
-        width: 85%;
-    }
 }
 
 /* 320px (iPhone SE) */
 @media (max-width: 320px) {
-    #form_main_block {
-        width: 100%;
-    }
-    #form_title {
-        padding: 0.8rem 0;
-    }
-    #form_title p {
-        font-size: 1.3rem;
-    }
-    #form_greeting p {
-        font-size: 1rem;
-        line-height: 1.5;
-    }
     .form-input {
         padding: 0.8rem 0.6rem 0.3rem;
         font-size: 0.95rem;

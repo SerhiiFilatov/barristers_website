@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Адмін-панель: вхід, заявки та публікації, створення/редагування статті.
+   Усі значення перенесено з inline-стилів шаблонів без змін.
+   ========================================================================== */
+
+/* --- Контейнери сторінок --- */
+.admin-page {
+    margin: 40px auto;
+    padding: 0 24px;
+    font-family: Georgia, serif;
+}
+
+.admin-page--login {
+    max-width: 380px;
+    margin: 80px auto;
+}
+
+.admin-page--form {
+    max-width: 600px;
+}
+
+.admin-page--wide {
+    max-width: 900px;
+}
+
+/* --- Шапка сторінки / розділу --- */
+.admin-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+}
+
+.admin-head__group {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.admin-title {
+    font-size: 28px;
+    margin: 0;
+}
+
+.admin-title--login {
+    margin: 0 0 24px;
+}
+
+.admin-subtitle {
+    font-size: 24px;
+    margin: 0;
+}
+
+.admin-back {
+    color: #666;
+    font-size: 14px;
+}
+
+.admin-link-add {
+    color: #BD2A2E;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.admin-divider {
+    margin: 40px 0;
+    border: 0;
+    border-top: 1px solid #ccc;
+}
+
+.admin-flash {
+    margin-bottom: 16px;
+}
+
+/* --- Поля форм --- */
+.admin-field {
+    margin-bottom: 16px;
+}
+
+.admin-field--last {
+    margin-bottom: 24px;
+}
+
+.admin-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.admin-input {
+    width: 100%;
+    padding: 12px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    border: 1px solid #999;
+    box-sizing: border-box;
+}
+
+.admin-input--stacked {
+    margin-bottom: 16px;
+}
+
+.admin-file {
+    width: 100%;
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+
+/* --- Блок обкладинки (редагування статті) --- */
+.admin-cover {
+    margin-bottom: 24px;
+    border: 1px solid #eee;
+    padding: 16px;
+    background: #fafafa;
+}
+
+.admin-cover__preview {
+    margin-bottom: 12px;
+}
+
+.admin-cover__caption {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.admin-cover__img {
+    max-width: 150px;
+    border: 1px solid #ccc;
+}
+
+.admin-hint {
+    font-size: 12px;
+    color: #666;
+}
+
+.admin-hint--spaced {
+    margin-bottom: 12px;
+}
+
+/* --- Кнопки --- */
+.admin-btn {
+    width: 100%;
+    padding: 14px;
+    background: #0d0d0d;
+    color: #fff;
+    border: none;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.admin-btn--login {
+    background: var(--color-button);
+}
+
+.admin-delete {
+    background: #BD2A2E;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.admin-delete--sm {
+    font-size: 14px;
+}
+
+.admin-edit {
+    background: #0d0d0d;
+    color: #fff;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* --- Картки заявок і публікацій --- */
+.admin-card {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.admin-card__row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-card__title {
+    font-size: 18px;
+}
+
+.admin-card__meta {
+    color: #666;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-text {
+    margin: 12px 0;
+    color: #333;
+}
+
+.admin-files {
+    margin-top: 12px;
+}
+
+.admin-files__label {
+    font-size: 14px;
+}
+
+.admin-files__list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+.admin-muted {
+    color: #999;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    align-items: center;
+}
+
+.admin-inline-form {
+    margin-top: 12px;
+}
+
+.admin-inline-form--flush {
+    margin: 0;
+}

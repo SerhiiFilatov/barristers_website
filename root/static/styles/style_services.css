@@ -1,20 +1,3 @@
-#pr_title {
-    width: 100%;
-    margin-top: 2em;
-    height: 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#pr_title p {
-    font-family: "Lora", serif;
-    font-optical-sizing: auto;
-    font-weight: 600;
-    font-style: normal;
-    font-size: 3em;
-}
-
 /* --- Блоки практик: великі клікабельні прямокутники з підписом
    у нижньому куті, за мотивами прикладу користувача --- */
 
@@ -110,12 +93,6 @@
 
 /* 540px (Foldables) */
 @media (max-width: 540px) {
-    #pr_title {
-        height: 3.5rem;
-    }
-    #pr_title p {
-        font-size: 2.6em;
-    }
     .practice-block {
         min-height: 200px;
     }
@@ -131,13 +108,6 @@
 
 /* 480px (Android large) */
 @media (max-width: 480px) {
-    #pr_title {
-        margin-bottom: 0.5em;
-        height: 3rem;
-    }
-    #pr_title p {
-        font-size: 2em;
-    }
     .practice-block {
         min-height: 180px;
         padding: 1.2rem;
@@ -149,29 +119,13 @@
 
 /* 428px (iPhone Pro Max) */
 @media (max-width: 428px) {
-    #pr_title p {
-        font-size: 1.9em;
-    }
     .practice-block-label {
         font-size: 1.25rem;
     }
 }
 
-/* 390px (iPhone 12 Pro) */
-@media (max-width: 390px) {
-    #pr_title {
-        height: 2.8rem;
-    }
-    #pr_title p {
-        font-size: 1.8em;
-    }
-}
-
 /* 375px (iPhone mini) */
 @media (max-width: 375px) {
-    #pr_title p {
-        font-size: 1.75em;
-    }
     .practice-block {
         min-height: 160px;
     }
@@ -180,21 +134,8 @@
     }
 }
 
-/* 360px */
-@media (max-width: 360px) {
-    #pr_title {
-        height: 2.5rem;
-    }
-    #pr_title p {
-        font-size: 1.7em;
-    }
-}
-
 /* 320px (iPhone SE) */
 @media (max-width: 320px) {
-    #pr_title p {
-        font-size: 1.6em;
-    }
     .practice-block {
         padding: 1rem;
         min-height: 150px;

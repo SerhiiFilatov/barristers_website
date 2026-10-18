@@ -1,11 +1,14 @@
 {% extends "base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_admin.css') }}">
+{% endblock %}
 {% block content %}
-<div style="max-width: 900px; margin: 40px auto; padding: 0 24px; font-family: Georgia, serif;">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;">
-        <div style="display: flex; align-items: baseline; gap: 20px;">
-            <h1 style="font-size: 28px; margin: 0;">Заявки</h1>
+<div class="admin-page admin-page--wide">
+    <div class="admin-head">
+        <div class="admin-head__group">
+            <h1 class="admin-title">Заявки</h1>
         </div>
-        <a href="{{ url_for('admin_logout') }}" style="color: #666; font-size: 14px;">Вийти</a>
+        <a href="{{ url_for('admin_logout') }}" class="admin-back">Вийти</a>
     </div>
 
     {% if not orders %}
@@ -13,18 +16,18 @@
     {% endif %}
 
     {% for order in orders %}
-    <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 16px;">
-        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <div class="admin-card">
+        <div class="admin-card__row">
             <strong>№{{ order.id }} — {{ order.username }}</strong>
             <span>{{ order.contact }}</span>
-            <p style="margin: 12px 0; color: #333;">{{ order.created_at }}</p>
+            <p class="admin-text">{{ order.created_at }}</p>
         </div>
-        <p style="margin: 12px 0; color: #333;">{{ order.problem_description }}</p>
+        <p class="admin-text">{{ order.problem_description }}</p>
 
         {% if order.files %}
-            <div style="margin-top: 12px;">
-                <strong style="font-size: 14px;">Файли:</strong>
-                <ul style="margin: 8px 0 0; padding-left: 20px;">
+            <div class="admin-files">
+                <strong class="admin-files__label">Файли:</strong>
+                <ul class="admin-files__list">
                     {% for file in order.files %}
                     <li>
                         <a href="{{ url_for('download_file', token=file.download_token) }}">
@@ -36,25 +39,23 @@
             </div>
 
         {% else %}
-            <p style="color: #999; font-size: 14px; margin-top: 8px;">Файлів немає.</p>
+            <p class="admin-muted">Файлів немає.</p>
         {% endif %}
         <form method="POST" action="{{ url_for('admin_delete_order', order_id=order.id) }}"
           onsubmit="return confirm('Видалити заявку №{{ order.id }} разом з файлами? Це незворотно.');"
-          style="margin-top: 12px;">
+          class="admin-inline-form">
         {{ delete_form.hidden_tag() }}
-            <button type="submit"
-                    style="background: #BD2A2E; color: #fff; border: none; padding: 8px 16px;
-                           font-family: Georgia, serif; cursor: pointer;">
+            <button type="submit" class="admin-delete">
                 Видалити заявку
             </button>
         </form>
     </div>
     {% endfor %}
-<hr style="margin: 40px 0; border: 0; border-top: 1px solid #ccc;">
+<hr class="admin-divider">
 
-    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;">
-        <h2 style="font-size: 24px; margin: 0;">Публікації</h2>
-        <a href="{{ url_for('admin_article_create') }}" style="color: #BD2A2E; font-size: 15px; font-weight: bold; text-decoration: none;">+ Додати статтю</a>
+    <div class="admin-head">
+        <h2 class="admin-subtitle">Публікації</h2>
+        <a href="{{ url_for('admin_article_create') }}" class="admin-link-add">+ Додати статтю</a>
     </div>
 
     {% if not articles %}
@@ -62,27 +63,24 @@
     {% endif %}
 
     {% for article in articles %}
-    <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 16px;">
-        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-            <strong style="font-size: 18px;">{{ article.title }}</strong>
-            <span style="color: #666; font-size: 14px; font-weight: bold;">
+    <div class="admin-card">
+        <div class="admin-card__row">
+            <strong class="admin-card__title">{{ article.title }}</strong>
+            <span class="admin-card__meta">
                 {{ "Новина" if article.article_type.name == "NEWS" else "Аналітика" }}
             </span>
         </div>
-        <p style="margin: 12px 0; color: #333;">{{ article.description }}</p>
+        <p class="admin-text">{{ article.description }}</p>
 
-        <div style="display: flex; gap: 12px; margin-top: 16px; align-items: center;">
-            <a href="{{ url_for('admin_edit_article', article_id=article.id) }}"
-               style="background: #0d0d0d; color: #fff; padding: 8px 16px; text-decoration: none; font-size: 14px;">
+        <div class="admin-actions">
+            <a href="{{ url_for('admin_edit_article', article_id=article.id) }}" class="admin-edit">
                 Редагувати
             </a>
 
             <form method="POST" action="{{ url_for('admin_delete_article', article_id=article.id) }}"
-                  onsubmit="return confirm('Видалити статтю {{ article.title }}? Це незворотно.');" style="margin: 0;">
+                  onsubmit="return confirm('Видалити статтю {{ article.title }}? Це незворотно.');" class="admin-inline-form admin-inline-form--flush">
                 {{ delete_form.hidden_tag() }}
-                <button type="submit"
-                        style="background: #BD2A2E; color: #fff; border: none; padding: 8px 16px;
-                               font-family: Georgia, serif; cursor: pointer; font-size: 14px;">
+                <button type="submit" class="admin-delete admin-delete--sm">
                     Видалити
                 </button>
             </form>

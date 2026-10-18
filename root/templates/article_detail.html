@@ -1,27 +1,33 @@
 {% extends "base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_news.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_subpage.css') }}">
+{% endblock %}
 
 {% block title %}Новини та аналітичні матеріали адвокатського бюро Сергія Філатова.{% endblock %}
 {% block meta_description %}Новини та аналітичні матеріали адвокатського бюро Сергія Філатова.{% endblock %}
 
 {% block content %}
-    <div id="form_main_block">
-        <div id="form_header"></div>
+    <div class="subpage">
+        <div class="subpage__header"></div>
 
         <a href="{{ url_for('main') }}" style="text-decoration: none; color: #ffffff;">
-            <div id="form_title">
-                <p>АДВОКАТСЬКЕ БЮРО</p>
+            <div class="subpage__banner">
+                <h2>АДВОКАТСЬКЕ БЮРО</h2>
+                <h3>СЕРГІЯ ФІЛАТОВА</h3>
             </div>
         </a>
 
-        <div id="form_greeting">
+        <div class="subpage__greeting">
             <p style="margin: 0 0 1em; font-size: 30px;">{{ article.title }}</p>
         </div>
         <div class="article-text">
             {{ article.description | safe }}
         </div>
 
-        <div class="practice-cta">
-            <a href="{{ url_for('appl') }}" class="submit-button">Отримати консультацію</a>
+        <div class="subpage__cta">
+            <a href="{{ url_for('appl') }}" class="cta-button">Отримати консультацію</a>
         </div>
 
         {% include '_contacts.html' %}

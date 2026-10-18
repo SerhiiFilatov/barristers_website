@@ -1,4 +1,13 @@
 {% extends "base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_main_page.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_main_container.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_services.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_about_us.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_news.css') }}">
+{% endblock %}
 {% block content %}
     <div id="primary_container">
 
@@ -46,7 +55,7 @@
                         <div id="button_slogan_block">
                             <a href='{{ url_for('appl') }}' style="text-decoration: none; color: #ffffff; ">
                                 <div id="button_frame">
-                                    <p>Оцінити шанси виграти справу</p>
+                                    <p>Оцінити перспективи справи</p>
                                 </div>
                             </a>
                         </div>
@@ -57,13 +66,13 @@
 
         <div id="practise_container">
             <div id="pr_title">
-                <p>СПЕЦІАЛІЗАЦІЯ</p>
+                <h2>СПЕЦІАЛІЗАЦІЯ</h2>
             </div>
             <div id="divider"></div>
             <div id="services_list">
 
                 <a href="{{ url_for('criminal_defense') }}" class="practice-block">
-                    <span class="practice-block-label">Кримінальне<br>право</span>
+                    <span class="practice-block-label">Кримінальний<br>захист</span>
                     <span class="practice-block-arrow">→</span>
                 </a>
 
@@ -86,7 +95,7 @@
 
         <div id="about_us">
             <div id="pr_title">
-                <p>КЕРІВНИК БЮРО</p>
+                <h2>КЕРІВНИК БЮРО</h2>
             </div>
             <div id="divider"></div>
             <div id="lawyer_1">
@@ -117,7 +126,7 @@
 
         <div id="news">
             <div id="pr_title" style="margin-top: 2em;">
-                <p>НОВИНИ та АНАЛІТИКА</p>
+                <h2>НОВИНИ та АНАЛІТИКА</h2>
             </div>
             <div id="divider"></div>
 
@@ -151,10 +160,10 @@
 
 
         <div id="contacts">
-            <div id="pr_title" style="margin-top: 2em;">
-                <p>КОНТАКТИ</p>
-            </div>
-            <div id="divider"></div>
+{#            <div id="pr_title" style="margin-top: 2em;">#}
+{#                <h2>КОНТАКТИ</h2>#}
+{#            </div>#}
+{#            <div id="divider"></div>#}
 
             {% include '_contacts.html' %}
         </div>
