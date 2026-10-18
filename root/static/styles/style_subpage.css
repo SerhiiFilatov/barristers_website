@@ -177,6 +177,16 @@
     .cta-button {
         font-size: 1.4rem;
     }
+
+    .subpage__banner h2 {
+        font-size: 1.3rem;
+
+    }
+
+    .subpage__banner h3 {
+        font-size: 2rem;
+    }
+
 }
 
 /* 440px (iPhone 16 Pro Max) */
