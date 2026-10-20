@@ -2,6 +2,7 @@ import os
 import secrets
 import traceback
 
+from datetime import datetime
 from functools import wraps
 from flask import render_template, redirect, url_for, flash, request, session, Response
 from werkzeug.utils import secure_filename
@@ -358,6 +359,8 @@ Sitemap: https://advokat-filatov.help/sitemap.xml
 
 @app.route('/sitemap.xml')
 def sitemap_xml():
+    current_date = datetime.now().strftime('%Y-%m-%d')
+
     pages = [
         ('/', '1.0'),
         ('/criminal-defense', '0.9'),
@@ -367,17 +370,22 @@ def sitemap_xml():
         ('/publications', '0.8'),
     ]
     base = 'https://advokat-filatov.help'
+
     parts = ['<?xml version="1.0" encoding="UTF-8"?>']
     parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+
     for path, priority in pages:
-        parts.append(f'<url><loc>{base}{path}</loc><priority>{priority}</priority></url>')
+        parts.append('<url>')
+        parts.append(f'<loc>{base}{path}</loc>')
+        parts.append(f'<lastmod>{current_date}</lastmod>')  # Главный триггер для Google
+        parts.append(f'<priority>{priority}</priority>')
+        parts.append('</url>')
+
     parts.append('</urlset>')
 
     xml_content = ''.join(parts).strip()
 
-    response = Response(xml_content)
-    response.headers['Content-Type'] = 'application/xml; charset=utf-8'
-    return response
+    return Response(xml_content, mimetype='application/xml')
 
 @app.route('/googlebb72970e7828e252.html')
 def google_site_verification():
