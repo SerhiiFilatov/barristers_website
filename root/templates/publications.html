@@ -29,9 +29,9 @@
             <a href="{{ url_for('article_detail', article_id=article.id) }}" class="news_cell" style="text-decoration: none; color: inherit;">
                 <div class="news-card__headline">
                     {% if article.images %}
-                        <img src="{{ url_for('article_image', token=article.images[0].download_token) }}" alt="{{ article.title }}">
+                        <img src="{{ url_for('article_image', token=article.images[0].download_token) }}" alt="{{ article.title }}" loading="lazy" decoding="async">
                     {% else %}
-                        <img src="{{ url_for('static', filename='img/news_logo_shield.svg') }}" alt="news_logo">
+                        <img src="{{ url_for('static', filename='img/news_logo_shield.svg') }}" alt="news_logo" loading="lazy">
                     {% endif %}
                 </div>
                 <div id="news-card__body">

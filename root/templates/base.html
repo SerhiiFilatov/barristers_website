@@ -14,11 +14,13 @@
     <title>{% block title %}Адвокатське бюро Сергія Філатова — кримінальний та адміністративний захист у Києві{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}Адвокат з кримінального права в Києві. 15 років досвіду: кримінальний захист, адміністративні справи водіїв (ст. 130 КУпАП), спори з ДТП.{% endblock %}">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon-sf-sans.svg') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_root.css') }}">
-    {% block page_styles %}{% endblock %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+    {% block head_extra %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/nullstyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_root.css') }}">
+    {% block page_styles %}{% endblock %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@400;500;600&family=Open+Sans:wght@300;400;600&family=Roboto+Flex:wght@400;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -38,9 +40,8 @@
 {% block content %}
 {% endblock %}
 
-<script src="https://unpkg.com/imask"></script>
-<script src="{{ url_for('static', filename='script.js') }}"></script>
-<script src="{{ url_for('static', filename='news-carousel.js') }}"></script>
+{% block scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
 
 </body>
 </html>

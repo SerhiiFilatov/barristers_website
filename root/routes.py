@@ -157,7 +157,7 @@ def article_image(token):
     if not image or not os.path.isfile(image.filepath):
         abort(404)
 
-    return send_file(image.filepath)
+    return send_file(image.filepath, max_age=86400)
 
 @app.route("/admin/orders/<int:order_id>/delete", methods=["POST"])
 @admin_required

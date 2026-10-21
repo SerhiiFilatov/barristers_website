@@ -1,4 +1,10 @@
 {% extends "base.html" %}
+{% block head_extra %}
+    <link rel="preload" as="image" href="{{ url_for('static', filename='img/foto_1.1.webp') }}" type="image/webp" fetchpriority="high">
+{% endblock %}
+{% block scripts %}
+    <script src="{{ url_for('static', filename='news-carousel.js') }}" defer></script>
+{% endblock %}
 {% block page_styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_main_page.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_header.css') }}">
@@ -36,9 +42,9 @@
                     <div id="foto_block">
                         <div id="foto_container">
                             <div id="foto_frame">
-                                <img src="../../static/img/foto_1.1.png" alt="foto" class="desktop-img">
-                                <!-- Нова картинка для мобільних -->
-                                <img src="../../static/img/foto_1.1.png" alt="foto" class="mobile-img">
+                                <img src="{{ url_for('static', filename='img/foto_1.1.webp') }}"
+                                     alt="Адвокат Сергій Філатов" width="675" height="865"
+                                     fetchpriority="high" decoding="async">
                             </div>
                         </div>
                     </div>
@@ -119,7 +125,9 @@
                     </div>
                 </div>
                 <div class="foto_info_frame">
-                    <img src="../../static/img/about_.png" alt="foto">
+                    <img src="{{ url_for('static', filename='img/about_720.webp') }}"
+                         alt="Сергій Філатов, адвокат" width="720" height="960"
+                         loading="lazy" decoding="async">
                 </div>
             </div>
         </div>
@@ -135,9 +143,9 @@
                 <a href="{{ url_for('article_detail', article_id=article.id) }}" class="news_cell" style="text-decoration: none; color: inherit;">
                     <div class="news-card__headline">
                         {% if article.images %}
-                            <img src="{{ url_for('article_image', token=article.images[0].download_token) }}" alt="{{ article.title }}">
+                            <img src="{{ url_for('article_image', token=article.images[0].download_token) }}" alt="{{ article.title }}" loading="lazy" decoding="async">
                         {% else %}
-                            <img src="{{ url_for('static', filename='img/news_logo_shield.svg') }}" alt="news_logo">
+                            <img src="{{ url_for('static', filename='img/news_logo_shield.svg') }}" alt="news_logo" loading="lazy">
                         {% endif %}
                     </div>
                     <div id="news-card__body">

@@ -1,5 +1,6 @@
 import os
-from flask import Flask
+from flask import Flask, request
+from flask_compress import Compress
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from dotenv import load_dotenv
@@ -22,6 +23,30 @@ app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
     'pool_pre_ping': True,
     'pool_recycle': 280,
 }
+
+app.config['COMPRESS_MIMETYPES'] = [
+    'text/html', 'text/css', 'text/xml', 'application/xml',
+    'application/javascript', 'text/javascript', 'application/json',
+    'image/svg+xml',
+]
+Compress(app)
+
+STATIC_CACHE = {
+    # Files are not fingerprinted, so keep CSS/JS short and images/fonts longer.
+    ('.css', '.js'): 'public, max-age=86400',
+    ('.webp', '.png', '.jpg', '.jpeg', '.svg', '.woff', '.woff2', '.ttf'): 'public, max-age=2592000',
+}
+
+
+@app.after_request
+def add_static_cache_headers(response):
+    if request.path.startswith('/static/') and response.status_code == 200:
+        for extensions, value in STATIC_CACHE.items():
+            if request.path.lower().endswith(extensions):
+                response.headers['Cache-Control'] = value
+                break
+    return response
+
 
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)

@@ -4,6 +4,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_subpage.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_complaint_form.css') }}">
 {% endblock %}
+{% block scripts %}
+    <script src="https://unpkg.com/imask" defer></script>
+{% endblock %}
 {% block title %}Адвокат у Києві — захист на слідстві та в суді | Адвокатське бюро Сергія Філатова{% endblock %}
 {% block meta_description %}Форма зв'язку.{% endblock %}
 {% block content %}
