@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_subpage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_practice_page.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_services.css') }}">
+{% endblock %}
+
+{% block title %}Адвокат з кримінальних справ у Києві | Бюро Сергія Філатова{% endblock %}
+{% block meta_description %}Адвокат з кримінальних справ у Києві: захист на досудовому розслідуванні, у суді, апеляції та касації. Первинна консультація.{% endblock %}
+
+{% block content %}
+    <div class="subpage">
+        <div class="subpage__header">
+            <p>+380 (66) 499 60 12</p>
+            <a href="#practise_container" class="menu-item">Спеціалізація</a>
+            <a href="{{ url_for('appl') }}">Отримати консультацію</a>
+        </div>
+        <a href="{{ url_for('main', _anchor='practise_container') }}" style="text-decoration: none; color: #ffffff;">
+            <div class="subpage__banner">
+                <h2>АДВОКАТСЬКЕ БЮРО</h2>
+                <h3>СЕРГІЯ ФІЛАТОВА</h3>
+            </div>
+        </a>
+
+        <div id="practise_container">
+            <div id="pr_title">
+                <h2>СПЕЦІАЛІЗАЦІЯ</h2>
+            </div>
+            <div id="divider"></div>
+            <div id="services_list">
+
+                <a href="{{ url_for('criminal_defense') }}" class="practice-block">
+                    <span class="practice-block-label">Кримінальний<br>захист</span>
+                    <span class="practice-block-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('administrative_defense') }}" class="practice-block">
+                    <span class="practice-block-label">Адміністративні<br>справи</span>
+                    <span class="practice-block-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('property_disputes') }}" class="practice-block">
+                    <span class="practice-block-label">Майнові<br>спори</span>
+                    <span class="practice-block-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('anti_corruption') }}" class="practice-block">
+                    <span class="practice-block-label">Антикорупційні<br>питання</span>
+                    <span class="practice-block-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+
+        <div class="subpage__cta">
+            <a href="{{ url_for('appl') }}" class="cta-button">Отримати консультацію</a>
+        </div>
+
+        {% include '_contacts.html' %}
+
+    </div>
+{% endblock %}
+
