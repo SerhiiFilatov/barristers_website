@@ -13,9 +13,9 @@
 .practice__greeting h1 {
     font-family: "Inter", sans-serif;
     font-weight: 600;
-    font-size: 2.4rem;
+    font-size: 2.5rem;
     color: #1b1b1b;
-    line-height: 1.6;
+    line-height: 1;
 }
 
 .practice-intro {
@@ -34,7 +34,7 @@
 
 .practice-section {
     width: 70%;
-    margin: 0 auto 0.1em;
+    margin: 2em auto 0.1em;
     text-align: justify;
 }
 
@@ -155,7 +155,7 @@
     }
 
     .practice-intro p{
-        font-size: 1.3rem;
+        font-size: 1.1rem;
     }
 
     .practice-section {
