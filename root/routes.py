@@ -271,7 +271,12 @@ def property_disputes():
 def anti_corruption():
     return render_template('anti_corruption.html')
 
-
+@app.route('/about')
+def about_us():
+    return render_template('about_us.html')
+@app.route('/practise')
+def practise():
+    return render_template('_all_practise.html')
 @app.route("/application_form", methods=["GET", "POST"])
 def appl():
     form = ApplicationForm()

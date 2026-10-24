@@ -87,7 +87,6 @@
 
 #button_slogan_block {
     width: 90%;
-    height: auto;
     display: flex;
     justify-content: flex-start;
 }
@@ -119,29 +118,34 @@
     transform: scale(1.02);
 }
 
-/* Ландшафтный режим */
-@media (max-width: 950px) and (orientation: landscape) {
-    #central_block_vert {
-        min-height: 100vh;
-    }
-    #central_block {
-        height: 90%;
-    }
-    #foto_frame img {
-        max-height: 85vh;
+/* ==========================================================================
+   МЕДИАЗАПРОСЫ (Упорядочены по убыванию max-width)
+   ========================================================================== */
+
+/* 💻 НОВЫЙ: 15" Ноутбуки с масштабированием и небольшие экраны (до 1440px)
+   Уменьшаем шрифт слогана и размеры кнопки, чтобы они не ломали структуру */
+@media (max-width: 1440px) {
+    #text_slogan_frame {
+        font-size: 2.6em; /* Уменьшили с 3.2em, чтобы текст не вылетал */
     }
     #text_slogan_block {
-        height: 40%;
+        margin-bottom: 3em;
     }
-    #button_slogan_block {
-        margin-top: 0;
+    #button_frame {
+        width: 22rem; /* Слегка уменьшили ширину кнопки */
+        height: 4.5rem;
+        margin-bottom: 3em;
+    }
+    #button_frame p {
+        font-size: 6.5em;
     }
 }
 
+/* 📱 Планшеты (вертикально) и старые нетбуки */
 @media (max-width: 1024px) {
     #central_block {
         display: flex;
-        flex-direction: column; /* Ставимо фото і текст один під одним */
+        flex-direction: column; /* Перестраиваем в одну колонку */
         height: auto;
         align-items: center;
         margin-top: 2rem;
@@ -165,18 +169,46 @@
     }
 
     #text_slogan_frame {
-        text-align: center; /* Центруємо текст */
+        text-align: center; /* Центрируем текст */
         font-size: 2.8em;
     }
 
     #button_slogan_block {
         width: 100%;
-        justify-content: center; /* Центруємо кнопку */
+        justify-content: center; /* Центрируем кнопку */
         margin-bottom: 3rem;
     }
 }
 
-/* 540px (Foldables) */
+/* 🔄 Ландшафтный режим для смартфонов */
+@media (max-width: 950px) and (orientation: landscape) {
+    #central_block_vert {
+        min-height: 100vh;
+    }
+    #central_block {
+        height: 90%;
+        flex-direction: row; /* Возвращаем в ряд для ландшафта */
+    }
+    #foto_block {
+        width: 55%;
+        height: 100%;
+    }
+    #slogan_block {
+        width: 45%;
+        height: 100%;
+    }
+    #foto_frame img {
+        max-height: 85vh;
+    }
+    #text_slogan_block {
+        height: 40%;
+    }
+    #button_slogan_block {
+        margin-top: 0;
+    }
+}
+
+/* 📐 Раскладушки / Foldables (типа Samsung Galaxy Fold) */
 @media (max-width: 540px) and (min-width: 481px) {
     #central_block {
         flex-direction: row;
@@ -203,7 +235,7 @@
     }
 }
 
-/* 480px (Android large) */
+/* 📱 Большие смартфоны (Android Large) */
 @media (max-width: 480px) {
     #central_block {
         display: flex;
@@ -276,7 +308,7 @@
     }
 }
 
-/* 428px (iPhone Pro Max) */
+/* 📱 iPhone Pro Max */
 @media (max-width: 428px) {
     #text_slogan_frame {
         font-size: 3.0em;
@@ -286,7 +318,7 @@
     }
 }
 
-/* 414px (iPhone Plus) */
+/* 📱 iPhone Plus */
 @media (max-width: 414px) {
     #text_slogan_frame {
         font-size: 2.9em;
@@ -299,7 +331,7 @@
     }
 }
 
-/* 390px (iPhone 12 Pro) */
+/* 📱 iPhone 12/13/14/15 Pro */
 @media (max-width: 390px) {
     #text_slogan_frame {
         font-size: 2.7em;
@@ -309,7 +341,7 @@
     }
 }
 
-/* 375px (iPhone X/13 mini) */
+/* 📱 iPhone X / 13 mini */
 @media (max-width: 375px) {
     #text_slogan_frame {
         font-size: 2.5em;
@@ -322,7 +354,7 @@
     }
 }
 
-/* 320px (iPhone SE) */
+/* 📱 Маленькие смартфоны (iPhone SE) */
 @media (max-width: 320px) {
     #text_slogan_frame {
         font-size: 2.2em;

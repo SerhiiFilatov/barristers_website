@@ -12,11 +12,10 @@
 {% block content %}
     <div class="subpage">
         <div class="subpage__header">
-            <p>+380 (66) 499 60 12</p>
-            <a href="#practise_container" class="menu-item">Спеціалізація</a>
-            <a href="{{ url_for('appl') }}">Отримати консультацію</a>
+            <a href="tel:+380664996012" style="text-decoration: none; color: inherit;"> <p>+380 (66) 499 60 12</p> </a>
+            <a href="{{ url_for('appl') }}" class="cta-button">Отримати консультацію</a>
         </div>
-        <a href="{{ url_for('main', _anchor='practise_container') }}" style="text-decoration: none; color: #ffffff;">
+        <a href="{{ url_for('main') }}" style="text-decoration: none; color: #ffffff;">
             <div class="subpage__banner">
                 <h2>АДВОКАТСЬКЕ БЮРО</h2>
                 <h3>СЕРГІЯ ФІЛАТОВА</h3>

@@ -18,24 +18,7 @@
     <div id="primary_container">
 
         <div id="main_container">
-            <div id="header">
-                <div id="contact_block">
-                    <button id="menu_btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
-            </div>
-
-            <nav id="menu" class="menu-hidden">
-                <div class="menu-content">
-                    <a href="#practise_container" class="menu-item">Спеціалізація</a>
-                    <a href="#about_us" class="menu-item">Керівник бюро</a>
-                    <a href="{{ url_for('publications') }}" class="menu-item">Аналітика</a>
-                    <a href="#contacts" class="menu-item">Контакти</a>
-                </div>
-            </nav>
+           {% include '_header.html' %}
 
             <div id="central_block_vert">
                 <div id="central_block">
@@ -101,9 +84,10 @@
 
         <div id="about_us">
             <div id="pr_title">
-                <h2>КЕРІВНИК БЮРО</h2>
+                <h2>ПРО БЮРО</h2>
             </div>
             <div id="divider"></div>
+
             <div id="lawyer_1">
                 <div class="info_block">
                     <div class="lawyer_name">
@@ -129,6 +113,7 @@
                          alt="Сергій Філатов, адвокат" width="720" height="960"
                          loading="lazy" decoding="async">
                 </div>
+
             </div>
         </div>
 
@@ -168,11 +153,6 @@
 
 
         <div id="contacts">
-{#            <div id="pr_title" style="margin-top: 2em;">#}
-{#                <h2>КОНТАКТИ</h2>#}
-{#            </div>#}
-{#            <div id="divider"></div>#}
-
             {% include '_contacts.html' %}
         </div>
     </div>

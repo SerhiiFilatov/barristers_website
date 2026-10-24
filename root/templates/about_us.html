@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_subpage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_about_bureau.css') }}">
+{% endblock %}
+
+{% block title %}Про бюро — історія та цінності | Адвокатське бюро Сергія Філатова{% endblock %}
+{% block meta_description %}Історія та цінності Адвокатського бюро Сергія Філатова: досвід роботи в прокуратурі, НАБУ та судах, захист у кримінальних та адміністративних справах.{% endblock %}
+
+{% block content %}
+    <div class="subpage">
+
+{#/* ХЕДЕР */#}
+        <div class="subpage__header">
+            <p>+380 (66) 499 60 12</p>
+            <a href="{{ url_for('appl') }}" class="cta-button">Отримати консультацію</a>
+        </div>
+{#/* БАНЕР */#}
+        <a href="{{ url_for('main', _anchor='practise_container') }}" style="text-decoration: none; color: #ffffff;">
+            <div class="subpage__banner">
+                <h2>АДВОКАТСЬКЕ БЮРО</h2>
+                <h3>СЕРГІЯ ФІЛАТОВА</h3>
+            </div>
+        </a>
+
+        <div class="about-content">
+
+            {# 1. ІСТОРІЯ #}
+            <section class="about-row">
+                <h1 class="about-heading">Наша ІСТОРІЯ<br>та ЦІННОСТІ.</h1>
+                <p class="about-text">серпень <span style="font-weight: bold; font-size: 1.5em;">2018</span>
+                    — момент, з якого починає свою історію Адвокатське бюро Сергія Філатова.
+                Відданість ідеї права людини на захист, безапеляційна відданість інтересам клієнта та повна і
+                беззастережна охорона його найпотаємніших таємниць є тими принципами, що були закладені в момент створення
+                Бюро і яких беззастережно дотримуються й донині.</p>
+            </section>
+
+            {# 2. ДОСВІД #}
+            <section class="about-row">
+                <p class="about-heading">«Найкраща геометрія — це та, яку робить циркуль, а найкраща справа — та, яку знає майстер.»</p>
+                <p class="about-text">Багаторічний професійний досвід адвокатів бюро сформований практикою роботи в органах прокуратури України, Національному антикорупційному бюро та судах.
+                Цей досвід дозволяє глибоко розуміти кримінальний процес, оцінювати правові ризики та знаходити обґрунтовані рішення навіть у складних ситуаціях.</p>
+            </section>
+
+            {# 3. КЕРІВНИК #}
+            <section class="about-row">
+                <p class="about-heading">«Роби те, до чого народжений, і ти досягнеш вершини»</p>
+                <p class="about-text">Сергій Філатов — адвокат із понад 15-річним досвідом у кримінальному та адміністративному праві.
+                Перед вибором стратегії детально аналізує матеріали справи, оцінює ризики та визначає обґрунтовану позицію захисту.
+                Клієнт отримує чітку й реалістичну оцінку ситуації — без хибних надій та необґрунтованих обіцянок.
+                <br>Ключові напрями роботи — кримінальний та адміністративний захист.</p>
+            </section>
+
+        </div>
+
+        <div class="subpage__cta">
+            <a href="{{ url_for('appl') }}" class="cta-button">Отримати консультацію</a>
+        </div>
+
+        {% include '_contacts.html' %}
+
+    </div>
+{% endblock %}

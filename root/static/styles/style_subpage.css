@@ -16,6 +16,7 @@
     padding-bottom: 1.5rem;
     box-sizing: border-box;
     background-color: #EEEAE4;
+    /*border: #b20821 solid 1px;*/
 }
 
 .subpage p {
@@ -24,9 +25,20 @@
 }
 
 .subpage__header {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 30px;
+    align-items: center;
     width: 100%;
     height: auto;
-    padding: 1rem 0;
+    box-sizing: border-box; /* Заставляет padding работать внутрь блока 100% ширины */
+    padding: 0.7em 10px 0.7em 0; /* Верх: 0.2em, Право: 10px, Низ: 0.2em, Лево: 0 */
+}
+
+.subpage__header p {
+    font-family: "Lora", serif;
+    font-size: 1.8rem;
 }
 
 /* Темна смуга «АДВОКАТСЬКЕ БЮРО / СЕРГІЯ ФІЛАТОВА» */
@@ -118,6 +130,24 @@
     background-color: #720505;
 }
 
+/* Кнопка в шапке (маленькая) */
+.subpage__header .cta-button {
+    min-width: auto;         /* Убираем фиксированную ширину, чтобы кнопка была компактной */
+    margin: 0;               /* Убираем внешние отступы */
+    padding: 0.5rem 1.2rem;  /* Уменьшаем внутренние отступы */
+    font-size: 1.2rem;       /* Уменьшаем размер шрифта */
+    border-radius: 25px;
+    color: #EEEAE4;
+    background-color: #720505;
+}
+
+/*!* Кнопка в блоке призыва к действию (большая) *!*/
+/*.subpage__cta .cta-button {*/
+/*    min-width: 280px;        !* Делаем ее даже шире базовой (было 240px) *!*/
+/*    padding: 1.2rem 2.5rem;  !* Увеличиваем внутренние отступы *!*/
+/*    font-size: 2rem;         !* Увеличиваем шрифт для привлечения внимания *!*/
+/*}*/
+
 /* Ландшафтный режим */
 @media (max-width: 950px) and (orientation: landscape) {
     .subpage {
@@ -178,6 +208,11 @@
         font-size: 1.4rem;
     }
 
+    .subpage__header p {
+        font-family: "Lora", serif;
+        font-size: 1.2rem;
+    }
+
     .subpage__banner h2 {
         font-size: 1.3rem;
 
@@ -187,6 +222,16 @@
         font-size: 2rem;
     }
 
+    .subpage__header .cta-button {
+        min-width: auto;         /* Убираем фиксированную ширину, чтобы кнопка была компактной */
+        margin: 0;               /* Убираем внешние отступы */
+        padding: 0.5rem 0.5rem;  /* Уменьшаем внутренние отступы */
+        font-size: 1.2rem;       /* Уменьшаем размер шрифта */
+        border-radius: 25px;
+        color: #EEEAE4;
+        background-color: #720505;
+
+    }
 }
 
 /* 440px (iPhone 16 Pro Max) */

@@ -19,20 +19,17 @@
     display: flex;
     flex-direction: column;
     background: linear-gradient(to bottom, #EEEAE4, #FFFFFF);
-
 }
 
 #practise_container {
     width: 60%;
     display: flex;
     flex-direction: column;
-    /*margin-top: 2em;*/
     background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
 }
 
 #about_us {
     width: 60%;
-    /*margin-top: 2em;*/
     display: flex;
     flex-direction: column;
     background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
@@ -40,7 +37,6 @@
 
 #projects {
     width: 60%;
-    /*margin-top: 2em;*/
     display: flex;
     flex-direction: column;
     background: linear-gradient(to bottom, #FFFFFF, #EEEAE4, #FFFFFF);
@@ -48,7 +44,6 @@
 
 #news {
     width: 60%;
-    /*margin-top: 2em;*/
     display: flex;
     flex-direction: column;
     align-items: center;
