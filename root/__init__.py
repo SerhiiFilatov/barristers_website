@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request
+from flask import Flask, request, url_for
 from flask_compress import Compress
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
@@ -31,9 +31,11 @@ app.config['COMPRESS_MIMETYPES'] = [
 ]
 Compress(app)
 
+# CSS/JS теперь версионируются (?v=<mtime>), поэтому их можно кэшировать на год:
+# при изменении файла меняется URL, и браузер сам загрузит новую версию.
+# Картинки/шрифты, подключённые из CSS через url(...), версии не получают, поэтому 30 дней.
 STATIC_CACHE = {
-    # Files are not fingerprinted, so keep CSS/JS short and images/fonts longer.
-    ('.css', '.js'): 'public, max-age=86400',
+    ('.css', '.js'): 'public, max-age=31536000, immutable',
     ('.webp', '.png', '.jpg', '.jpeg', '.svg', '.woff', '.woff2', '.ttf'): 'public, max-age=2592000',
 }
 
@@ -48,8 +50,23 @@ def add_static_cache_headers(response):
     return response
 
 
+# Добавляет ?v=<время изменения файла> ко всем url_for('static', ...) в шаблонах
+def dated_url_for(endpoint, **values):
+    if endpoint == 'static':
+        filename = values.get('filename')
+        if filename:
+            path = os.path.join(app.static_folder, filename)
+            if os.path.isfile(path):
+                values['v'] = int(os.path.getmtime(path))
+    return url_for(endpoint, **values)
+
+
+@app.context_processor
+def override_url_for():
+    return {'url_for': dated_url_for}
+
+
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
 from root import routes, models
-
