@@ -225,7 +225,10 @@
         align-items: flex-start;
         height: auto;
         overflow-x: hidden;
-        margin-top: -1em;
+        /* ИСПРАВЛЕНО: было margin-top: -1em. Отрицательный отступ поднимал фото
+           на 14px под sticky-шапку (z-index 1001, бежевый фон), и шапка
+           закрывала верх картинки, включая верхнюю часть букв «СЕРГІЯ ФІЛАТОВА» */
+        margin-top: 0;
     }
 
     #foto_block {
