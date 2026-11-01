@@ -28,7 +28,7 @@ def practise():
 
 @ru_bp.route("/criminal-defense")
 def criminal_defense():
-    return render_template("ru/criminal_defense.html")
+    return render_template("ru/criminal_defense_ru.html")
 
 
 @ru_bp.route("/administrative-defense")

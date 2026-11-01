@@ -53,6 +53,7 @@
   flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
 }
+
 #menu_btn span {
   display: block;
   width: 28px;
@@ -66,6 +67,7 @@
   background: #FFFFFF;
   transition: transform 0.3s ease, background-color 0.2s ease 0.25s, width 0.3s ease;
 }
+
 #menu_btn.open span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 #menu_btn.open span:nth-child(2) { transform: translateY(-5px) rotate(-45deg); }
 #menu_btn.open span:nth-child(3) { opacity: 0; }
@@ -88,6 +90,7 @@
     visibility: hidden;
     transition: visibility 0s linear 0.6s;   /* прячем после окончания анимации */
 }
+
 #menu.menu-open {
     visibility: visible;
     transition: visibility 0s linear 0s;
@@ -102,6 +105,7 @@
     will-change: transform;
     transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+
 #menu.menu-open::before { transform: translateX(0); }
 
 .menu-content {
@@ -117,6 +121,7 @@
 .menu-content img {
     width: 15em;
 }
+
 .menu-item {
     font-family: "Lora", serif;
     font-size: 2.8rem;
@@ -142,6 +147,7 @@
                 opacity 0.25s ease var(--d),
                 translate 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d);
 }
+
 #menu.menu-open .menu-item:nth-child(1) { --d: 0.35s; }
 #menu.menu-open .menu-item:nth-child(2) { --d: 0.39s; }
 #menu.menu-open .menu-item:nth-child(3) { --d: 0.43s; }
