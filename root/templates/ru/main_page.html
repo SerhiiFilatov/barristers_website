@@ -1,0 +1,157 @@
+{% extends "ru/base.html" %}
+{% block head_extra %}
+    <link rel="preload" as="image" href="{{ url_for('static', filename='img/foto_1.1.webp') }}" type="image/webp" fetchpriority="high">
+{% endblock %}
+{% block scripts %}
+    <script src="{{ url_for('static', filename='news-carousel.js') }}" defer></script>
+{% endblock %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_main_page.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_main_container.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_services.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_about_us.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_news.css') }}">
+{% endblock %}
+{% block content %}
+    <div id="primary_container">
+
+        <div id="main_container">
+           {% include 'ru/_header.html' %}
+
+            <div id="central_block_vert">
+                <div id="central_block">
+                    <div id="foto_block">
+                        <div id="foto_container">
+                            <div id="foto_frame">
+                                <img src="{{ url_for('static', filename='img/foto_1.1.webp') }}"
+                                     alt="Адвокат Сергей Филатов" width="675" height="865"
+                                     fetchpriority="high" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="slogan_block">
+                        <div id="text_slogan_block">
+                            <div id="text_slogan_frame">
+                                <h1>Адвокат по уголовным делам</h1>
+                            </div>
+                        </div>
+
+                        <div id="button_slogan_block">
+                            <a href='{{ url_for('ru.appl') }}' style="text-decoration: none; color: #ffffff; ">
+                                <div id="button_frame">
+                                    <p>Оценить перспективы дела</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="practise_container">
+            <div id="pr_title">
+                <h2>СПЕЦИАЛИЗАЦИЯ</h2>
+            </div>
+            <div id="divider"></div>
+            <div id="services_list">
+
+                <a href="{{ url_for('ru.criminal_defense') }}" class="practice-block">
+                    <span class="practice-block-label">Уголовная<br>защита</span>
+                    <span class="practice-block-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('ru.administrative_defense') }}" class="practice-block">
+                    <span class="practice-block-label">Административные<br>дела</span>
+                    <span class="practice-block-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('ru.property_disputes') }}" class="practice-block">
+                    <span class="practice-block-label">Имущественные<br>споры</span>
+                    <span class="practice-block-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('ru.anti_corruption') }}" class="practice-block">
+                    <span class="practice-block-label">Антикоррупционные<br>вопросы</span>
+                    <span class="practice-block-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+        <div id="about_us">
+            <div id="pr_title">
+                <h2>РУКОВОДИТЕЛЬ БЮРО</h2>
+            </div>
+            <div id="divider"></div>
+
+            <div id="lawyer_1">
+                <div class="info_block">
+                    <div class="lawyer_name">
+                        <p>Сергей Филатов</p>
+                    </div>
+                    <div class="text_info_frame">
+                        <p style="font-size: 1.2rem; font-weight: 600;">
+                            (свидетельство о праве на занятие адвокатской деятельностью № 001412)
+                        </p>
+                        <p style="margin-top: 1em;">
+                            Адвокат по уголовному и административному праву, 15 лет опыта.
+                        </p>
+                        <p style="margin-top: 1em;">
+                            Работал в прокуратуре и Национальном антикоррупционном бюро — это даёт глубокое понимание логики следствия.
+                        </p>
+                        <p style="margin-top: 1em;">
+                            Перед выбором стратегии детально анализирует материалы дела и даёт клиенту чёткую, реалистичную оценку ситуации — а не ложные надежды.
+                        </p>
+                    </div>
+                </div>
+                <div class="foto_info_frame">
+                    <img src="{{ url_for('static', filename='img/about_720.webp') }}"
+                         alt="Сергей Филатов, адвокат" width="720" height="960"
+                         loading="lazy" decoding="async">
+                </div>
+
+            </div>
+        </div>
+
+        <div id="news">
+            <div id="pr_title" style="margin-top: 2em;">
+                <h2>НОВОСТИ и АНАЛИТИКА</h2>
+            </div>
+            <div id="divider"></div>
+
+            <div id="news_block">
+                {% for article in articles[:3] %}
+                <a href="{{ url_for('ru.article_detail', article_id=article.id) }}" class="news_cell" style="text-decoration: none; color: inherit;">
+                    <div class="news-card__headline">
+                        {% if article.images %}
+                            <img src="{{ url_for('article_image', token=article.images[0].download_token) }}" alt="{{ article.title }}" loading="lazy" decoding="async">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='img/news_logo_shield.svg') }}" alt="news_logo" loading="lazy">
+                        {% endif %}
+                    </div>
+                    <div id="news-card__body">
+                        <p>{{ article.title }}</p>
+                    </div>
+                    <div class="news-card__footline">
+                        <p>Читать</p>
+                        <img src="{{ url_for('static', filename='img/arr.png') }}" alt="arrow">
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('ru.publications') }}" style="text-decoration: none;">
+                <div id="news-button">
+                    <p>Все публикации</p>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div id="contacts">
+            {% include 'ru/_contacts.html' %}
+        </div>
+    </div>
+
+{% endblock %}

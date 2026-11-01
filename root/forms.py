@@ -2,7 +2,7 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, BooleanField, SelectField, SubmitField
 from wtforms.fields import EmailField
 from flask_wtf.file import MultipleFileField, FileField
-from wtforms.validators import DataRequired, Length
+from wtforms.validators import DataRequired, Length, Optional
 from root.models import ArticleType
 
 class ApplicationForm(FlaskForm):
@@ -21,6 +21,8 @@ class ArticleForm(FlaskForm):
         choices=[(ArticleType.NEWS.name, "Новина"), (ArticleType.ANALYTICS.name, "Аналітика")],
         validators=[DataRequired()]
     )
+    title_ru = StringField("Заголовок (російською, необов'язково)", validators=[Optional(), Length(max=255)])
+    description_ru = TextAreaField("Короткий опис (російською, необов'язково)", validators=[Optional()])
     image = FileField("Зображення (Обкладинка)")
     submit = SubmitField("Зберегти статтю")
 

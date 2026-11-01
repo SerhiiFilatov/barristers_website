@@ -1,0 +1,108 @@
+"""Російськомовна версія сайту: всі сторінки доступні за префіксом /ru."""
+from flask import Blueprint, render_template, request, url_for, abort
+
+from root import app, db
+from root.models import Article
+from root.routes import process_application
+
+ru_bp = Blueprint("ru", __name__, url_prefix="/ru")
+
+SITE_BASE = "https://advokat-filatov.help"
+
+
+@ru_bp.route("/")
+def main():
+    articles = db.session.scalars(db.select(Article).order_by(Article.id.desc())).unique().all()
+    return render_template("ru/main_page.html", articles=articles)
+
+
+@ru_bp.route("/about")
+def about_us():
+    return render_template("ru/about_us.html")
+
+
+@ru_bp.route("/practise")
+def practise():
+    return render_template("ru/_all_practise.html")
+
+
+@ru_bp.route("/criminal-defense")
+def criminal_defense():
+    return render_template("ru/criminal_defense.html")
+
+
+@ru_bp.route("/administrative-defense")
+def administrative_defense():
+    return render_template("ru/administrative_defense.html")
+
+
+@ru_bp.route("/property-disputes")
+def property_disputes():
+    return render_template("ru/property_disputes.html")
+
+
+@ru_bp.route("/anti-corruption")
+def anti_corruption():
+    return render_template("ru/anti_corruption.html")
+
+
+@ru_bp.route("/publications")
+def publications():
+    page = request.args.get("page", 1, type=int)
+    pagination = db.paginate(
+        db.select(Article).order_by(Article.id.desc()),
+        page=page,
+        per_page=6,
+        error_out=False,
+    )
+    return render_template("ru/publications.html", pagination=pagination)
+
+
+@ru_bp.route("/article/<int:article_id>")
+def article_detail(article_id):
+    article = db.session.get(Article, article_id)
+    if not article:
+        abort(404)
+    return render_template("ru/article_detail.html", article=article)
+
+
+@ru_bp.route("/application_form", methods=["GET", "POST"])
+def appl():
+    return process_application("ru")
+
+
+@ru_bp.app_context_processor
+def language_links():
+    """Адреси «парної» сторінки в іншій мові.
+
+    Використовується для кнопки перемикання мови в меню та для тегів
+    <link rel="alternate" hreflang="...">. Для сторінок без перекладу
+    (адмінка, файли, 404) повертає порожній словник.
+    """
+    endpoint = request.endpoint
+    if not endpoint or endpoint == "static":
+        return {}
+
+    if endpoint.startswith("ru."):
+        uk_endpoint, ru_endpoint = endpoint[3:], endpoint
+    else:
+        uk_endpoint, ru_endpoint = endpoint, "ru." + endpoint
+
+    if uk_endpoint not in app.view_functions or ru_endpoint not in app.view_functions:
+        return {}
+
+    values = dict(request.view_args or {})
+    values.update(request.args.to_dict())
+
+    uk_path = url_for(uk_endpoint, **values)
+    ru_path = url_for(ru_endpoint, **values)
+    return {
+        "alt_urls": {
+            "uk": SITE_BASE + uk_path,
+            "ru": SITE_BASE + ru_path,
+        },
+        "lang_switch_url": uk_path if endpoint.startswith("ru.") else ru_path,
+    }
+
+
+app.register_blueprint(ru_bp)

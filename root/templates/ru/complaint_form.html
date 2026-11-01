@@ -1,0 +1,87 @@
+{% extends "ru/base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_subpage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_complaint_form.css') }}">
+{% endblock %}
+{% block scripts %}
+    <script src="https://unpkg.com/imask" defer></script>
+{% endblock %}
+{% block title %}Адвокат в Киеве — защита на следствии и в суде | Адвокатское бюро Сергея Филатова{% endblock %}
+{% block meta_description %}Форма связи.{% endblock %}
+{% block content %}
+    <div class="subpage">
+        <div class="subpage__header">
+            <a href="tel:+380664996012" style="text-decoration: none; color: inherit;"> <p>+380 (66) 499 60 12</p> </a>
+            <a href="{{ url_for('ru.appl') }}" class="cta-button">Получить консультацию</a>
+        </div>
+        <a href='{{ url_for('ru.main') }}' style="text-decoration: none; color: #ffffff; ">
+            <div class="subpage__banner">
+                <h2>АДВОКАТСКОЕ БЮРО</h2>
+                <h3>СЕРГЕЯ ФИЛАТОВА</h3>
+            </div>
+        </a>
+
+        <div class="form__greeting">
+            <h2 style="margin: 0 0 1em; ">Вам нужен адвокат?</h2>
+            <h2>Необязательно тратить время на звонки или встречи!</h2>
+            <h2>Загрузите документы, опишите проблему, и мы проанализируем ситуацию и оценим перспективы дела:</h2>
+        </div>
+        <div id="form_form_block">
+            <form id="contact-form" method="post" enctype="multipart/form-data" novalidate>
+               {{ form.hidden_tag() }}
+                <div class="form-group">
+                    {{ form.username(class="form-input", id="username", placeholder=" ") }}
+                    <label for="username" class="floating-label">Ваше имя</label>
+                </div>
+                <div class="form-group">
+                    {{ form.contact(
+                        class="form-input",
+                        id="mail",
+                        placeholder=" ",
+                        type="tel",
+                        pattern="[0-9+()\-\s]{7,20}",
+                        maxlength="20",
+                        autocomplete="tel"
+                    ) }}
+                    <label for="mail" class="floating-label">Ваш контактный номер</label>
+                </div>
+                <div class="form-group">
+                    {{ form.problem_description(
+                        class="form-input",
+                        id="problem_description",
+                        placeholder=" ",
+                        style="min-height: 5rem; resize: vertical;",
+                        maxlength="1000"
+                    ) }}
+                    <label for="problem_description" class="floating-label">Опишите проблему</label>
+                </div>
+                <div class="form-group">
+                    {{ form.document(id="file-input", multiple=True, hidden=True) }}
+                    <button type="button" id="add-file-btn" class="file-upload-btn">Добавить документы</button>
+                    <ul id="file-list"></ul>
+                    <div id="hidden-inputs"></div>
+                </div>
+
+                <div class="checkbox-wrapper">
+                    {{ form.agreement_with_the_rules(required=True) }}
+                    <label for="{{ form.agreement_with_the_rules.id }}">Согласие на обработку персональных данных</label>
+                </div>
+                {% if form.agreement_with_the_rules.errors %}
+                    <span style="color: red; font-size: 0.85em; display: block; margin-top: 5px;">Необходимо дать согласие на обработку персональных данных.</span>
+                {% endif %}
+                <div class="form-group">
+                    {{ form.submit(class="submit-button", value="Отправить") }}
+                </div>
+            </form>
+        </div>
+        <div id="form_footer">
+            <p>Мы заботимся о наших клиентах, поэтому всегда на связи!</p>
+            <p>На все полученные сообщения отвечаем оперативно, не позднее одного рабочего дня.</p>
+            <p style="font-weight: 600; font-size: 1rem; margin-top: 2rem;">Примечание: использование этой формы для связи с бюро не устанавливает отношений между адвокатом и клиентом.</p>
+        </div>
+
+        {% include 'ru/_contacts.html' %}
+
+    </div>
+{% endblock %}

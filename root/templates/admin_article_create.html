@@ -18,6 +18,11 @@
         </div>
 
         <div class="admin-field">
+            {{ form.title_ru.label(class="admin-label") }}
+            {{ form.title_ru(class="admin-input") }}
+        </div>
+
+        <div class="admin-field">
             {{ form.article_type.label(class="admin-label") }}
             {{ form.article_type(class="admin-input") }}
         </div>
@@ -25,6 +30,11 @@
         <div class="admin-field">
             {{ form.description.label(class="admin-label") }}
             {{ form.description(class="admin-input", rows="4") }}
+        </div>
+
+        <div class="admin-field">
+            {{ form.description_ru.label(class="admin-label") }}
+            {{ form.description_ru(class="admin-input", rows="4") }}
         </div>
 
         <div class="admin-field admin-field--last">

@@ -277,8 +277,31 @@ def about_us():
 @app.route('/practise')
 def practise():
     return render_template('_all_practise.html')
-@app.route("/application_form", methods=["GET", "POST"])
-def appl():
+APPLICATION_MESSAGES = {
+    "uk": {
+        "template": "complaint_form.html",
+        "home": "main",
+        "bad_file": "Помилка: файл '{name}' має недопустимий формат. Дозволені формати: {allowed}",
+        "success": "Заявка успішно відправлена!",
+        "error": "Виникла помилка при відправці заявки. Спробуйте ще раз або зв'яжіться з нами за телефоном.",
+        "too_large": "Загальний розмір файлів перевищує допустимий ліміт (50 МБ).",
+        "form_endpoint": "appl",
+    },
+    "ru": {
+        "template": "ru/complaint_form.html",
+        "home": "ru.main",
+        "bad_file": "Ошибка: файл '{name}' имеет недопустимый формат. Допустимые форматы: {allowed}",
+        "success": "Заявка успешно отправлена!",
+        "error": "При отправке заявки произошла ошибка. Попробуйте ещё раз или свяжитесь с нами по телефону.",
+        "too_large": "Общий размер файлов превышает допустимый лимит (50 МБ).",
+        "form_endpoint": "ru.appl",
+    },
+}
+
+
+def process_application(lang="uk"):
+    """Спільна логіка форми заявки для української та російської версій сайту."""
+    msg = APPLICATION_MESSAGES[lang]
     form = ApplicationForm()
     try:
         if form.validate_on_submit():
@@ -289,9 +312,9 @@ def appl():
                 if file and file.filename:
                     if not allowed_file(file.filename):
                         flash(
-                            f"Помилка: файл '{file.filename}' має недопустимий формат. Дозволені формати: {', '.join(ALLOWED_EXTENSIONS)}",
+                            msg["bad_file"].format(name=file.filename, allowed=", ".join(ALLOWED_EXTENSIONS)),
                             "error")
-                        return render_template("complaint_form.html", form=form)
+                        return render_template(msg["template"], form=form)
 
             # 2. ЯКЩО ВСІ ФАЙЛИ БЕЗПЕЧНІ — СТВОРЮЄМО ЗАЯВКУ
             new_order = CustomerOrder(
@@ -322,25 +345,28 @@ def appl():
 
             db.session.commit()
 
-            flash("Заявка успішно відправлена!", "success")
-            return redirect(url_for("main"))
+            flash(msg["success"], "success")
+            return redirect(url_for(msg["home"]))
 
-        return render_template("complaint_form.html", form=form)
+        return render_template(msg["template"], form=form)
 
     except Exception:
         traceback.print_exc()
         db.session.rollback()
-        flash(
-            "Виникла помилка при відправці заявки. "
-            "Спробуйте ще раз або зв'яжіться з нами за телефоном.",
-            "error",
-        )
-        return render_template("complaint_form.html", form=form), 500
+        flash(msg["error"], "error")
+        return render_template(msg["template"], form=form), 500
+
+
+@app.route("/application_form", methods=["GET", "POST"])
+def appl():
+    return process_application("uk")
+
 
 @app.errorhandler(RequestEntityTooLarge)
 def handle_file_size_error(e):
-    flash("Загальний розмір файлів перевищує допустимий ліміт (50 МБ).", "error")
-    return redirect(url_for("appl"))
+    lang = "ru" if request.path.startswith("/ru/") else "uk"
+    flash(APPLICATION_MESSAGES[lang]["too_large"], "error")
+    return redirect(url_for(APPLICATION_MESSAGES[lang]["form_endpoint"]))
 
 @app.route("/download/<token>")
 @admin_required
@@ -366,25 +392,31 @@ Sitemap: https://advokat-filatov.help/sitemap.xml
 def sitemap_xml():
     current_date = datetime.now().strftime('%Y-%m-%d')
 
+    # (українська версія, російська версія, пріоритет)
     pages = [
-        ('/', '1.0'),
-        ('/criminal-defense', '0.9'),
-        ('/administrative-defense', '0.9'),
-        ('/property-disputes', '0.8'),
-        ('/anti-corruption', '0.8'),
-        ('/publications', '0.8'),
+        ('/', '/ru/', '1.0'),
+        ('/criminal-defense', '/ru/criminal-defense', '0.9'),
+        ('/administrative-defense', '/ru/administrative-defense', '0.9'),
+        ('/property-disputes', '/ru/property-disputes', '0.8'),
+        ('/anti-corruption', '/ru/anti-corruption', '0.8'),
+        ('/publications', '/ru/publications', '0.8'),
     ]
     base = 'https://advokat-filatov.help'
 
     parts = ['<?xml version="1.0" encoding="UTF-8"?>']
-    parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+    parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">')
 
-    for path, priority in pages:
-        parts.append('<url>')
-        parts.append(f'<loc>{base}{path}</loc>')
-        parts.append(f'<lastmod>{current_date}</lastmod>')  # Главный триггер для Google
-        parts.append(f'<priority>{priority}</priority>')
-        parts.append('</url>')
+    for uk_path, ru_path, priority in pages:
+        for path in (uk_path, ru_path):
+            parts.append('<url>')
+            parts.append(f'<loc>{base}{path}</loc>')
+            parts.append(f'<xhtml:link rel="alternate" hreflang="uk" href="{base}{uk_path}"/>')
+            parts.append(f'<xhtml:link rel="alternate" hreflang="ru" href="{base}{ru_path}"/>')
+            parts.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{base}{uk_path}"/>')
+            parts.append(f'<lastmod>{current_date}</lastmod>')  # Главный триггер для Google
+            parts.append(f'<priority>{priority}</priority>')
+            parts.append('</url>')
 
     parts.append('</urlset>')
 

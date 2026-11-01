@@ -80,17 +80,18 @@
     height: auto;
     font-family: "Lora", serif;
     font-optical-sizing: auto;
-    font-weight: 500;
-    font-style: normal;
-    font-size: 3.2em;
-    text-align: left;
+
 }
 
-#text_slogan_frame p {
+#text_slogan_frame h1 {
     margin: 0;
     word-break: break-word;
     overflow-wrap: break-word;
     white-space: normal;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 4em;
+    text-align: left;
 }
 
 #button_slogan_block {
@@ -174,6 +175,9 @@
 
     #text_slogan_frame {
         text-align: center; /* Центруємо текст */
+    }
+
+    #text_slogan_frame h1{
         font-size: 2.8em;
     }
 
@@ -198,10 +202,12 @@
         width: 50%;
         height: 100%;
     }
-    #text_slogan_frame {
-        font-size: 2.5em;
-        text-align: left;
+
+    #text_slogan_frame h1{
+        text-align: center; /* Центруємо текст */
+        font-size: 3.5em;
     }
+
     #button_slogan_block {
         align-items: flex-start;
     }
@@ -281,10 +287,12 @@
         font-size: 0.8em;
         height: auto;
     }
-    #text_slogan_frame {
-        text-align: center;
-        font-weight: 500;
+
+    #text_slogan_frame h1{
+        text-align: center; /* Центруємо текст */
+        font-size: 3.5em;
     }
+
     #button_slogan_block {
         width: 100%;
         height: auto;
@@ -309,32 +317,40 @@
 
 /* 428px (iPhone Pro Max) */
 @media (max-width: 428px) {
-    #text_slogan_frame {
-        font-size: 3.0em;
+    #text_slogan_frame h1{
+        text-align: center; /* Центруємо текст */
+        font-size: 1.5em;
     }
+
     #button_frame {
         height: 3.5rem;
     }
+
 }
 
 /* 414px (iPhone Plus) */
 @media (max-width: 414px) {
-    #text_slogan_frame {
-        font-size: 2.9em;
+    #text_slogan_frame h1{
+        text-align: center; /* Центруємо текст */
+        font-size: 3.5em;
     }
+
     #button_frame {
         height: 3.4rem;
     }
     #button_frame p {
         font-size: 1.35em;
     }
+
 }
 
 /* 390px (iPhone 12 Pro) */
 @media (max-width: 390px) {
-    #text_slogan_frame {
-        font-size: 2.7em;
+    #text_slogan_frame h1{
+        text-align: center; /* Центруємо текст */
+        font-size: 3.5em;
     }
+
     #button_frame {
         height: 3.3rem;
     }
@@ -342,8 +358,9 @@
 
 /* 375px (iPhone X/13 mini) */
 @media (max-width: 375px) {
-    #text_slogan_frame {
-        font-size: 2.5em;
+    #text_slogan_frame h1{
+        text-align: center; /* Центруємо текст */
+        font-size: 3.5em;
     }
     #button_frame {
         height: 3.2rem;
@@ -355,9 +372,11 @@
 
 /* 320px (iPhone SE) */
 @media (max-width: 320px) {
-    #text_slogan_frame {
-        font-size: 2.2em;
+    #text_slogan_frame h1{
+        text-align: center; /* Центруємо текст */
+        font-size: 3.5em;
     }
+
     #button_frame {
         width: 85%;
         height: 3rem;

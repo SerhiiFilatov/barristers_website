@@ -69,4 +69,4 @@ def override_url_for():
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
-from root import routes, models
+from root import routes, routes_ru, models

@@ -1,0 +1,20 @@
+ <div id="header">
+    <div id="contact_block">
+        <button id="menu_btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+     <nav id="menu" class="menu-hidden">
+        <div class="menu-content">
+            <a href="{{ url_for('ru.about_us') }}" class="menu-item">О нас</a>
+            <a href="{{ url_for('ru.practise') }}" class="menu-item">Специализация</a>
+            <a href="{{ url_for('ru.publications') }}" class="menu-item">Новости</a>
+            <a href="#contacts" class="menu-item">Контакты</a>
+            {% if lang_switch_url %}
+            <a href="{{ lang_switch_url }}" class="menu-item menu-item--lang" lang="uk" hreflang="uk">Українська</a>
+            {% endif %}
+        </div>
+     </nav>
+</div>

@@ -16,6 +16,11 @@
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon-sf-sans.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {% if alt_urls %}
+    <link rel="alternate" hreflang="uk" href="{{ alt_urls.uk }}">
+    <link rel="alternate" hreflang="ru" href="{{ alt_urls.ru }}">
+    <link rel="alternate" hreflang="x-default" href="{{ alt_urls.uk }}">
+    {% endif %}
     {% block head_extra %}{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/nullstyle.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_root.css') }}">

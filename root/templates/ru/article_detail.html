@@ -1,0 +1,35 @@
+{% extends "ru/base.html" %}
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_contacts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_news.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_subpage.css') }}">
+{% endblock %}
+
+{% block title %}Новости и аналитические материалы адвокатского бюро Сергея Филатова.{% endblock %}
+{% block meta_description %}Новости и аналитические материалы адвокатского бюро Сергея Филатова.{% endblock %}
+
+{% block content %}
+    <div class="subpage">
+        <div class="subpage__header"></div>
+
+        <a href="{{ url_for('ru.main') }}" style="text-decoration: none; color: #ffffff;">
+            <div class="subpage__banner">
+                <h2>АДВОКАТСКОЕ БЮРО</h2>
+                <h3>СЕРГЕЯ ФИЛАТОВА</h3>
+            </div>
+        </a>
+
+        <div class="subpage__greeting">
+            <p style="margin: 0 0 1em; font-size: 30px;">{{ article.title }}</p>
+        </div>
+        <div class="article-text">
+            {{ article.description | safe }}
+        </div>
+
+        <div class="subpage__cta">
+            <a href="{{ url_for('ru.appl') }}" class="cta-button">Получить консультацию</a>
+        </div>
+
+        {% include 'ru/_contacts.html' %}
+    </div>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NS2V6JHG');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>{% block title %}Адвокатское бюро Сергея Филатова — уголовная и административная защита в Киеве{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Адвокат по уголовным делам в Киеве. 15 лет опыта: уголовная защита, административные дела водителей (ст. 130 КУоАП), споры по ДТП.{% endblock %}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon-sf-sans.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {% if alt_urls %}
+    <link rel="alternate" hreflang="uk" href="{{ alt_urls.uk }}">
+    <link rel="alternate" hreflang="ru" href="{{ alt_urls.ru }}">
+    <link rel="alternate" hreflang="x-default" href="{{ alt_urls.uk }}">
+    {% endif %}
+    {% block head_extra %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/nullstyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_root.css') }}">
+    {% block page_styles %}{% endblock %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@400;500;600&family=Open+Sans:wght@300;400;600&family=Roboto+Flex:wght@400;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NS2V6JHG"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div id="flash-messages">
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+{% block content %}
+{% endblock %}
+
+{% block scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</body>
+</html>
