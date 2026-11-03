@@ -8,6 +8,7 @@ from flask import render_template, redirect, url_for, flash, request, session, R
 from werkzeug.utils import secure_filename
 from werkzeug.exceptions import RequestEntityTooLarge
 from flask import send_file, abort
+from xml.sax.saxutils import escape
 
 from root import app, db
 from root.forms import ApplicationForm, DeleteForm, ArticleForm
@@ -390,39 +391,55 @@ Sitemap: https://advokat-filatov.help/sitemap.xml
 
 @app.route('/sitemap.xml')
 def sitemap_xml():
-    current_date = datetime.now().strftime('%Y-%m-%d')
-
-    # (українська версія, російська версія, пріоритет)
-    pages = [
-        ('/', '/ru/', '1.0'),
-        ('/criminal-defense', '/ru/criminal-defense', '0.9'),
-        ('/administrative-defense', '/ru/administrative-defense', '0.9'),
-        ('/property-disputes', '/ru/property-disputes', '0.8'),
-        ('/anti-corruption', '/ru/anti-corruption', '0.8'),
-        ('/publications', '/ru/publications', '0.8'),
-    ]
     base = 'https://advokat-filatov.help'
+    site_updated = '2026-11-03'  # дата последнего реального изменения статики
 
-    parts = ['<?xml version="1.0" encoding="UTF-8"?>']
-    parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">')
+    static_pages = [
+        ('/', '/ru/'),
+        ('/criminal-defense', '/ru/criminal-defense'),
+        ('/administrative-defense', '/ru/administrative-defense'),
+        ('/property-disputes', '/ru/property-disputes'),
+        ('/anti-corruption', '/ru/anti-corruption'),
+        ('/publications', '/ru/publications'),
+        ('/about', '/ru/about'),
+        ('/practise', '/ru/practise'),
+        ('/application_form', '/ru/application_form'),
+    ]
 
-    for uk_path, ru_path, priority in pages:
-        for path in (uk_path, ru_path):
-            parts.append('<url>')
-            parts.append(f'<loc>{base}{path}</loc>')
-            parts.append(f'<xhtml:link rel="alternate" hreflang="uk" href="{base}{uk_path}"/>')
-            parts.append(f'<xhtml:link rel="alternate" hreflang="ru" href="{base}{ru_path}"/>')
-            parts.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{base}{uk_path}"/>')
-            parts.append(f'<lastmod>{current_date}</lastmod>')  # Главный триггер для Google
-            parts.append(f'<priority>{priority}</priority>')
-            parts.append('</url>')
+    def url_block(uk_path, ru_path, lastmod):
+        uk = escape(f'{base}{uk_path}')
+        ru = escape(f'{base}{ru_path}')
+        links = (
+            f'<xhtml:link rel="alternate" hreflang="uk" href="{uk}"/>'
+            f'<xhtml:link rel="alternate" hreflang="ru" href="{ru}"/>'
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{uk}"/>'
+        )
+        out = []
+        for loc in (uk, ru):
+            out.append(f'<url><loc>{loc}</loc>{links}<lastmod>{lastmod}</lastmod></url>')
+        return ''.join(out)
+
+    parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+
+    for uk_path, ru_path in static_pages:
+        parts.append(url_block(uk_path, ru_path, site_updated))
+
+    articles = db.session.scalars(
+        db.select(Article).order_by(Article.id.desc())
+    ).all()
+    for a in articles:
+        d = getattr(a, 'updated_at', None) or getattr(a, 'created_at', None)
+        lastmod = d.strftime('%Y-%m-%d') if d else site_updated
+        parts.append(url_block(f'/article/{a.id}', f'/ru/article/{a.id}', lastmod))
 
     parts.append('</urlset>')
-
-    xml_content = ''.join(parts).strip()
-
-    return Response(xml_content, mimetype='application/xml')
+    resp = Response(''.join(parts), mimetype='application/xml')
+    resp.headers['Cache-Control'] = 'public, max-age=3600'
+    return resp
 
 @app.route('/googlebb72970e7828e252.html')
 def google_site_verification():
