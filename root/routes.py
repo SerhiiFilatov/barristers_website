@@ -390,6 +390,7 @@ Sitemap: https://advokat-filatov.help/sitemap.xml
 
 
 @app.route('/sitemap.xml')
+@app.route('/sitemap-pages.xml')
 def sitemap_xml():
     base = 'https://advokat-filatov.help'
     site_updated = '2026-11-03'  # дата последнего реального изменения статики
