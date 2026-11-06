@@ -73,11 +73,11 @@ def appl():
 
 @ru_bp.app_context_processor
 def language_links():
-    """Адреси «парної» сторінки в іншій мові.
+    """Адреси «парної» сторінки в іншій мові, canonical і посилання для перемикача мови.
 
-    Використовується для кнопки перемикання мови в меню та для тегів
-    <link rel="alternate" hreflang="...">. Для сторінок без перекладу
-    (адмінка, файли, 404) повертає порожній словник.
+    alt_urls / canonical_url — «чисті» адреси (без utm та інших параметрів,
+    лише page для пагінації). lang_switch_url зберігає всі параметри.
+    Для сторінок без перекладу (адмінка, файли, 404) повертає порожній словник.
     """
     endpoint = request.endpoint
     if not endpoint or endpoint == "static":
@@ -91,17 +91,28 @@ def language_links():
     if uk_endpoint not in app.view_functions or ru_endpoint not in app.view_functions:
         return {}
 
-    values = dict(request.view_args or {})
-    values.update(request.args.to_dict())
+    view_args = dict(request.view_args or {})
 
-    uk_path = url_for(uk_endpoint, **values)
-    ru_path = url_for(ru_endpoint, **values)
+    # Для hreflang і canonical: тільки значущий параметр пагінації
+    seo_values = dict(view_args)
+    page = request.args.get("page", type=int)
+    if page and page > 1:
+        seo_values["page"] = page
+
+    uk_seo = SITE_BASE + url_for(uk_endpoint, **seo_values)
+    ru_seo = SITE_BASE + url_for(ru_endpoint, **seo_values)
+
+    # Для кнопки зміни мови зберігаємо всі параметри, як і раніше
+    full_values = dict(view_args)
+    full_values.update(request.args.to_dict())
+    uk_path = url_for(uk_endpoint, **full_values)
+    ru_path = url_for(ru_endpoint, **full_values)
+
+    is_ru = endpoint.startswith("ru.")
     return {
-        "alt_urls": {
-            "uk": SITE_BASE + uk_path,
-            "ru": SITE_BASE + ru_path,
-        },
-        "lang_switch_url": uk_path if endpoint.startswith("ru.") else ru_path,
+        "alt_urls": {"uk": uk_seo, "ru": ru_seo},
+        "canonical_url": ru_seo if is_ru else uk_seo,
+        "lang_switch_url": uk_path if is_ru else ru_path,
     }
 
 

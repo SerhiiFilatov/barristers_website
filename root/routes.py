@@ -393,7 +393,7 @@ Sitemap: https://advokat-filatov.help/sitemap.xml
 @app.route('/sitemap-pages.xml')
 def sitemap_xml():
     base = 'https://advokat-filatov.help'
-    site_updated = '2026-11-03'  # дата последнего реального изменения статики
+    site_updated = '2026-11-06'  # дата последнего реального изменения статических страниц
 
     static_pages = [
         ('/', '/ru/'),
@@ -407,6 +407,13 @@ def sitemap_xml():
         ('/application_form', '/ru/application_form'),
     ]
 
+    def article_lastmod(a):
+        for field in ('updated_at', 'created_at', 'published_at', 'pub_date', 'date', 'created'):
+            value = getattr(a, field, None)
+            if hasattr(value, 'strftime'):
+                return value.strftime('%Y-%m-%d')
+        return site_updated
+
     def url_block(uk_path, ru_path, lastmod):
         uk = escape(f'{base}{uk_path}')
         ru = escape(f'{base}{ru_path}')
@@ -415,10 +422,10 @@ def sitemap_xml():
             f'<xhtml:link rel="alternate" hreflang="ru" href="{ru}"/>'
             f'<xhtml:link rel="alternate" hreflang="x-default" href="{uk}"/>'
         )
-        out = []
-        for loc in (uk, ru):
-            out.append(f'<url><loc>{loc}</loc>{links}<lastmod>{lastmod}</lastmod></url>')
-        return ''.join(out)
+        return ''.join(
+            f'<url><loc>{loc}</loc>{links}<lastmod>{lastmod}</lastmod></url>'
+            for loc in (uk, ru)
+        )
 
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -431,11 +438,9 @@ def sitemap_xml():
 
     articles = db.session.scalars(
         db.select(Article).order_by(Article.id.desc())
-    ).all()
+    ).unique().all()
     for a in articles:
-        d = getattr(a, 'updated_at', None) or getattr(a, 'created_at', None)
-        lastmod = d.strftime('%Y-%m-%d') if d else site_updated
-        parts.append(url_block(f'/article/{a.id}', f'/ru/article/{a.id}', lastmod))
+        parts.append(url_block(f'/article/{a.id}', f'/ru/article/{a.id}', article_lastmod(a)))
 
     parts.append('</urlset>')
     resp = Response(''.join(parts), mimetype='application/xml')
