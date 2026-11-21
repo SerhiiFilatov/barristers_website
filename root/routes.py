@@ -268,9 +268,9 @@ def administrative_defense():
 def property_disputes():
     return render_template('property_disputes.html')
 
-@app.route('/anti-corruption')
+@app.route('/advokat-na-dopyt')
 def anti_corruption():
-    return render_template('anti_corruption.html')
+    return render_template('dopyt.html')
 
 @app.route('/about')
 def about_us():
@@ -398,7 +398,7 @@ def sitemap_xml():
     static_pages = [
         ('/', '/ru/'),
         ('/criminal-defense', '/ru/criminal-defense'),
-        ('/administrative-defense', '/ru/administrative-defense'),
+        ('//advokat-na-dopyt', '/ru/advokat-na-dopyt'),
         ('/property-disputes', '/ru/property-disputes'),
         ('/anti-corruption', '/ru/anti-corruption'),
         ('/publications', '/ru/publications'),

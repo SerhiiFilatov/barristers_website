@@ -33,7 +33,7 @@ def criminal_defense():
 
 @ru_bp.route("/administrative-defense")
 def administrative_defense():
-    return render_template("ru/administrative_defense.html")
+    return render_template("ru/administrative_defense_ru.html")
 
 
 @ru_bp.route("/property-disputes")
@@ -43,7 +43,7 @@ def property_disputes():
 
 @ru_bp.route("/anti-corruption")
 def anti_corruption():
-    return render_template("ru/anti_corruption.html")
+    return render_template("ru/dopyt_ru.html")
 
 
 @ru_bp.route("/publications")
