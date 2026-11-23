@@ -258,19 +258,19 @@ def admin_edit_article(article_id):
     return render_template("admin_article_edit.html", form=form, article=article)
 @app.route('/criminal-defense')
 def criminal_defense():
-    return render_template('criminal_defense.html')
+    return render_template('advokat_criminal_defense.html')
 
 @app.route('/administrative-defense')
 def administrative_defense():
-    return render_template('administrative_defense.html')
+    return render_template('advokat_dtp.html')
 
 @app.route('/property-disputes')
 def property_disputes():
-    return render_template('property_disputes.html')
+    return render_template('advokat_property_disputes.html')
 
 @app.route('/advokat-na-dopyt')
 def anti_corruption():
-    return render_template('dopyt.html')
+    return render_template('advokat_dopyt.html')
 
 @app.route('/about')
 def about_us():

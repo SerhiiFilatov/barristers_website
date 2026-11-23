@@ -28,22 +28,22 @@ def practise():
 
 @ru_bp.route("/criminal-defense")
 def criminal_defense():
-    return render_template("ru/criminal_defense_ru.html")
+    return render_template("ru/advokat_criminal_defense_ru.html")
 
 
 @ru_bp.route("/administrative-defense")
 def administrative_defense():
-    return render_template("ru/administrative_defense_ru.html")
+    return render_template("ru/advokat_dtp_ru.html")
 
 
 @ru_bp.route("/property-disputes")
 def property_disputes():
-    return render_template("ru/property_disputes.html")
+    return render_template("ru/advokat_property_disputes.html")
 
 
 @ru_bp.route("/anti-corruption")
 def anti_corruption():
-    return render_template("ru/dopyt_ru.html")
+    return render_template("ru/advokat_dopyt_ru.html")
 
 
 @ru_bp.route("/publications")

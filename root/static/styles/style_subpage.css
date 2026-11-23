@@ -141,6 +141,18 @@
     background-color: #720505;
 }
 
+.subpage__messangers {
+    text-align: center;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 70%;
+    margin: 0.5em auto 2rem;
+}
+
+
+
 /*!* Кнопка в блоке призыва к действию (большая) *!*/
 /*.subpage__cta .cta-button {*/
 /*    min-width: 280px;        !* Делаем ее даже шире базовой (было 240px) *!*/

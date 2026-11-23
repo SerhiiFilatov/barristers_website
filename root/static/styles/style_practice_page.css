@@ -136,15 +136,6 @@
     text-align: justify;
 }
 
-.subpage__messangers {
-    text-align: center;
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 70%;
-    margin: 0.5em auto 2rem;
-}
 
 @media (max-width: 480px) {
     .practice__greeting {
