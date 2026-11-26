@@ -31,7 +31,7 @@ def criminal_defense():
     return render_template("ru/advokat_criminal_defense_ru.html")
 
 
-@ru_bp.route("/administrative-defense")
+@ru_bp.route("/advokat-dtp")
 def administrative_defense():
     return render_template("ru/advokat_dtp_ru.html")
 
@@ -41,7 +41,7 @@ def property_disputes():
     return render_template("ru/advokat_property_disputes.html")
 
 
-@ru_bp.route("/anti-corruption")
+@ru_bp.route("/advokat-na-dopyt")
 def anti_corruption():
     return render_template("ru/advokat_dopyt_ru.html")
 

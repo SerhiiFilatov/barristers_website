@@ -260,7 +260,7 @@ def admin_edit_article(article_id):
 def criminal_defense():
     return render_template('advokat_criminal_defense.html')
 
-@app.route('/administrative-defense')
+@app.route('/advokat-dtp')
 def administrative_defense():
     return render_template('advokat_dtp.html')
 
@@ -400,7 +400,7 @@ def sitemap_xml():
         ('/criminal-defense', '/ru/criminal-defense'),
         ('//advokat-na-dopyt', '/ru/advokat-na-dopyt'),
         ('/property-disputes', '/ru/property-disputes'),
-        ('/anti-corruption', '/ru/anti-corruption'),
+        ('/advokat-dtp', '/ru/advokat-dtp'),
         ('/publications', '/ru/publications'),
         ('/about', '/ru/about'),
         ('/practise', '/ru/practise'),
