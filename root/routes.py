@@ -261,7 +261,7 @@ def criminal_defense():
     return render_template('advokat_criminal_defense.html')
 
 @app.route('/advokat-dtp')
-def administrative_defense():
+def advokat_dtp():
     return render_template('advokat_dtp.html')
 
 @app.route('/property-disputes')
@@ -269,7 +269,7 @@ def property_disputes():
     return render_template('advokat_property_disputes.html')
 
 @app.route('/advokat-na-dopyt')
-def anti_corruption():
+def advokat_dopyt():
     return render_template('advokat_dopyt.html')
 
 @app.route('/about')

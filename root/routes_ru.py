@@ -32,7 +32,7 @@ def criminal_defense():
 
 
 @ru_bp.route("/advokat-dtp")
-def administrative_defense():
+def advokat_dtp_ru():
     return render_template("ru/advokat_dtp_ru.html")
 
 
@@ -42,7 +42,7 @@ def property_disputes():
 
 
 @ru_bp.route("/advokat-na-dopyt")
-def anti_corruption():
+def advokat_dopyt_ru():
     return render_template("ru/advokat_dopyt_ru.html")
 
 
