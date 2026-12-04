@@ -119,10 +119,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    document.querySelectorAll('a[href*="instagram.com/"]').forEach(function (link) {
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(function (link) {
         link.addEventListener('click', function () {
             dataLayer.push({
-                'event': 'instagram_click',
+                'event': 'whatsapp_click',
                 'event_category': 'contact',
                 'event_label': link.getAttribute('href')
             });
