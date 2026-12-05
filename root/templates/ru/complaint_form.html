@@ -7,15 +7,15 @@
 {% block scripts %}
     <script src="https://unpkg.com/imask" defer></script>
 {% endblock %}
-{% block title %}Адвокат в Киеве — защита на следствии и в суде | Адвокатское бюро Сергея Филатова{% endblock %}
-{% block meta_description %}Форма связи.{% endblock %}
+{% block title %}Связаться с адвокатом в Киеве | Адвокатское бюро Сергея Филатова{% endblock %}
+{% block meta_description %}Оставьте номер телефона для связи с уголовным адвокатом в Киеве или напишите в WhatsApp или Telegram.{% endblock %}
 {% block content %}
     <div class="subpage">
         <div class="subpage__header">
             <a href="tel:+380664996012" style="text-decoration: none; color: inherit;"> <p>+380 (66) 499 60 12</p> </a>
             <a href="{{ url_for('ru.appl') }}" class="cta-button">Получить консультацию</a>
         </div>
-        <a href='{{ url_for('ru.main') }}' style="text-decoration: none; color: #ffffff; ">
+        <a href="{{ url_for('ru.main') }}" style="text-decoration: none; color: #ffffff;">
             <div class="subpage__banner">
                 <h2>АДВОКАТСКОЕ БЮРО</h2>
                 <h3>СЕРГЕЯ ФИЛАТОВА</h3>
@@ -23,16 +23,24 @@
         </a>
 
         <div class="form__greeting">
-            <h2 style="margin: 0 0 1em; ">Вам нужен адвокат?</h2>
-            <h2>Необязательно тратить время на звонки или встречи!</h2>
-            <h2>Загрузите документы, опишите проблему, и мы проанализируем ситуацию и оценим перспективы дела:</h2>
+            <h2 style="margin: 0 0 1em;">Нужна помощь адвоката?</h2>
+            <h2>Оставьте номер телефона — мы оперативно свяжемся с вами, или напишите напрямую в мессенджер:</h2>
         </div>
+
+        <div class="subpage__messangers">
+            <a href="https://wa.me/380664996012" class="cta-button cta-button-whatsapp">WhatsApp</a>
+            <a href="https://t.me/nine10q" target="_blank" rel="noopener" class="cta-button" style="background-color: transparent; border: 1px solid currentColor; color: inherit;">Telegram</a>
+        </div>
+
         <div id="form_form_block">
-            <form id="contact-form" method="post" enctype="multipart/form-data" novalidate>
-               {{ form.hidden_tag() }}
+            <form id="contact-form" method="post" enctype="multipart/form-data">
+                {{ form.hidden_tag() }}
                 <div class="form-group">
-                    {{ form.username(class="form-input", id="username", placeholder=" ") }}
+                    {{ form.username(class="form-input", id="username", placeholder=" ", required=True) }}
                     <label for="username" class="floating-label">Ваше имя</label>
+                    {% if form.username.errors %}
+                        <span style="color: red; font-size: 0.85em; display: block; margin-top: 5px;">Укажите ваше имя.</span>
+                    {% endif %}
                 </div>
                 <div class="form-group">
                     {{ form.contact(
@@ -42,9 +50,13 @@
                         type="tel",
                         pattern="[0-9+()\-\s]{7,20}",
                         maxlength="20",
-                        autocomplete="tel"
+                        autocomplete="tel",
+                        required=True
                     ) }}
                     <label for="mail" class="floating-label">Ваш контактный номер</label>
+                    {% if form.contact.errors %}
+                        <span style="color: red; font-size: 0.85em; display: block; margin-top: 5px;">Укажите контактный номер телефона.</span>
+                    {% endif %}
                 </div>
                 <div class="form-group">
                     {{ form.problem_description(
@@ -54,11 +66,14 @@
                         style="min-height: 5rem; resize: vertical;",
                         maxlength="1000"
                     ) }}
-                    <label for="problem_description" class="floating-label">Опишите проблему</label>
+                    <label for="problem_description" class="floating-label">Кратко опишите ситуацию (необязательно)</label>
+                    {% if form.problem_description.errors %}
+                        <span style="color: red; font-size: 0.85em; display: block; margin-top: 5px;">Текст не должен превышать 1000 символов.</span>
+                    {% endif %}
                 </div>
                 <div class="form-group">
                     {{ form.document(id="file-input", multiple=True, hidden=True) }}
-                    <button type="button" id="add-file-btn" class="file-upload-btn">Добавить документы</button>
+                    <button type="button" id="add-file-btn" class="file-upload-btn">Добавить документы (при необходимости)</button>
                     <ul id="file-list"></ul>
                     <div id="hidden-inputs"></div>
                 </div>
@@ -76,9 +91,8 @@
             </form>
         </div>
         <div id="form_footer">
-            <p>Мы заботимся о наших клиентах, поэтому всегда на связи!</p>
-            <p>На все полученные сообщения отвечаем оперативно, не позднее одного рабочего дня.</p>
-            <p style="font-weight: 600; font-size: 1rem; margin-top: 2rem;">Примечание: использование этой формы для связи с бюро не устанавливает отношений между адвокатом и клиентом.</p>
+            <p>Вся информация защищена адвокатской тайной.</p>
+            <p>На все полученные сообщения отвечаем оперативно.</p>
         </div>
 
         {% include 'ru/_contacts.html' %}

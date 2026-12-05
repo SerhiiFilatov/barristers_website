@@ -142,6 +142,7 @@ def publications():
         error_out=False
     )
     return render_template('publications.html', pagination=pagination)
+
 @app.route("/admin/orders")
 @admin_required
 def admin_orders():
@@ -256,6 +257,7 @@ def admin_edit_article(article_id):
         return redirect(url_for("admin_orders"))
 
     return render_template("admin_article_edit.html", form=form, article=article)
+
 @app.route('/criminal-defense')
 def criminal_defense():
     return render_template('advokat_criminal_defense.html')
@@ -275,9 +277,11 @@ def advokat_dopyt():
 @app.route('/about')
 def about_us():
     return render_template('about_us.html')
+
 @app.route('/practise')
 def practise():
     return render_template('_all_practise.html')
+
 APPLICATION_MESSAGES = {
     "uk": {
         "template": "complaint_form.html",
@@ -393,12 +397,12 @@ Sitemap: https://advokat-filatov.help/sitemap.xml
 @app.route('/sitemap-pages.xml')
 def sitemap_xml():
     base = 'https://advokat-filatov.help'
-    site_updated = '2026-11-06'  # дата последнего реального изменения статических страниц
+    site_updated = '2026-12-05'  # дата последнего реального изменения статических страниц
 
     static_pages = [
         ('/', '/ru/'),
         ('/criminal-defense', '/ru/criminal-defense'),
-        ('//advokat-na-dopyt', '/ru/advokat-na-dopyt'),
+        ('/advokat-na-dopyt', '/ru/advokat-na-dopyt'),
         ('/property-disputes', '/ru/property-disputes'),
         ('/advokat-dtp', '/ru/advokat-dtp'),
         ('/publications', '/ru/publications'),

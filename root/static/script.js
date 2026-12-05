@@ -1,7 +1,7 @@
 // 1. Ініціалізація маски телефону (IMask)
 document.addEventListener('DOMContentLoaded', function () {
     const phoneInput = document.getElementById('mail');
-    if (phoneInput) {
+    if (phoneInput && typeof IMask !== 'undefined') {
         IMask(phoneInput, {
             mask: '+{38} (000) 000-00-00',
             lazy: true // Маска з'явиться при натисканні, щоб не псувати дизайн
@@ -10,18 +10,13 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // 2. Логіка роботи з файлами
-//
-// Ці елементи (#add-file-btn, #file-input) існують лише на сторінці
-// complaint_form.html. Код загорнуто в DOMContentLoaded і перевірку на
-// існування елементів — якщо їх немає на сторінці, блок просто тихо
-// пропускається, не обриваючи виконання решти файлу.
 let filesBuffer = [];
 
 document.addEventListener('DOMContentLoaded', function () {
     const addFileBtn = document.getElementById('add-file-btn');
     const fileInput = document.getElementById('file-input');
 
-    if (!addFileBtn || !fileInput) return; // цієї форми немає на цій сторінці — і це нормально
+    if (!addFileBtn || !fileInput) return;
 
     addFileBtn.addEventListener('click', () => {
         document.getElementById('file-input').click();
@@ -32,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
             filesBuffer.push(file);
         }
         updateFileList();
-        this.value = ''; // Чтобы можно было выбрать те же файлы снова
+        this.value = '';
     });
 });
 
@@ -45,14 +40,12 @@ function updateFileList() {
     const dataTransfer = new DataTransfer();
 
     filesBuffer.forEach((file, index) => {
-        // Создаем элемент списка с именем файла
         const li = document.createElement('li');
         li.textContent = file.name;
 
-        // Создаем кнопку удаления
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
-        removeBtn.textContent = '×'; // крестик
+        removeBtn.textContent = '×';
         removeBtn.style.marginLeft = '10px';
         removeBtn.style.cursor = 'pointer';
         removeBtn.style.color = 'red';
@@ -60,11 +53,10 @@ function updateFileList() {
         removeBtn.style.background = 'transparent';
         removeBtn.style.fontWeight = 'bold';
         removeBtn.style.fontSize = '1.2rem';
-        removeBtn.title = 'Видалити файл';
+        removeBtn.title = document.documentElement.lang === 'ru' ? 'Удалить файл' : 'Видалити файл';
 
-        // Обработчик удаления файла из filesBuffer
         removeBtn.addEventListener('click', () => {
-            filesBuffer.splice(index, 1); // удалить файл по индексу
+            filesBuffer.splice(index, 1);
             updateFileList();
         });
 
@@ -74,7 +66,6 @@ function updateFileList() {
         dataTransfer.items.add(file);
     });
 
-    // Создаем новый input[type=file] с обновленным списком файлов
     const realInput = document.createElement('input');
     realInput.type = 'file';
     realInput.name = 'document';
@@ -85,7 +76,6 @@ function updateFileList() {
 
     hiddenInputs.appendChild(realInput);
 
-    // Обновляем слушатель на новый input
     realInput.addEventListener('change', function () {
         for (let file of this.files) {
             filesBuffer.push(file);
@@ -95,6 +85,7 @@ function updateFileList() {
     });
 }
 
+// 3. Трекінг контактів у Google Tag Manager (dataLayer)
 document.addEventListener('DOMContentLoaded', function () {
     window.dataLayer = window.dataLayer || [];
 
@@ -118,7 +109,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-
     document.querySelectorAll('a[href*="wa.me/"]').forEach(function (link) {
         link.addEventListener('click', function () {
             dataLayer.push({
@@ -130,39 +120,44 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+// 4. Відправка форми + подія form_submit у dataLayer
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('contact-form');
 
     if (form) {
-        form.addEventListener('submit', function (e) {
-    // Якщо форма не пройшла валідацію HTML5 (наприклад, немає галочки),
-    // зупиняємо виконання скрипта і дозволяємо браузеру показати помилку
+        form.addEventListener('submit', function () {
             if (!form.checkValidity()) {
                 return;
             }
 
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'form_submit',
+                'event_category': 'contact',
+                'event_label': window.location.pathname
+            });
+
             const submitBtn = form.querySelector('.submit-button');
             if (submitBtn) {
-                submitBtn.value = 'Відправлення даних...';
+                submitBtn.value = document.documentElement.lang === 'ru'
+                    ? 'Отправка данных...'
+                    : 'Відправлення даних...';
                 submitBtn.disabled = true;
                 submitBtn.style.cursor = 'wait';
             }
         });
     }
 });
+
+// 5. Автоприховування flash-повідомлень
 document.addEventListener('DOMContentLoaded', function () {
     const flashMessages = document.getElementById('flash-messages');
 
-    // Проверяем, есть ли на странице блок с уведомлениями
     if (flashMessages) {
-        // Запускаем таймер на 2000 миллисекунд (2 секунды)
         setTimeout(function () {
-            // Добавляем плавность исчезновения
             flashMessages.style.transition = 'opacity 0.5s ease-out';
             flashMessages.style.opacity = '0';
 
-            // Ждем еще 500мс, пока пройдет анимация, и полностью удаляем блок,
-            // чтобы он не перекрывал клики по элементам под ним
             setTimeout(function () {
                 flashMessages.remove();
             }, 500);
@@ -170,6 +165,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+// 6. Мобільне меню
 function initMenu() {
     const menuBtn = document.getElementById('menu_btn');
     const menu = document.getElementById('menu');

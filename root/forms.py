@@ -1,14 +1,13 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, BooleanField, SelectField, SubmitField
-from wtforms.fields import EmailField
 from flask_wtf.file import MultipleFileField, FileField
 from wtforms.validators import DataRequired, Length, Optional
 from root.models import ArticleType
 
 class ApplicationForm(FlaskForm):
     username = StringField('Ім\'я', validators=[DataRequired()])
-    contact = EmailField('Контакти', validators=[DataRequired()])
-    problem_description = TextAreaField('Description', validators=[DataRequired()])
+    contact = StringField('Контакти', validators=[DataRequired()])
+    problem_description = TextAreaField('Description', validators=[Optional(), Length(max=1000)])
     document = MultipleFileField('Загрузите документ')
     agreement_with_the_rules = BooleanField('Згода на обробку персональних даних', validators=[DataRequired()])
     submit = SubmitField('Надіслати')
