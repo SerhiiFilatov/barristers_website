@@ -417,6 +417,8 @@ def sitemap_xml():
         ('/about', '/ru/about'),
         ('/practise', '/ru/practise'),
         ('/application_form', '/ru/application_form'),
+        ('/advokat-na-obshuk', '/ru/advokat-na-obshuk'),
+        ('/advokat-pry-zatrymanni', '/ru/advokat-pry-zatrymanni'),
     ]
 
     def article_lastmod(a):

@@ -44,8 +44,12 @@ def property_disputes():
 @ru_bp.route("/advokat-na-dopyt")
 def advokat_dopyt():
     return render_template("ru/advokat_dopyt_ru.html")
-
-
+@ru_bp.route("/advokat-na-obshuk")
+def advokat_obshuk():
+    return render_template("ru/advokat_obshuk_ru.html")
+@ru_bp.route("/advokat-pry-zatrymanni")
+def advokat_zatrymannya():
+    return render_template("ru/advokat_zatrymannya_ru.html")
 @ru_bp.route("/publications")
 def publications():
     page = request.args.get("page", 1, type=int)

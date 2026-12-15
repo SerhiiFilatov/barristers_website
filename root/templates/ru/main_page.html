@@ -52,7 +52,9 @@
 
         <div id="practise_container">
             <div id="pr_title">
-                <h2>СПЕЦИАЛИЗАЦИЯ</h2>
+                <a href="{{ url_for('ru.practise') }}" style="text-decoration: none; color: inherit;">
+                    <h2>СПЕЦИАЛИЗАЦИЯ</h2>
+                </a>
             </div>
             <div id="divider"></div>
             <div id="services_list">
@@ -73,7 +75,7 @@
                 </a>
 
                 <a href="{{ url_for('ru.advokat_dopyt') }}" class="practice-block">
-                    <span class="practice-block-label">Защита на допросе<br>и обыске</span>
+                    <span class="practice-block-label">Защита на допросе</span>
                     <span class="practice-block-arrow">→</span>
                 </a>
             </div>
