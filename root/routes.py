@@ -274,6 +274,14 @@ def property_disputes():
 def advokat_dopyt():
     return render_template('advokat_dopyt.html')
 
+@app.route('/advokat-na-obshuk')
+def advokat_obshuk():
+    return render_template('advokat_obshuk.html')
+
+@app.route('/advokat-pry-zatrymanni')
+def advokat_zatrymannya():
+    return render_template('advokat_zatrymannya.html')
+
 @app.route('/about')
 def about_us():
     return render_template('about_us.html')
