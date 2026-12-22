@@ -123,7 +123,7 @@
             <div id="divider"></div>
 
             <div id="news_block">
-                {% for article in articles[:3] %}
+                {% for article in articles[:6] %}
                 <a href="{{ url_for('ru.article_detail', article_id=article.id) }}" class="news_cell" style="text-decoration: none; color: inherit;">
                     <div class="news-card__headline">
                         {% if article.images %}
