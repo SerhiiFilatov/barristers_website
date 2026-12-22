@@ -68,7 +68,8 @@
 #text_slogan_block {
     width: 90%;
     height: 30%;
-    margin-bottom: 5em;
+    margin-top: 5em;
+    margin-bottom: 6em;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
