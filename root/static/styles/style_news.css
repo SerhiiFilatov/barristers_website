@@ -242,22 +242,6 @@
 
 @media (max-width: 480px) {
 
-    /*#news_block {*/
-    /*    width: 100%;*/
-    /*    display: flex;*/
-    /*    flex-direction: column;*/
-    /*    flex-wrap: nowrap;*/
-    /*    align-items: center;*/
-    /*    justify-content: flex-start;*/
-    /*    overflow-x: hidden;*/
-    /*}*/
-
-    /*.news_cell {*/
-    /*    width: 90%;*/
-    /*    height: 24em;*/
-    /*    margin: 0.8em auto;*/
-    /*}*/
-
     .news-card__headline {
         height: 45%;
     }
