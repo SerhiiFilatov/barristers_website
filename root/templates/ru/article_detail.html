@@ -10,7 +10,8 @@
 
 {% block content %}
     <div class="subpage">
-        <div class="subpage__header"></div>
+        <!-- Хедер -->
+        {% include 'ru/_header.html' %}
 
         <a href="{{ url_for('ru.main') }}" style="text-decoration: none; color: #ffffff;">
             <div class="subpage__banner">
