@@ -35,21 +35,22 @@ def criminal_defense():
 def advokat_dtp():
     return render_template("ru/advokat_dtp_ru.html")
 
-
 @ru_bp.route("/property-disputes")
 def property_disputes():
     return render_template("ru/advokat_property_disputes.html")
 
-
 @ru_bp.route("/advokat-na-dopyt")
 def advokat_dopyt():
     return render_template("ru/advokat_dopyt_ru.html")
+
 @ru_bp.route("/advokat-na-obshuk")
 def advokat_obshuk():
     return render_template("ru/advokat_obshuk_ru.html")
+
 @ru_bp.route("/advokat-pry-zatrymanni")
 def advokat_zatrymannya():
     return render_template("ru/advokat_zatrymannya_ru.html")
+
 @ru_bp.route("/publications")
 def publications():
     page = request.args.get("page", 1, type=int)
@@ -74,6 +75,9 @@ def article_detail(article_id):
 def appl():
     return process_application("ru")
 
+@ru_bp.route("/prices")
+def prices():
+    return render_template("ru/prices_ru.html")
 
 @ru_bp.app_context_processor
 def language_links():

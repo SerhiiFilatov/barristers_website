@@ -290,6 +290,10 @@ def about_us():
 def practise():
     return render_template('_all_practise.html')
 
+@app.route('/prices')
+def prices():
+    return render_template('prices.html')
+
 APPLICATION_MESSAGES = {
     "uk": {
         "template": "complaint_form.html",
@@ -419,6 +423,7 @@ def sitemap_xml():
         ('/application_form', '/ru/application_form'),
         ('/advokat-na-obshuk', '/ru/advokat-na-obshuk'),
         ('/advokat-pry-zatrymanni', '/ru/advokat-pry-zatrymanni'),
+        ('/prices', '/ru/prices_ru'),
     ]
 
     def article_lastmod(a):

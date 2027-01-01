@@ -136,6 +136,80 @@
     text-align: justify;
 }
 
+/* --- Картки стартових цін (сторінка /prices) --- */
+.price-cards {
+    width: 70%;
+    margin: 2rem auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.price-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(13, 13, 13, 0.2);
+    border-top: 3px solid #0D0D0D;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.price-card__title {
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #404040;
+}
+
+.price-card__amount {
+    font-family: "Lora", serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #720505;
+    line-height: 1.15;
+}
+
+.price-card__desc {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+.inline-link {
+    color: #0D0D0D;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.inline-link:hover {
+    color: var(--color-button-hover);
+}
+
+@media (max-width: 900px) {
+    .price-cards {
+        width: 85%;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .price-cards {
+        width: 90%;
+    }
+    .price-card {
+        padding: 1.25rem;
+    }
+    .price-card__amount {
+        font-size: 1.75rem;
+    }
+}
 
 @media (max-width: 480px) {
     .practice__greeting {

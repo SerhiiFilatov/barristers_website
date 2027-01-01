@@ -153,6 +153,8 @@
 #menu.menu-open .menu-item:nth-child(3) { --d: 0.43s; }
 #menu.menu-open .menu-item:nth-child(4) { --d: 0.47s; }
 #menu.menu-open .menu-item:nth-child(5) { --d: 0.51s; }
+#menu.menu-open .menu-item:nth-child(6) { --d: 0.55s; }
+#menu.menu-open .menu-item:nth-child(7) { --d: 0.59s; }
 
 @media (prefers-reduced-motion: reduce) {
     .menu-item, #menu.menu-open .menu-item { transition-delay: 0s; translate: 0 0; }
@@ -220,7 +222,6 @@
 /* ************************************************************************************ */
 
 /* Задержка анимации для 6-го пункта (когда добавляется ссылка на главную) */
-#menu.menu-open .menu-item:nth-child(6) { --d: 0.55s; }
 
 /* --- ХЕДЕР НА ВНУТРЕННИХ СТРАНИЦАХ (.subpage) --- */
 .header-phone {
