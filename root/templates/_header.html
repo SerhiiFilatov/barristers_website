@@ -1,20 +1,26 @@
- <div id="header">
+<div id="header">
     <div id="contact_block">
+        {% if request.endpoint != 'main' %}
+        <a href="tel:+380664996012" class="header-phone">+380 (66) 499 60 12</a>
+        {% endif %}
         <button id="menu_btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">
             <span></span>
             <span></span>
             <span></span>
         </button>
     </div>
-     <nav id="menu" class="menu-hidden">
+    <nav id="menu" class="menu-hidden">
         <div class="menu-content">
+            {% if request.endpoint != 'main' %}
+            <a href="{{ url_for('main') }}" class="menu-item">Головна</a>
+            {% endif %}
             <a href="{{ url_for('about_us') }}" class="menu-item">Про нас</a>
             <a href="{{ url_for('practise') }}" class="menu-item">Спеціалізація</a>
             <a href="{{ url_for('publications') }}" class="menu-item">Новини</a>
-            <a href="#contacts" class="menu-item">Контакти</a>
+            <a href="#contacts_frame" class="menu-item">Контакти</a>
             {% if lang_switch_url %}
             <a href="{{ lang_switch_url }}" class="menu-item menu-item--lang" lang="ru" hreflang="ru">рос. версія cайту</a>
             {% endif %}
         </div>
-     </nav>
+    </nav>
 </div>

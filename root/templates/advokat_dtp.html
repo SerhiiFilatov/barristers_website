@@ -10,10 +10,7 @@
 
 {% block content %}
     <div class="subpage">
-        <div class="subpage__header">
-            <a href="tel:+380664996012" style="text-decoration: none; color: inherit;"> <p>+380 (66) 499 60 12</p> </a>
-            <a href="{{ url_for('appl') }}" class="cta-button">Отримати консультацію</a>
-        </div>
+        {% include '_header.html' %}
 
         <a href="{{ url_for('main') }}" style="text-decoration: none; color: #ffffff;">
             <div class="subpage__banner">
@@ -38,11 +35,8 @@
             </p>
         </div>
 
-                <!-- Акуратний блок швидкого зв'язку в стилі сайту -->
-        <div class="subpage__messangers">
-            <a href="https://wa.me/380664996012" class="cta-button">Whatsapp</a>
-            <a href="https://t.me/nine10q" target="_blank" rel="noopener" class="cta-button" style="background-color: transparent; border: 1px solid currentColor; color: inherit;">Telegram</a>
-        </div>
+        <!-- блок швидкого зв'язку в стилі сайту -->
+        {% include '_messengers.html' %}
 
 
         <div class="practice-section">

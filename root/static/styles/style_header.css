@@ -216,3 +216,76 @@
     /* в крестике обе линии одной длины, иначе центры расходятся и крестик косой */
     #menu_btn.open span:nth-child(2) { width: 28px; }
 }
+
+/* ************************************************************************************ */
+
+/* Задержка анимации для 6-го пункта (когда добавляется ссылка на главную) */
+#menu.menu-open .menu-item:nth-child(6) { --d: 0.55s; }
+
+/* --- ХЕДЕР НА ВНУТРЕННИХ СТРАНИЦАХ (.subpage) --- */
+.header-phone {
+    font-family: "Lora", serif;
+    font-size: 1.8rem;
+    color: #0D0D0D;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.header-phone:hover {
+    color: var(--color-button-hover);
+}
+
+.subpage #header {
+    height: auto;
+    padding: 0.6rem 20px;
+    align-items: center;
+    background-color: #EEEAE4;
+    transition: background-color 0.3s ease;
+}
+
+.subpage #contact_block {
+    margin-top: 0;
+    gap: 28px;
+}
+
+.subpage #menu_btn {
+    margin: 0;
+}
+
+.subpage #menu {
+    right: 0;
+    width: 380px;
+    max-width: 100%;
+}
+
+/* При открытом меню убираем фон и прячем номер, чтобы он не перекрывал тёмную панель */
+.subpage #header:has(#menu_btn.open) {
+    background-color: transparent;
+}
+
+.subpage #header:has(#menu_btn.open) .header-phone {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media screen and (max-width: 480px) {
+    .subpage #header {
+        height: 64px;
+        padding: 0 16px;
+    }
+
+    .subpage #contact_block {
+        width: 70%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .subpage .header-phone {
+        font-size: 1.5rem;
+    }
+
+    .subpage #menu {
+        width: 100%;
+    }
+}

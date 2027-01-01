@@ -7,22 +7,23 @@
 {% endblock %}
 
 {% block title %}Кримінальний адвокат у Києві — Сергій Філатов{% endblock %}
-
 {% block meta_description %}Кримінальний адвокат у Києві Сергій Філатов: захист у кримінальних справах на слідстві та в суді. Затримання, допит, обшук, підозра, запобіжний захід. 16 років досвіду.{% endblock %}
 
 {% block content %}
     <div class="subpage">
+       <!-- Хедер -->
+        {% include '_header.html' %}
 
-        <div class="subpage__header">
-            <a href="tel:+380664996012"
-               style="text-decoration: none; color: inherit;">
-                <p>+380 (66) 499 60 12</p>
-            </a>
+<!--       <div class="subpage__header">-->
+<!--            <a href="tel:+380664996012"-->
+<!--               style="text-decoration: none; color: inherit;">-->
+<!--                <p>+380 (66) 499 60 12</p>-->
+<!--            </a>-->
 
-            <a href="{{ url_for('appl') }}" class="cta-button">
-                Отримати консультацію
-            </a>
-        </div>
+<!--            <a href="{{ url_for('appl') }}" class="cta-button">-->
+<!--                Отримати консультацію-->
+<!--            </a>-->
+<!--        </div>-->
 
         <a href="{{ url_for('main') }}"
            style="text-decoration: none; color: #ffffff;">
@@ -64,20 +65,7 @@
         </div>
 
         <!-- Швидкий зв'язок -->
-        <div class="subpage__messangers">
-            <a href="https://wa.me/380664996012"
-               class="cta-button cta-button-whatsapp">
-                WhatsApp
-            </a>
-
-            <a href="https://t.me/nine10q"
-               target="_blank"
-               rel="noopener"
-               class="cta-button"
-               style="background-color: transparent; border: 1px solid currentColor; color: inherit;">
-                Telegram
-            </a>
-        </div>
+        {% include '_messengers.html' %}
 
         <!-- Коли потрібен адвокат -->
         <div class="practice-section">
