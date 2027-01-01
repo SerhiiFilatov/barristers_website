@@ -79,5 +79,6 @@
     #main_container {
         height: auto;
         min-height: 0;
+        margin-top: 0;
     }
 }

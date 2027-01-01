@@ -118,6 +118,16 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     });
+
+    document.querySelectorAll('a[href^="viber:"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            dataLayer.push({
+                'event': 'viber_click',
+                'event_category': 'contact',
+                'event_label': link.getAttribute('href')
+            });
+        });
+    });
 });
 
 // 4. Відправка форми + подія form_submit у dataLayer

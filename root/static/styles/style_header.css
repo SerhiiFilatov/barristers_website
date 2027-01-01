@@ -253,13 +253,14 @@
     margin: 0;
 }
 
+/* Привязываем меню к правому краю .subpage (width: 90%, max-width: 1200px),
+   чтобы белый крестик всегда оставался внутри тёмной панели на любых экранах */
 .subpage #menu {
-    right: 0;
+    right: max(calc((100% - 1200px) / 2), 5%);
     width: 380px;
     max-width: 100%;
 }
 
-/* При открытом меню убираем фон и прячем номер, чтобы он не перекрывал тёмную панель */
 .subpage #header:has(#menu_btn.open) {
     background-color: transparent;
 }
@@ -269,6 +270,13 @@
     pointer-events: none;
 }
 
+/* Ниже 768px .subpage занимает 100% ширины окна */
+@media screen and (max-width: 768px) {
+    .subpage #menu {
+        right: 0;
+    }
+}
+
 @media screen and (max-width: 480px) {
     .subpage #header {
         height: 64px;
@@ -276,13 +284,13 @@
     }
 
     .subpage #contact_block {
-        width: 70%;
-        justify-content: space-between;
-        gap: 12px;
+        width: 100%;
+        justify-content: flex-end;
+        gap: 16px;
     }
 
     .subpage .header-phone {
-        font-size: 1.5rem;
+        font-size: clamp(1.15rem, 4.5vw, 1.45rem);
     }
 
     .subpage #menu {
