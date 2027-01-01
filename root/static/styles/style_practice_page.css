@@ -264,3 +264,352 @@
     }
 
 }
+/* ==========================================================================
+   Блок довіри (_trust_block.html / ru/_trust_block.html)
+   ========================================================================== */
+
+.trust-block {
+    width: 88%;
+    max-width: 1040px;
+    margin: 2.5rem auto 2.5rem;
+    box-sizing: border-box;
+}
+
+.trust-block__head {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.trust-block__title {
+    font-family: "Lora", serif;
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.25;
+    color: #0D0D0D;
+    letter-spacing: 0.02em;
+}
+
+.trust-block__subtitle {
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
+    color: #404040;
+    margin-top: 0.45rem !important;
+}
+
+.trust-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(13, 13, 13, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(13, 13, 13, 0.07);
+    padding: 1.75rem;
+    box-sizing: border-box;
+}
+
+.trust-card__grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 38%) 1fr;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+/* Ліва колонка з фото */
+.trust-card__media {
+    display: flex;
+    flex-direction: column;
+}
+
+.trust-card__photo-wrap {
+    flex: 1 1 auto;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #EEEAE4;
+}
+
+.trust-card__photo {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+}
+
+.trust-card__caption {
+    margin-top: 0.7rem !important;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #555;
+}
+
+.trust-card__erau {
+    color: #404040;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.2s ease;
+}
+
+.trust-card__erau:hover {
+    color: var(--color-button-hover);
+}
+
+/* Права колонка */
+.trust-card__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.trust-card__heading {
+    font-family: "Lora", serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: #720505;
+    margin-bottom: 1.1rem;
+    letter-spacing: 0.02em;
+}
+
+.trust-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.trust-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.trust-feature__icon {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    color: #9e824c;
+}
+
+.trust-feature__icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.trust-feature__text strong {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #0D0D0D;
+    line-height: 1.3;
+}
+
+.trust-feature__text p {
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #404040;
+    margin-top: 0.15rem !important;
+}
+
+.trust-divider {
+    height: 1px;
+    background-color: rgba(13, 13, 13, 0.12);
+    margin: 1.15rem 0;
+}
+
+/* Прозорість вартості */
+.trust-prices__label {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #0D0D0D;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.65rem !important;
+}
+
+.trust-prices__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.6rem;
+}
+
+.trust-badge {
+    display: inline-block;
+    background-color: #F3EFE8;
+    border: 1px solid rgba(13, 13, 13, 0.1);
+    border-radius: 5px;
+    padding: 0.45rem 0.85rem;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1b1b1b;
+}
+
+.trust-prices__note {
+    font-family: "Inter", sans-serif;
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* Кейс */
+.trust-case__title {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #0D0D0D;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.35rem !important;
+}
+
+.trust-case__text {
+    font-family: "Inter", sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: #262626;
+}
+
+/* Нижня панель контактів */
+.trust-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.trust-footer__phone-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.trust-footer__label {
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.trust-footer__phone {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #720505;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.trust-footer__phone:hover {
+    text-decoration: underline;
+}
+
+.trust-footer__messengers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.trust-msg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 0.95rem;
+    border-radius: 5px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.trust-msg-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.trust-msg-btn--tg { background-color: #366fda; }
+.trust-msg-btn--wa { background-color: #075E54; }
+.trust-msg-btn--viber { background-color: #820c9c; }
+
+/* --- Адаптив (планшети та смартфони) --- */
+@media (max-width: 900px) {
+    .trust-block {
+        width: 92%;
+    }
+
+    .trust-card__grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .trust-card__photo-wrap {
+        max-height: 420px;
+    }
+
+    .trust-card__photo {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+        object-position: center 18%;
+    }
+}
+
+@media (max-width: 480px) {
+    .trust-block {
+        width: 94%;
+        margin: 2rem auto;
+    }
+
+    .trust-block__title {
+        font-size: 1.55rem;
+    }
+
+    .trust-block__subtitle {
+        font-size: 1rem;
+    }
+
+    .trust-card {
+        padding: 1.2rem;
+    }
+
+    .trust-card__photo {
+        aspect-ratio: 1 / 1;
+        object-position: center 15%;
+    }
+
+    .trust-card__heading {
+        font-size: 1.2rem;
+    }
+
+    .trust-prices__badges {
+        flex-direction: column;
+    }
+
+    .trust-badge {
+        text-align: center;
+    }
+
+    .trust-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .trust-footer__messengers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.45rem;
+    }
+
+    .trust-msg-btn {
+        padding: 0.65rem 0.4rem;
+        font-size: 0.88rem;
+    }
+}
