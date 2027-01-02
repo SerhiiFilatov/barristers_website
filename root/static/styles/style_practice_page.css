@@ -1,9 +1,8 @@
 /* ==========================================================================
-   Сторінки практик (criminal_defense, administrative_defense,
-   property_disputes, anti_corruption) — лише специфічні блоки:
-   вступ, список послуг, блок довіри.
-   Каркас сторінки та кнопка CTA — у style_subpage.css.
+   Сторінки практик і цін — контент, картки цін, блок довіри.
+   Каркас сторінки (.subpage) та кнопка CTA — у style_subpage.css.
    ========================================================================== */
+
 .practice__greeting {
     width: 70%;
     margin: 1.5em auto 2rem;
@@ -23,7 +22,7 @@
     margin: 0.5em auto 2rem;
 }
 
-.practice-intro p{
+.practice-intro p {
     text-align: justify;
     font-family: "Inter", sans-serif;
     font-size: 1.3rem;
@@ -47,14 +46,7 @@
     color: #0D0D0D;
 }
 
-.practice-section h3 {
-    font-family: "Inter", sans-serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    color: #0D0D0D;
-}
-
+.practice-section h3,
 .practice-section h4 {
     font-family: "Inter", sans-serif;
     font-size: 1.5rem;
@@ -87,7 +79,7 @@
     text-align: justify;
     padding: 0.6rem 0;
     display: flex;
-    align-items: center; /* Эта команда выравнивает иконку строго по центру строки */
+    align-items: center;
     gap: 15px;
 }
 
@@ -97,14 +89,11 @@
 
 .practice-list li::before {
     content: "";
-    flex-shrink: 0; /* Запрещаем иконке сплющиваться, если текста очень много */
-    color: #0D0D0D;
-
+    flex-shrink: 0;
     width: 15px;
     height: 15px;
-
     background-image: url('../../static/img/arr2.png');
-    background-size: contain; /* Заставляет картинку вписаться в размеры width/height */
+    background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
 }
@@ -120,10 +109,11 @@
 #practice__divider::before {
     content: "";
     display: block;
+    width: 140px;
+    max-width: 45%;
     height: 2px;
     background-color: #070707;
-    margin-left: 33rem;
-    margin-right: 33rem;
+    margin: 0 auto;
 }
 
 #practice_link_news {
@@ -136,7 +126,22 @@
     text-align: justify;
 }
 
-/* --- Картки стартових цін (сторінка /prices) --- */
+.inline-link {
+    color: #720505;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease;
+}
+
+.inline-link:hover {
+    opacity: 0.75;
+}
+
+/* ==========================================================================
+   Картки стартових цін (сторінка /prices)
+   ========================================================================== */
+
 .price-cards {
     width: 70%;
     margin: 2rem auto;
@@ -180,120 +185,15 @@
     color: #333;
 }
 
-.inline-link {
-    color: #0D0D0D;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color 0.2s ease;
-}
-
-.inline-link:hover {
-    color: var(--color-button-hover);
-}
-
-@media (max-width: 900px) {
-    .price-cards {
-        width: 85%;
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .price-cards {
-        width: 90%;
-    }
-    .price-card {
-        padding: 1.25rem;
-    }
-    .price-card__amount {
-        font-size: 1.75rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .practice__greeting {
-        width: 90%;
-        margin: 1.5em auto 2rem;
-        text-align: left;
-    }
-
-    .practice__greeting h1 {
-        font-family: "Inter", sans-serif;
-        font-weight: 600;
-        font-size: 2.5rem;
-        line-height: 1;
-    }
-
-    .practice-intro {
-        width: 90%;
-    }
-
-    .practice-intro p{
-        font-size: 1.1rem;
-    }
-
-    .practice-section {
-        width: 90%;
-        text-align: left;
-    }
-
-    .practice-section h2 {
-        font-size: 1.8rem;
-        font-weight: 600;
-        text-align: center;
-    }
-
-    .practice-section h3 {
-        font-size: 1.4rem;
-        font-weight: 500;
-        text-align: left;
-    }
-
-    .practice-list li {
-        font-size: 1.3rem;
-        text-align: left;
-    }
-
-    #practice__divider::before {
-        margin-left: 10rem;
-        margin-right: 10rem;
-    }
-    #practice_link_news {
-        width: 90%;
-    }
-
-}
 /* ==========================================================================
    Блок довіри (_trust_block.html / ru/_trust_block.html)
    ========================================================================== */
 
 .trust-block {
-    width: 88%;
+    width: 70%;
     max-width: 1040px;
-    margin: 2.5rem auto 2.5rem;
+    margin: 2.5rem auto;
     box-sizing: border-box;
-}
-
-.trust-block__head {
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.trust-block__title {
-    font-family: "Lora", serif;
-    font-weight: 600;
-    font-size: 2rem;
-    line-height: 1.25;
-    color: #0D0D0D;
-    letter-spacing: 0.02em;
-}
-
-.trust-block__subtitle {
-    font-family: "Inter", sans-serif;
-    font-size: 1.1rem;
-    color: #404040;
-    margin-top: 0.45rem !important;
 }
 
 .trust-card {
@@ -423,59 +323,6 @@
     margin: 1.15rem 0;
 }
 
-/* Прозорість вартості */
-.trust-prices__label {
-    font-family: "Inter", sans-serif;
-    font-weight: 600;
-    font-size: 0.92rem;
-    color: #0D0D0D;
-    letter-spacing: 0.02em;
-    margin-bottom: 0.65rem !important;
-}
-
-.trust-prices__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-bottom: 0.6rem;
-}
-
-.trust-badge {
-    display: inline-block;
-    background-color: #F3EFE8;
-    border: 1px solid rgba(13, 13, 13, 0.1);
-    border-radius: 5px;
-    padding: 0.45rem 0.85rem;
-    font-family: "Inter", sans-serif;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: #1b1b1b;
-}
-
-.trust-prices__note {
-    font-family: "Inter", sans-serif;
-    font-size: 0.88rem;
-    color: #555;
-    line-height: 1.4;
-}
-
-/* Кейс */
-.trust-case__title {
-    font-family: "Inter", sans-serif;
-    font-weight: 600;
-    font-size: 0.92rem;
-    color: #0D0D0D;
-    letter-spacing: 0.02em;
-    margin-bottom: 0.35rem !important;
-}
-
-.trust-case__text {
-    font-family: "Inter", sans-serif;
-    font-size: 0.96rem;
-    line-height: 1.5;
-    color: #262626;
-}
-
 /* Нижня панель контактів */
 .trust-footer {
     display: flex;
@@ -539,10 +386,31 @@
 .trust-msg-btn--wa { background-color: #075E54; }
 .trust-msg-btn--viber { background-color: #820c9c; }
 
-/* --- Адаптив (планшети та смартфони) --- */
-@media (max-width: 900px) {
+/* ==========================================================================
+   Адаптив
+   ========================================================================== */
+
+/* Малі ноутбуки: не даємо правій колонці картки стискатися */
+@media (max-width: 1100px) {
     .trust-block {
-        width: 92%;
+        width: 86%;
+    }
+}
+
+/* Планшети: єдина ширина колонок і перехід карток в один стовпчик */
+@media (max-width: 900px) {
+    .practice__greeting,
+    .practice-intro,
+    .practice-section,
+    #practice_link_news,
+    .price-cards,
+    .trust-block {
+        width: 88%;
+    }
+
+    .price-cards {
+        grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
     .trust-card__grid {
@@ -561,18 +429,64 @@
     }
 }
 
+/* Смартфони (html font-size: 14px) */
 @media (max-width: 480px) {
+    .practice__greeting {
+        width: 90%;
+        margin: 1.5em auto 2rem;
+        text-align: left;
+    }
+
+    .practice__greeting h1 {
+        font-size: 2.5rem;
+        line-height: 1;
+    }
+
+    .practice-intro {
+        width: 90%;
+    }
+
+    .practice-intro p {
+        font-size: 1.1rem;
+    }
+
+    .practice-section {
+        width: 90%;
+        text-align: left;
+    }
+
+    .practice-section h2 {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    .practice-section h3 {
+        font-size: 1.4rem;
+        font-weight: 500;
+        text-align: left;
+    }
+
+    .practice-list li {
+        font-size: 1.3rem;
+        text-align: left;
+    }
+
+    #practice_link_news,
+    .price-cards {
+        width: 90%;
+    }
+
+    .price-card {
+        padding: 1.25rem;
+    }
+
+    .price-card__amount {
+        font-size: 1.75rem;
+    }
+
     .trust-block {
-        width: 94%;
+        width: 92%;
         margin: 2rem auto;
-    }
-
-    .trust-block__title {
-        font-size: 1.55rem;
-    }
-
-    .trust-block__subtitle {
-        font-size: 1rem;
     }
 
     .trust-card {
@@ -586,13 +500,6 @@
 
     .trust-card__heading {
         font-size: 1.2rem;
-    }
-
-    .trust-prices__badges {
-        flex-direction: column;
-    }
-
-    .trust-badge {
         text-align: center;
     }
 
